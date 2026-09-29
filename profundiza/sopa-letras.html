@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../icono.svg">
+    <link rel="icon" type="image/png" href="../icono.png">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#5D4037">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sopa de Letras Católica | Capilla Santa Ana</title>
+    <meta name="description" content="Encontrá palabras católicas escondidas en la grilla: santos, sacramentos, Biblia y más. Jugá desde el celular o la compu.">
+    <link rel="canonical" href="https://www.capillasantaana.com.ar/profundiza/sopa-letras.html">
+    <meta property="og:title" content="Sopa de Letras Católica | Capilla Santa Ana">
+    <meta property="og:description" content="Encontrá palabras católicas escondidas en la grilla: santos, sacramentos, Biblia y más.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.capillasantaana.com.ar/profundiza/sopa-letras.html">
+    <meta property="og:image" content="https://www.capillasantaana.com.ar/1.webp">
+
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="search-widget.css">
+    <link rel="stylesheet" href="juegos.css">
+
+    <style>
+        :root {
+            --primario: #4A332D; --acento: #966D09; --fondo: #FDFCF0; --blanco: #FFFFFF;
+            --texto: #2C2C2C; --sombra: 0 15px 35px rgba(184, 134, 11, 0.08);
+        }
+        body.dark-mode {
+            --primario: #E2E2E2; --acento: #D4AF37; --fondo: #1A1A1A; --blanco: #242424;
+            --texto: #EAEAEA; --sombra: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--fondo); }
+        ::-webkit-scrollbar-thumb { background: var(--acento); border-radius: 10px; }
+        * { box-sizing: border-box; transition: background-color 0.4s, color 0.4s; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--fondo); background-image: radial-gradient(circle at 50% -20%, rgba(184,134,11,0.08) 0%, transparent 70%); color: var(--texto); margin: 0; overflow-x: hidden; line-height: 1.6; }
+        header { text-align: center; padding: 40px 20px 30px; position: relative; }
+        header::after { content: '☩'; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 1.5rem; color: var(--acento); opacity: 0.6; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--acento); margin: 0; font-weight: 700; }
+        .subtitle { font-weight: 300; font-style: italic; color: var(--primario); margin-top: 15px; font-size: 1.05rem; max-width: 600px; margin-inline: auto; }
+        .navbar { position: sticky; top: 0; z-index: 3000; background: var(--fondo); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.08); }
+        body.dark-mode .navbar { box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--primario); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-brand i { color: var(--acento); }
+        .nav-menu { display: flex; align-items: center; gap: 30px; }
+        .nav-links { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--texto); font-weight: 500; font-size: 0.95rem; transition: color 0.3s; display: flex; align-items: center; gap: 6px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--acento); }
+        .icon-btn { background: transparent; border: none; box-shadow: none; width: auto; height: auto; font-size: 1.2rem; cursor: pointer; color: var(--acento); }
+        .icon-btn:hover { background: transparent; color: var(--acento); transform: scale(1.1); }
+        .hamburger { display: none; background: transparent; border: none; font-size: 1.5rem; color: var(--primario); cursor: pointer; }
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu { position: fixed; top: 65px; left: -100%; width: 100%; height: calc(100vh - 65px); background: var(--fondo); flex-direction: column; justify-content: center; transition: 0.4s ease-in-out; box-shadow: var(--sombra); z-index: 2999; }
+            .nav-menu.active { left: 0; }
+            .nav-links { flex-direction: column; text-align: center; gap: 30px; }
+            .nav-links a { font-size: 1.2rem; }
+        }
+        .breadcrumb { max-width: 900px; margin: 18px auto 0; padding: 0 20px; font-size: 0.85rem; opacity: 0.75; }
+        .breadcrumb a { color: var(--acento); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        footer { text-align: center; padding: 40px; color: var(--primario); font-size: 0.85rem; }
+        @keyframes latido { 0% { transform: scale(1); } 20% { transform: scale(1.15); } 40% { transform: scale(1); } 60% { transform: scale(1.15); } 80% { transform: scale(1); } 100% { transform: scale(1); } }
+        .corazon-late { animation: latido 1.5s infinite; color: #e74c3c !important; display: inline-block; }
+        .float-container { position: fixed; bottom: calc(30px + env(safe-area-inset-bottom)); right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 999; pointer-events: auto; }
+        .f-btn { width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: none; cursor: pointer; box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4); transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; font-size: 1.8rem; background: #FFF; border: 3px solid #e74c3c; }
+        .f-btn:hover { transform: scale(1.15) rotate(5deg); box-shadow: 0 12px 35px rgba(231, 76, 60, 0.6); }
+        @media (max-width: 768px) { .float-container { right: 15px; bottom: 20px; } .f-btn { width: 60px; height: 60px; font-size: 1.6rem; } h1 { font-size: 2.3rem; } }
+        #modalDonar { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
+        #modalDonar.show { display: flex; opacity: 1; }
+        #modalDonar .modal-content { background: #FFF; padding: 50px; border-radius: 20px; width: 100%; max-width: 550px; position: relative; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); margin: auto; }
+        #modalDonar.show .modal-content { transform: scale(1); }
+        #modalDonar .modal-close { position: absolute; top: 25px; right: 25px; background: none; border: none; font-size: 2.5rem; cursor: pointer; color: #333; transition: 0.3s; }
+        #modalDonar .modal-close:hover { color: #e74c3c; transform: rotate(90deg); }
+        #modalDonar .alias-box { font-size: clamp(16px, 4vw, 24px); white-space: nowrap; overflow-x: auto; text-align: center; letter-spacing: 1px; padding: 15px; background-color: var(--fondo); border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; color: var(--primario); font-weight: 700; font-family: monospace; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="../index.html" class="nav-brand"><i class="fa-solid fa-cross"></i> Capilla Santa Ana</a>
+    <div class="nav-menu">
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="juegos.html">Juegos</a></li>
+            <li><a href="index.html">Profundizá</a></li>
+            <li><a href="../ayudanos">Ayudanos</a></li>
+            <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late"></i> Donaciones</a></li>
+        </ul>
+        <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+    <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="../index.html">Inicio</a> / <a href="index.html">Profundizá</a> / <a href="juegos.html">Juegos</a> / <span>Sopa de Letras</span>
+</nav>
+
+<header>
+    <h1>Sopa de Letras</h1>
+    <p class="subtitle">Encontrá las palabras escondidas. Arrastrá o deslizá el dedo sobre las letras.</p>
+</header>
+
+<main class="juego-container">
+    <div class="categoria-pills" id="categoriaPills"></div>
+
+    <div class="juego-card">
+        <div class="resultado-banner" id="resultadoBanner"></div>
+        <div class="sopa-layout">
+            <div class="sopa-grid" id="sopaGrid"></div>
+            <ul class="palabras-buscar" id="palabrasBuscar"></ul>
+        </div>
+        <button class="btn-juego outline" style="margin-top: 25px;" onclick="nuevaSopa()"><i class="fa-solid fa-arrow-rotate-right"></i> Nueva sopa</button>
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 Capilla Santa Ana | Que la Palabra ilumine tu vida.
+    <div class="site-credit">
+        <span class="site-credit-text">Sitio diseñado y desarrollado por <strong>Nicolás Bongiorno</strong></span>
+        <a href="https://wa.me/5493516575261?text=Hola%20Nico!%20Vi%20el%20sitio%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20consultarte." target="_blank" rel="noopener" class="site-credit-wa" aria-label="Escribir a Nicolás Bongiorno por WhatsApp">
+            <i class="fab fa-whatsapp"></i> Hablemos
+        </a>
+    </div>
+</footer>
+
+<div class="float-container">
+    <button aria-label="Ayudar a la Capilla" class="f-btn" onclick="abrirModalDonar()">
+        <i class="fas fa-heart corazon-late"></i>
+    </button>
+</div>
+
+<div id="modalDonar">
+    <div class="modal-content">
+        <button class="modal-close" onclick="cerrarModalDonar()" aria-label="Cerrar ventana">
+            <i class="fas fa-times"></i>
+        </button>
+        <i class="fas fa-hand-holding-heart corazon-late" style="font-size: 4rem; color: var(--acento); margin-bottom: 20px;"></i>
+        <h3 style="margin-bottom:15px; color: var(--primario); font-size: 2.2rem; font-family: 'Playfair Display', serif;">Sumá tu Corazón</h3>
+        <p style="font-size: 1.05rem; opacity: 0.9; margin-bottom: 25px; line-height: 1.6; color: #333;">Cada aporte, grande o pequeño, es un abrazo a nuestra comunidad. Gracias a tu generosidad, mantenemos las puertas abiertas, sostenemos el ropero comunitario y Cáritas, y hacemos posible nuestra labor pastoral. <strong>¡Que Dios multiplique tu ayuda!</strong></p>
+        <div class="alias-box" style="margin-bottom: 10px;">
+            <span id="alias-modal">parroquia.fatima.ag</span>
+        </div>
+        <p style="font-size: 0.9rem; color: #555; margin-bottom: 25px; font-weight: 600;">Destinatario: Parroquia De Nuestra Señora De Fátima</p>
+        <button class="btn btn-primary" onclick="copiarAliasModal(this)" style="width: 100%; margin-bottom: 30px; font-size: 1.1rem; padding: 15px; border-radius: 50px; border: none; cursor: pointer; background: var(--acento); color: white; font-weight: bold;"><i class="far fa-copy"></i> Copiar Alias</button>
+        <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 25px;">
+            <p style="font-size: 0.95rem; font-weight: 600; margin-bottom: 15px; color: #333;">Una vez hecha la transferencia, te pedimos que nos compartas el comprobante:</p>
+            <a href="https://wa.me/5493517023789?text=Hola!%20Les%20paso%20el%20comprobante%20de%20mi%20donaci%C3%B3n%20a%20la%20Capilla.%20%C2%A1Bendiciones!" target="_blank" style="background: #25D366; color: white; width: 100%; margin-bottom: 25px; padding: 15px; border-radius: 50px; text-decoration: none; display: inline-block; font-weight: bold;"><i class="fab fa-whatsapp"></i> Compartir Comprobante</a>
+        </div>
+        <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px;">
+            <a href="../ayudanos" style="color: var(--primario); font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;"><i class="fas fa-hands-helping"></i> Ver otras formas de colaborar</a>
+        </div>
+    </div>
+</div>
+
+<script src="data-palabras-catolicas.js"></script>
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const icon = document.querySelector('.icon-btn i');
+        if (document.body.classList.contains('dark-mode')) { icon.classList.replace('fa-moon', 'fa-sun'); localStorage.setItem('theme', 'dark'); }
+        else { icon.classList.replace('fa-sun', 'fa-moon'); localStorage.setItem('theme', 'light'); }
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.icon-btn i').classList.replace('fa-moon', 'fa-sun');
+        }
+    });
+    function toggleMenu() {
+        const navMenu = document.querySelector('.nav-menu');
+        const hamburgerIcon = document.querySelector('.hamburger i');
+        navMenu.classList.toggle('active');
+        if (navMenu.classList.contains('active')) { hamburgerIcon.classList.replace('fa-bars', 'fa-xmark'); }
+        else { hamburgerIcon.classList.replace('fa-xmark', 'fa-bars'); }
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            const navMenu = document.querySelector('.nav-menu');
+            const hamburgerIcon = document.querySelector('.hamburger i');
+            if (navMenu) navMenu.classList.remove('active');
+            if (hamburgerIcon) hamburgerIcon.classList.replace('fa-xmark', 'fa-bars');
+        });
+    });
+    function abrirModalDonar() {
+        document.getElementById('modalDonar').classList.add('show');
+        const navMenu = document.querySelector('.nav-menu');
+        const hamburgerIcon = document.querySelector('.hamburger i');
+        if (navMenu && navMenu.classList.contains('active')) { navMenu.classList.remove('active'); if (hamburgerIcon) hamburgerIcon.classList.replace('fa-xmark', 'fa-bars'); }
+    }
+    function cerrarModalDonar() { document.getElementById('modalDonar').classList.remove('show'); }
+    function copiarAliasModal(btn) {
+        const alias = document.getElementById('alias-modal').innerText;
+        navigator.clipboard.writeText(alias);
+        const oldTxt = btn.innerHTML;
+        btn.innerHTML = "<i class='fas fa-check'></i> ¡ALIAS COPIADO!";
+        btn.style.backgroundColor = "#25D366"; btn.style.color = "white";
+        setTimeout(() => { btn.innerHTML = oldTxt; btn.style.backgroundColor = "var(--acento)"; }, 3000);
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === "Escape") cerrarModalDonar(); });
+    document.getElementById('modalDonar').addEventListener('click', (e) => { if (e.target === document.getElementById('modalDonar')) cerrarModalDonar(); });
+
+    // ==================== JUEGO: SOPA DE LETRAS ====================
+    const CANT_PALABRAS = 8;
+    const DIRECCIONES = [[0,1],[1,0],[1,1],[-1,1]]; // →, ↓, ↘, ↗
+    const LETRAS_RELLENO = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+
+    function quitarTildes(str) {
+        return str.toUpperCase().replace(/Ñ/g, '§').normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/§/g, 'Ñ');
+    }
+
+    let categoriaActiva = "Todas";
+    let grid = [];
+    let size = 12;
+    let colocadas = [];
+    let encontradas = new Set();
+    let seleccionActual = [];
+    let seleccionando = false;
+
+    function categorias() {
+        const set = new Set(palabrasCatolicas.map(p => p.categoria));
+        return ["Todas", ...set];
+    }
+
+    function pintarCategorias() {
+        const cont = document.getElementById('categoriaPills');
+        cont.innerHTML = "";
+        categorias().forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = 'categoria-pill' + (cat === categoriaActiva ? ' active' : '');
+            btn.textContent = cat;
+            btn.onclick = () => { categoriaActiva = cat; pintarCategorias(); nuevaSopa(); };
+            cont.appendChild(btn);
+        });
+    }
+
+    function elegirPalabras() {
+        const pool = categoriaActiva === "Todas" ? palabrasCatolicas : palabrasCatolicas.filter(p => p.categoria === categoriaActiva);
+        const barajado = [...pool].sort(() => Math.random() - 0.5);
+        return barajado.slice(0, Math.min(CANT_PALABRAS, barajado.length));
+    }
+
+    function generarGrilla(palabras) {
+        const maxLargo = Math.max(...palabras.map(p => quitarTildes(p.palabra).length));
+        size = Math.max(12, maxLargo + 2);
+        grid = Array.from({ length: size }, () => Array(size).fill(null));
+        const listaColocadas = [];
+
+        palabras.forEach(p => {
+            const word = quitarTildes(p.palabra).replace(/\s/g, "");
+            let colocada = false;
+            for (let intento = 0; intento < 80 && !colocada; intento++) {
+                const dir = DIRECCIONES[Math.floor(Math.random() * DIRECCIONES.length)];
+                const row = Math.floor(Math.random() * size);
+                const col = Math.floor(Math.random() * size);
+                const endRow = row + dir[0] * (word.length - 1);
+                const endCol = col + dir[1] * (word.length - 1);
+                if (endRow < 0 || endRow >= size || endCol < 0 || endCol >= size) continue;
+                let ok = true;
+                for (let i = 0; i < word.length; i++) {
+                    const r = row + dir[0] * i, c = col + dir[1] * i;
+                    if (grid[r][c] !== null && grid[r][c] !== word[i]) { ok = false; break; }
+                }
+                if (!ok) continue;
+                const cells = [];
+                for (let i = 0; i < word.length; i++) {
+                    const r = row + dir[0] * i, c = col + dir[1] * i;
+                    grid[r][c] = word[i];
+                    cells.push([r, c]);
+                }
+                listaColocadas.push({ word, original: p.palabra, cells });
+                colocada = true;
+            }
+        });
+
+        for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+                if (!grid[r][c]) grid[r][c] = LETRAS_RELLENO[Math.floor(Math.random() * LETRAS_RELLENO.length)];
+            }
+        }
+        return listaColocadas;
+    }
+
+    function pintarGrilla() {
+        const cont = document.getElementById('sopaGrid');
+        cont.innerHTML = "";
+        cont.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+        for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+                const cell = document.createElement('div');
+                cell.className = 'sopa-cell';
+                cell.textContent = grid[r][c];
+                cell.dataset.r = r;
+                cell.dataset.c = c;
+                cont.appendChild(cell);
+            }
+        }
+    }
+
+    function pintarListaPalabras() {
+        const cont = document.getElementById('palabrasBuscar');
+        cont.innerHTML = "";
+        colocadas.forEach(p => {
+            const li = document.createElement('li');
+            li.textContent = p.original;
+            li.id = 'palabra-' + p.word;
+            if (encontradas.has(p.word)) li.classList.add('encontrada');
+            cont.appendChild(li);
+        });
+    }
+
+    function celdaEn(r, c) {
+        return document.querySelector(`.sopa-cell[data-r="${r}"][data-c="${c}"]`);
+    }
+
+    function limpiarSeleccionVisual() {
+        document.querySelectorAll('.sopa-cell.selecting').forEach(el => el.classList.remove('selecting'));
+    }
+
+    function lineaEntre(r1, c1, r2, c2) {
+        const dr = r2 - r1, dc = c2 - c1;
+        const pasos = Math.max(Math.abs(dr), Math.abs(dc));
+        if (pasos === 0) return [[r1, c1]];
+        const stepR = Math.sign(dr), stepC = Math.sign(dc);
+        // Solo permite líneas rectas u diagonales exactas
+        if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return null;
+        const cells = [];
+        for (let i = 0; i <= pasos; i++) cells.push([r1 + stepR * i, c1 + stepC * i]);
+        return cells;
+    }
+
+    function iniciarSeleccion(r, c) {
+        seleccionando = true;
+        seleccionActual = [[r, c]];
+        limpiarSeleccionVisual();
+        const el = celdaEn(r, c);
+        if (el) el.classList.add('selecting');
+    }
+
+    function actualizarSeleccion(r, c) {
+        if (!seleccionando) return;
+        const [r1, c1] = seleccionActual[0];
+        const linea = lineaEntre(r1, c1, r, c);
+        if (!linea) return;
+        seleccionActual = linea;
+        limpiarSeleccionVisual();
+        linea.forEach(([lr, lc]) => { const el = celdaEn(lr, lc); if (el) el.classList.add('selecting'); });
+    }
+
+    function finalizarSeleccion() {
+        if (!seleccionando) return;
+        seleccionando = false;
+        const letras = seleccionActual.map(([r, c]) => grid[r][c]).join("");
+        const letrasInv = letras.split("").reverse().join("");
+        const match = colocadas.find(p => !encontradas.has(p.word) && (p.word === letras || p.word === letrasInv));
+        if (match) {
+            encontradas.add(match.word);
+            match.cells.forEach(([r, c]) => { const el = celdaEn(r, c); if (el) { el.classList.remove('selecting'); el.classList.add('encontrada'); } });
+            const li = document.getElementById('palabra-' + match.word);
+            if (li) li.classList.add('encontrada');
+            if (encontradas.size === colocadas.length) mostrarVictoria();
+        } else {
+            limpiarSeleccionVisual();
+        }
+        seleccionActual = [];
+    }
+
+    function mostrarVictoria() {
+        const banner = document.getElementById('resultadoBanner');
+        banner.className = 'resultado-banner ganaste show';
+        banner.innerHTML = '¡Encontraste todas las palabras! <i class="fa-solid fa-check"></i>';
+    }
+
+    function configurarEventos() {
+        const cont = document.getElementById('sopaGrid');
+        cont.addEventListener('pointerdown', (e) => {
+            const cell = e.target.closest('.sopa-cell');
+            if (!cell) return;
+            e.preventDefault();
+            iniciarSeleccion(parseInt(cell.dataset.r), parseInt(cell.dataset.c));
+        });
+        cont.addEventListener('pointermove', (e) => {
+            if (!seleccionando) return;
+            const el = document.elementFromPoint(e.clientX, e.clientY);
+            const cell = el ? el.closest('.sopa-cell') : null;
+            if (!cell) return;
+            actualizarSeleccion(parseInt(cell.dataset.r), parseInt(cell.dataset.c));
+        });
+        window.addEventListener('pointerup', finalizarSeleccion);
+    }
+
+    function nuevaSopa() {
+        document.getElementById('resultadoBanner').className = 'resultado-banner';
+        document.getElementById('resultadoBanner').innerHTML = '';
+        encontradas = new Set();
+        const palabras = elegirPalabras();
+        colocadas = generarGrilla(palabras);
+        pintarGrilla();
+        pintarListaPalabras();
+    }
+
+    pintarCategorias();
+    configurarEventos();
+    nuevaSopa();
+</script>
+
+<div class="site-search-overlay" id="siteSearchOverlay">
+    <div class="site-search-box" onclick="event.stopPropagation()">
+        <div class="site-search-input-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="siteSearchInput" placeholder="Buscar mazos, quizzes, sabías que, glosario..." autocomplete="off">
+            <button class="site-search-close-btn" onclick="cerrarBusqueda()" aria-label="Cerrar búsqueda"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="site-search-results" id="siteSearchResults"></div>
+    </div>
+</div>
+
+<script src="search-index.js"></script>
+<script src="search-widget.js"></script>
+<script src="/sw-register.js" defer></script>
+<script src="../donacion-config.js"></script>
+</body>
+</html>

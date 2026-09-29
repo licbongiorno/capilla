@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../icono.svg">
+    <link rel="icon" type="image/png" href="../icono.png">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#5D4037">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Crucigrama Católico | Capilla Santa Ana</title>
+    <meta name="description" content="Crucigramas católicos por tema: Santos, Sacramentos, Biblia, Adviento y Navidad. Completá la grilla con las pistas.">
+    <link rel="canonical" href="https://www.capillasantaana.com.ar/profundiza/crucigrama.html">
+    <meta property="og:title" content="Crucigrama Católico | Capilla Santa Ana">
+    <meta property="og:description" content="Crucigramas católicos por tema: Santos, Sacramentos, Biblia, Adviento y Navidad.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.capillasantaana.com.ar/profundiza/crucigrama.html">
+    <meta property="og:image" content="https://www.capillasantaana.com.ar/1.webp">
+
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="search-widget.css">
+    <link rel="stylesheet" href="juegos.css">
+
+    <style>
+        :root {
+            --primario: #4A332D; --acento: #966D09; --fondo: #FDFCF0; --blanco: #FFFFFF;
+            --texto: #2C2C2C; --sombra: 0 15px 35px rgba(184, 134, 11, 0.08);
+        }
+        body.dark-mode {
+            --primario: #E2E2E2; --acento: #D4AF37; --fondo: #1A1A1A; --blanco: #242424;
+            --texto: #EAEAEA; --sombra: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--fondo); }
+        ::-webkit-scrollbar-thumb { background: var(--acento); border-radius: 10px; }
+        * { box-sizing: border-box; transition: background-color 0.4s, color 0.4s; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--fondo); background-image: radial-gradient(circle at 50% -20%, rgba(184,134,11,0.08) 0%, transparent 70%); color: var(--texto); margin: 0; overflow-x: hidden; line-height: 1.6; }
+        header { text-align: center; padding: 40px 20px 30px; position: relative; }
+        header::after { content: '☩'; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 1.5rem; color: var(--acento); opacity: 0.6; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--acento); margin: 0; font-weight: 700; }
+        .subtitle { font-weight: 300; font-style: italic; color: var(--primario); margin-top: 15px; font-size: 1.05rem; max-width: 600px; margin-inline: auto; }
+        .navbar { position: sticky; top: 0; z-index: 3000; background: var(--fondo); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.08); }
+        body.dark-mode .navbar { box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--primario); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-brand i { color: var(--acento); }
+        .nav-menu { display: flex; align-items: center; gap: 30px; }
+        .nav-links { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--texto); font-weight: 500; font-size: 0.95rem; transition: color 0.3s; display: flex; align-items: center; gap: 6px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--acento); }
+        .icon-btn { background: transparent; border: none; box-shadow: none; width: auto; height: auto; font-size: 1.2rem; cursor: pointer; color: var(--acento); }
+        .icon-btn:hover { background: transparent; color: var(--acento); transform: scale(1.1); }
+        .hamburger { display: none; background: transparent; border: none; font-size: 1.5rem; color: var(--primario); cursor: pointer; }
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu { position: fixed; top: 65px; left: -100%; width: 100%; height: calc(100vh - 65px); background: var(--fondo); flex-direction: column; justify-content: center; transition: 0.4s ease-in-out; box-shadow: var(--sombra); z-index: 2999; }
+            .nav-menu.active { left: 0; }
+            .nav-links { flex-direction: column; text-align: center; gap: 30px; }
+            .nav-links a { font-size: 1.2rem; }
+        }
+        .breadcrumb { max-width: 900px; margin: 18px auto 0; padding: 0 20px; font-size: 0.85rem; opacity: 0.75; }
+        .breadcrumb a { color: var(--acento); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        footer { text-align: center; padding: 40px; color: var(--primario); font-size: 0.85rem; }
+        @keyframes latido { 0% { transform: scale(1); } 20% { transform: scale(1.15); } 40% { transform: scale(1); } 60% { transform: scale(1.15); } 80% { transform: scale(1); } 100% { transform: scale(1); } }
+        .corazon-late { animation: latido 1.5s infinite; color: #e74c3c !important; display: inline-block; }
+        .float-container { position: fixed; bottom: calc(30px + env(safe-area-inset-bottom)); right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 999; pointer-events: auto; }
+        .f-btn { width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: none; cursor: pointer; box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4); transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; font-size: 1.8rem; background: #FFF; border: 3px solid #e74c3c; }
+        .f-btn:hover { transform: scale(1.15) rotate(5deg); box-shadow: 0 12px 35px rgba(231, 76, 60, 0.6); }
+        @media (max-width: 768px) { .float-container { right: 15px; bottom: 20px; } .f-btn { width: 60px; height: 60px; font-size: 1.6rem; } h1 { font-size: 2.3rem; } }
+        #modalDonar { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
+        #modalDonar.show { display: flex; opacity: 1; }
+        #modalDonar .modal-content { background: #FFF; padding: 50px; border-radius: 20px; width: 100%; max-width: 550px; position: relative; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); margin: auto; }
+        #modalDonar.show .modal-content { transform: scale(1); }
+        #modalDonar .modal-close { position: absolute; top: 25px; right: 25px; background: none; border: none; font-size: 2.5rem; cursor: pointer; color: #333; transition: 0.3s; }
+        #modalDonar .modal-close:hover { color: #e74c3c; transform: rotate(90deg); }
+        #modalDonar .alias-box { font-size: clamp(16px, 4vw, 24px); white-space: nowrap; overflow-x: auto; text-align: center; letter-spacing: 1px; padding: 15px; background-color: var(--fondo); border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; color: var(--primario); font-weight: 700; font-family: monospace; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="../index.html" class="nav-brand"><i class="fa-solid fa-cross"></i> Capilla Santa Ana</a>
+    <div class="nav-menu">
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="juegos.html">Juegos</a></li>
+            <li><a href="index.html">Profundizá</a></li>
+            <li><a href="../ayudanos">Ayudanos</a></li>
+            <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late"></i> Donaciones</a></li>
+        </ul>
+        <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+    <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="../index.html">Inicio</a> / <a href="index.html">Profundizá</a> / <a href="juegos.html">Juegos</a> / <span>Crucigrama</span>
+</nav>
+
+<header>
+    <h1>Crucigrama Católico</h1>
+    <p class="subtitle">Elegí un tema y completá la grilla con las pistas.</p>
+</header>
+
+<main class="juego-container" style="max-width: 1100px;">
+    <div class="categoria-pills" id="temaPills"></div>
+
+    <div class="juego-card">
+        <div class="resultado-banner" id="resultadoBanner"></div>
+        <div class="crucigrama-layout">
+            <div class="crossword-grid" id="crosswordGrid"></div>
+            <div class="clues-columns">
+                <ul class="clues-list" id="cluesAcross"><h4>Horizontales</h4></ul>
+                <ul class="clues-list" id="cluesDown"><h4>Verticales</h4></ul>
+            </div>
+        </div>
+        <button class="btn-juego outline" style="margin-top: 25px;" onclick="verificar(true)"><i class="fa-solid fa-check"></i> Verificar</button>
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 Capilla Santa Ana | Que la Palabra ilumine tu vida.
+    <div class="site-credit">
+        <span class="site-credit-text">Sitio diseñado y desarrollado por <strong>Nicolás Bongiorno</strong></span>
+        <a href="https://wa.me/5493516575261?text=Hola%20Nico!%20Vi%20el%20sitio%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20consultarte." target="_blank" rel="noopener" class="site-credit-wa" aria-label="Escribir a Nicolás Bongiorno por WhatsApp">
+            <i class="fab fa-whatsapp"></i> Hablemos
+        </a>
+    </div>
+</footer>
+
+<div class="float-container">
+    <button aria-label="Ayudar a la Capilla" class="f-btn" onclick="abrirModalDonar()">
+        <i class="fas fa-heart corazon-late"></i>
+    </button>
+</div>
+
+<div id="modalDonar">
+    <div class="modal-content">
+        <button class="modal-close" onclick="cerrarModalDonar()" aria-label="Cerrar ventana">
+            <i class="fas fa-times"></i>
+        </button>
+        <i class="fas fa-hand-holding-heart corazon-late" style="font-size: 4rem; color: var(--acento); margin-bottom: 20px;"></i>
+        <h3 style="margin-bottom:15px; color: var(--primario); font-size: 2.2rem; font-family: 'Playfair Display', serif;">Sumá tu Corazón</h3>
+        <p style="font-size: 1.05rem; opacity: 0.9; margin-bottom: 25px; line-height: 1.6; color: #333;">Cada aporte, grande o pequeño, es un abrazo a nuestra comunidad. Gracias a tu generosidad, mantenemos las puertas abiertas, sostenemos el ropero comunitario y Cáritas, y hacemos posible nuestra labor pastoral. <strong>¡Que Dios multiplique tu ayuda!</strong></p>
+        <div class="alias-box" style="margin-bottom: 10px;">
+            <span id="alias-modal">parroquia.fatima.ag</span>
+        </div>
+        <p style="font-size: 0.9rem; color: #555; margin-bottom: 25px; font-weight: 600;">Destinatario: Parroquia De Nuestra Señora De Fátima</p>
+        <button class="btn btn-primary" onclick="copiarAliasModal(this)" style="width: 100%; margin-bottom: 30px; font-size: 1.1rem; padding: 15px; border-radius: 50px; border: none; cursor: pointer; background: var(--acento); color: white; font-weight: bold;"><i class="far fa-copy"></i> Copiar Alias</button>
+        <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 25px;">
+            <p style="font-size: 0.95rem; font-weight: 600; margin-bottom: 15px; color: #333;">Una vez hecha la transferencia, te pedimos que nos compartas el comprobante:</p>
+            <a href="https://wa.me/5493517023789?text=Hola!%20Les%20paso%20el%20comprobante%20de%20mi%20donaci%C3%B3n%20a%20la%20Capilla.%20%C2%A1Bendiciones!" target="_blank" style="background: #25D366; color: white; width: 100%; margin-bottom: 25px; padding: 15px; border-radius: 50px; text-decoration: none; display: inline-block; font-weight: bold;"><i class="fab fa-whatsapp"></i> Compartir Comprobante</a>
+        </div>
+        <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px;">
+            <a href="../ayudanos" style="color: var(--primario); font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;"><i class="fas fa-hands-helping"></i> Ver otras formas de colaborar</a>
+        </div>
+    </div>
+</div>
+
+<script src="data-crucigrama.js"></script>
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const icon = document.querySelector('.icon-btn i');
+        if (document.body.classList.contains('dark-mode')) { icon.classList.replace('fa-moon', 'fa-sun'); localStorage.setItem('theme', 'dark'); }
+        else { icon.classList.replace('fa-sun', 'fa-moon'); localStorage.setItem('theme', 'light'); }
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.icon-btn i').classList.replace('fa-moon', 'fa-sun');
+        }
+    });
+    function toggleMenu() {
+        const navMenu = document.querySelector('.nav-menu');
+        const hamburgerIcon = document.querySelector('.hamburger i');
+        navMenu.classList.toggle('active');
+        if (navMenu.classList.contains('active')) { hamburgerIcon.classList.replace('fa-bars', 'fa-xmark'); }
+        else { hamburgerIcon.classList.replace('fa-xmark', 'fa-bars'); }
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            const navMenu = document.querySelector('.nav-menu');
+            const hamburgerIcon = document.querySelector('.hamburger i');
+            if (navMenu) navMenu.classList.remove('active');
+            if (hamburgerIcon) hamburgerIcon.classList.replace('fa-xmark', 'fa-bars');
+        });
+    });
+    function abrirModalDonar() {
+        document.getElementById('modalDonar').classList.add('show');
+        const navMenu = document.querySelector('.nav-menu');
+        const hamburgerIcon = document.querySelector('.hamburger i');
+        if (navMenu && navMenu.classList.contains('active')) { navMenu.classList.remove('active'); if (hamburgerIcon) hamburgerIcon.classList.replace('fa-xmark', 'fa-bars'); }
+    }
+    function cerrarModalDonar() { document.getElementById('modalDonar').classList.remove('show'); }
+    function copiarAliasModal(btn) {
+        const alias = document.getElementById('alias-modal').innerText;
+        navigator.clipboard.writeText(alias);
+        const oldTxt = btn.innerHTML;
+        btn.innerHTML = "<i class='fas fa-check'></i> ¡ALIAS COPIADO!";
+        btn.style.backgroundColor = "#25D366"; btn.style.color = "white";
+        setTimeout(() => { btn.innerHTML = oldTxt; btn.style.backgroundColor = "var(--acento)"; }, 3000);
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === "Escape") cerrarModalDonar(); });
+    document.getElementById('modalDonar').addEventListener('click', (e) => { if (e.target === document.getElementById('modalDonar')) cerrarModalDonar(); });
+
+    // ==================== JUEGO: CRUCIGRAMA ====================
+    function quitarTildes(str) {
+        return str.toUpperCase().replace(/Ñ/g, '§').normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/§/g, 'Ñ');
+    }
+
+    const MAX_PALABRAS = 12;
+    const TAM_GRILLA = 21;
+
+    let temaActivo = temasCrucigrama[0].id;
+    let crucigrama = null; // { grid, alto, ancho, entradas }
+    let seleccion = { entradaIdx: null, dir: null };
+
+    function pintarTemas() {
+        const cont = document.getElementById('temaPills');
+        cont.innerHTML = "";
+        temasCrucigrama.forEach(t => {
+            const btn = document.createElement('button');
+            btn.className = 'categoria-pill' + (t.id === temaActivo ? ' active' : '');
+            btn.textContent = t.titulo;
+            btn.onclick = () => { temaActivo = t.id; pintarTemas(); nuevoCrucigrama(); };
+            cont.appendChild(btn);
+        });
+    }
+
+    function generar(tema) {
+        const candidatos = tema.palabras
+            .map(p => ({ palabra: quitarTildes(p.palabra).replace(/[^A-ZÑ]/g, ""), pista: p.pista }))
+            .filter(p => p.palabra.length >= 3)
+            .sort((a, b) => b.palabra.length - a.palabra.length);
+
+        const grid = Array.from({ length: TAM_GRILLA }, () => Array(TAM_GRILLA).fill(null));
+        const colocadas = [];
+
+        function cabe(palabra, fila, col, dir) {
+            const dr = dir === 1 ? 1 : 0, dc = dir === 0 ? 1 : 0;
+            for (let i = 0; i < palabra.length; i++) {
+                const r = fila + dr * i, c = col + dc * i;
+                if (r < 0 || r >= TAM_GRILLA || c < 0 || c >= TAM_GRILLA) return false;
+            }
+            const antesR = fila - dr, antesC = col - dc;
+            const despR = fila + dr * palabra.length, despC = col + dc * palabra.length;
+            if (antesR >= 0 && antesR < TAM_GRILLA && antesC >= 0 && antesC < TAM_GRILLA && grid[antesR][antesC]) return false;
+            if (despR >= 0 && despR < TAM_GRILLA && despC >= 0 && despC < TAM_GRILLA && grid[despR][despC]) return false;
+            for (let i = 0; i < palabra.length; i++) {
+                const r = fila + dr * i, c = col + dc * i;
+                const actual = grid[r][c];
+                if (actual !== null) {
+                    if (actual !== palabra[i]) return false;
+                } else {
+                    const p1r = dir === 0 ? r - 1 : r, p1c = dir === 0 ? c : c - 1;
+                    const p2r = dir === 0 ? r + 1 : r, p2c = dir === 0 ? c : c + 1;
+                    if (p1r >= 0 && p1r < TAM_GRILLA && p1c >= 0 && p1c < TAM_GRILLA && grid[p1r][p1c]) return false;
+                    if (p2r >= 0 && p2r < TAM_GRILLA && p2c >= 0 && p2c < TAM_GRILLA && grid[p2r][p2c]) return false;
+                }
+            }
+            return true;
+        }
+
+        function colocar(palabra, fila, col, dir) {
+            const dr = dir === 1 ? 1 : 0, dc = dir === 0 ? 1 : 0;
+            for (let i = 0; i < palabra.length; i++) grid[fila + dr * i][col + dc * i] = palabra[i];
+        }
+
+        if (candidatos.length === 0) return null;
+        const primero = candidatos[0];
+        const filaIni = Math.floor(TAM_GRILLA / 2);
+        const colIni = Math.floor((TAM_GRILLA - primero.palabra.length) / 2);
+        colocar(primero.palabra, filaIni, colIni, 0);
+        colocadas.push({ palabra: primero.palabra, pista: primero.pista, fila: filaIni, col: colIni, dir: 0 });
+
+        for (let idx = 1; idx < candidatos.length && colocadas.length < MAX_PALABRAS; idx++) {
+            const cand = candidatos[idx];
+            if (colocadas.some(p => p.palabra === cand.palabra)) continue;
+            let mejor = null;
+            for (const existente of colocadas) {
+                const dirNueva = existente.dir === 0 ? 1 : 0;
+                const dr = existente.dir === 1 ? 1 : 0, dc = existente.dir === 0 ? 1 : 0;
+                const dr2 = dirNueva === 1 ? 1 : 0, dc2 = dirNueva === 0 ? 1 : 0;
+                for (let i = 0; i < existente.palabra.length && !mejor; i++) {
+                    for (let j = 0; j < cand.palabra.length; j++) {
+                        if (existente.palabra[i] !== cand.palabra[j]) continue;
+                        const rInter = existente.fila + dr * i, cInter = existente.col + dc * i;
+                        const filaNueva = rInter - dr2 * j, colNueva = cInter - dc2 * j;
+                        if (cabe(cand.palabra, filaNueva, colNueva, dirNueva)) {
+                            mejor = { fila: filaNueva, col: colNueva, dir: dirNueva };
+                            break;
+                        }
+                    }
+                    if (mejor) break;
+                }
+                if (mejor) break;
+            }
+            if (mejor) {
+                colocar(cand.palabra, mejor.fila, mejor.col, mejor.dir);
+                colocadas.push({ palabra: cand.palabra, pista: cand.pista, fila: mejor.fila, col: mejor.col, dir: mejor.dir });
+            }
+        }
+
+        let minR = TAM_GRILLA, maxR = 0, minC = TAM_GRILLA, maxC = 0;
+        for (let r = 0; r < TAM_GRILLA; r++) {
+            for (let c = 0; c < TAM_GRILLA; c++) {
+                if (grid[r][c]) { minR = Math.min(minR, r); maxR = Math.max(maxR, r); minC = Math.min(minC, c); maxC = Math.max(maxC, c); }
+            }
+        }
+        minR = Math.max(0, minR - 1); minC = Math.max(0, minC - 1);
+        maxR = Math.min(TAM_GRILLA - 1, maxR + 1); maxC = Math.min(TAM_GRILLA - 1, maxC + 1);
+
+        colocadas.forEach(p => { p.fila -= minR; p.col -= minC; });
+        const alto = maxR - minR + 1, ancho = maxC - minC + 1;
+        const gridFinal = Array.from({ length: alto }, (_, r) => Array.from({ length: ancho }, (_, c) => grid[r + minR][c + minC]));
+
+        const numeroCelda = Array.from({ length: alto }, () => Array(ancho).fill(null));
+        let contador = 1;
+        for (let r = 0; r < alto; r++) {
+            for (let c = 0; c < ancho; c++) {
+                if (!gridFinal[r][c]) continue;
+                const iniciaAcross = (c === 0 || !gridFinal[r][c - 1]) && (c + 1 < ancho && gridFinal[r][c + 1]);
+                const iniciaDown = (r === 0 || !gridFinal[r - 1][c]) && (r + 1 < alto && gridFinal[r + 1][c]);
+                if (iniciaAcross || iniciaDown) numeroCelda[r][c] = contador++;
+            }
+        }
+        colocadas.forEach(p => { p.numero = numeroCelda[p.fila][p.col]; });
+        colocadas.sort((a, b) => (a.dir - b.dir) || (a.numero - b.numero));
+
+        return { grid: gridFinal, alto, ancho, entradas: colocadas };
+    }
+
+    function nuevoCrucigrama() {
+        const tema = temasCrucigrama.find(t => t.id === temaActivo);
+        crucigrama = generar(tema);
+        seleccion = { entradaIdx: null, dir: null };
+        document.getElementById('resultadoBanner').className = 'resultado-banner';
+        document.getElementById('resultadoBanner').innerHTML = '';
+        pintarGrilla();
+        pintarPistas();
+        if (crucigrama.entradas.length > 0) seleccionarEntrada(0);
+    }
+
+    function celdaTieneEntradas(r, c) {
+        const res = {};
+        crucigrama.entradas.forEach((e, idx) => {
+            const dr = e.dir === 1 ? 1 : 0, dc = e.dir === 0 ? 1 : 0;
+            for (let i = 0; i < e.palabra.length; i++) {
+                if (e.fila + dr * i === r && e.col + dc * i === c) res[e.dir] = idx;
+            }
+        });
+        return res;
+    }
+
+    function pintarGrilla() {
+        const cont = document.getElementById('crosswordGrid');
+        cont.innerHTML = "";
+        cont.style.gridTemplateColumns = `repeat(${crucigrama.ancho}, 1fr)`;
+        for (let r = 0; r < crucigrama.alto; r++) {
+            for (let c = 0; c < crucigrama.ancho; c++) {
+                const cell = document.createElement('div');
+                if (!crucigrama.grid[r][c]) {
+                    cell.className = 'cw-cell black';
+                } else {
+                    cell.className = 'cw-cell';
+                    const nums = crucigrama.entradas.filter(e => e.fila === r && e.col === c && e.numero);
+                    if (nums.length > 0) {
+                        const span = document.createElement('span');
+                        span.className = 'cw-number';
+                        span.textContent = nums[0].numero;
+                        cell.appendChild(span);
+                    }
+                    const input = document.createElement('input');
+                    input.maxLength = 1;
+                    input.dataset.r = r; input.dataset.c = c;
+                    input.setAttribute('aria-label', 'Casillero fila ' + (r + 1) + ' columna ' + (c + 1));
+                    input.addEventListener('focus', () => onFocusCelda(r, c));
+                    input.addEventListener('input', (e) => onInputCelda(e, r, c));
+                    input.addEventListener('keydown', (e) => onKeydownCelda(e, r, c));
+                    cell.appendChild(input);
+                }
+                cont.appendChild(cell);
+            }
+        }
+    }
+
+    function pintarPistas() {
+        const acrossUl = document.getElementById('cluesAcross');
+        const downUl = document.getElementById('cluesDown');
+        acrossUl.innerHTML = '<h4>Horizontales</h4>';
+        downUl.innerHTML = '<h4>Verticales</h4>';
+        crucigrama.entradas.forEach((e, idx) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${e.numero}.</span> ${e.pista}`;
+            li.dataset.idx = idx;
+            li.onclick = () => seleccionarEntrada(idx);
+            (e.dir === 0 ? acrossUl : downUl).appendChild(li);
+        });
+    }
+
+    function limpiarResaltado() {
+        document.querySelectorAll('.cw-cell.resaltada').forEach(el => el.classList.remove('resaltada'));
+        document.querySelectorAll('.clues-list li.activa').forEach(el => el.classList.remove('activa'));
+    }
+
+    function seleccionarEntrada(idx, enfocarPrimeraVacia = true) {
+        limpiarResaltado();
+        seleccion = { entradaIdx: idx, dir: crucigrama.entradas[idx].dir };
+        const e = crucigrama.entradas[idx];
+        const dr = e.dir === 1 ? 1 : 0, dc = e.dir === 0 ? 1 : 0;
+        let primerInput = null;
+        for (let i = 0; i < e.palabra.length; i++) {
+            const r = e.fila + dr * i, c = e.col + dc * i;
+            const cell = document.querySelector(`.cw-cell input[data-r="${r}"][data-c="${c}"]`);
+            if (cell) {
+                cell.parentElement.classList.add('resaltada');
+                if (!primerInput || (!cell.value && primerInput.value)) primerInput = cell;
+            }
+        }
+        document.querySelectorAll(`.clues-list li[data-idx="${idx}"]`).forEach(li => li.classList.add('activa'));
+        if (enfocarPrimeraVacia && primerInput) primerInput.focus();
+    }
+
+    function onFocusCelda(r, c) {
+        const opciones = celdaTieneEntradas(r, c);
+        if (seleccion.entradaIdx !== null) {
+            const dirActual = crucigrama.entradas[seleccion.entradaIdx].dir;
+            if (opciones[dirActual] !== undefined) { seleccionarEntrada(opciones[dirActual], false); return; }
+        }
+        if (opciones[0] !== undefined) seleccionarEntrada(opciones[0], false);
+        else if (opciones[1] !== undefined) seleccionarEntrada(opciones[1], false);
+    }
+
+    function siguienteCelda(r, c, dir, paso) {
+        const dr = dir === 1 ? paso : 0, dc = dir === 0 ? paso : 0;
+        return document.querySelector(`.cw-cell input[data-r="${r + dr}"][data-c="${c + dc}"]`);
+    }
+
+    function onInputCelda(e, r, c) {
+        const val = e.target.value.replace(/[^A-Za-zÑñ]/g, '').toUpperCase().slice(-1);
+        e.target.value = val;
+        e.target.parentElement.classList.remove('correcta', 'incorrecta');
+        if (val) {
+            const dir = seleccion.dir !== null ? seleccion.dir : 0;
+            const siguiente = siguienteCelda(r, c, dir, 1);
+            if (siguiente) siguiente.focus();
+        }
+        verificar(false);
+    }
+
+    function onKeydownCelda(e, r, c) {
+        const dir = seleccion.dir !== null ? seleccion.dir : 0;
+        if (e.key === 'Backspace' && !e.target.value) {
+            const anterior = siguienteCelda(r, c, dir, -1);
+            if (anterior) { anterior.focus(); anterior.value = ''; }
+        } else if (e.key === 'ArrowRight') { const n = document.querySelector(`.cw-cell input[data-r="${r}"][data-c="${c + 1}"]`); if (n) n.focus(); }
+        else if (e.key === 'ArrowLeft') { const n = document.querySelector(`.cw-cell input[data-r="${r}"][data-c="${c - 1}"]`); if (n) n.focus(); }
+        else if (e.key === 'ArrowDown') { const n = document.querySelector(`.cw-cell input[data-r="${r + 1}"][data-c="${c}"]`); if (n) n.focus(); }
+        else if (e.key === 'ArrowUp') { const n = document.querySelector(`.cw-cell input[data-r="${r - 1}"][data-c="${c}"]`); if (n) n.focus(); }
+    }
+
+    function verificar(mostrarFeedback) {
+        let todasLlenas = true;
+        let todasCorrectas = true;
+        for (let r = 0; r < crucigrama.alto; r++) {
+            for (let c = 0; c < crucigrama.ancho; c++) {
+                if (!crucigrama.grid[r][c]) continue;
+                const input = document.querySelector(`.cw-cell input[data-r="${r}"][data-c="${c}"]`);
+                if (!input) continue;
+                if (!input.value) { todasLlenas = false; continue; }
+                const correcta = input.value === crucigrama.grid[r][c];
+                if (mostrarFeedback) {
+                    input.parentElement.classList.toggle('correcta', correcta);
+                    input.parentElement.classList.toggle('incorrecta', !correcta);
+                }
+                if (!correcta) todasCorrectas = false;
+            }
+        }
+        const banner = document.getElementById('resultadoBanner');
+        if (todasLlenas && todasCorrectas) {
+            banner.className = 'resultado-banner ganaste show';
+            banner.innerHTML = '¡Completaste el crucigrama! <i class="fa-solid fa-check"></i>';
+        } else if (mostrarFeedback && todasLlenas && !todasCorrectas) {
+            banner.className = 'resultado-banner perdiste show';
+            banner.innerHTML = 'Hay algunas letras que no coinciden. ¡Seguí probando!';
+        }
+    }
+
+    pintarTemas();
+    nuevoCrucigrama();
+</script>
+
+<div class="site-search-overlay" id="siteSearchOverlay">
+    <div class="site-search-box" onclick="event.stopPropagation()">
+        <div class="site-search-input-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="siteSearchInput" placeholder="Buscar mazos, quizzes, sabías que, glosario..." autocomplete="off">
+            <button class="site-search-close-btn" onclick="cerrarBusqueda()" aria-label="Cerrar búsqueda"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="site-search-results" id="siteSearchResults"></div>
+    </div>
+</div>
+
+<script src="search-index.js"></script>
+<script src="search-widget.js"></script>
+<script src="/sw-register.js" defer></script>
+<script src="../donacion-config.js"></script>
+</body>
+</html>

@@ -20,6 +20,11 @@ const SEARCH_INDEX = [
     { title: "Mazos de Reflexión", desc: "Sacá una carta al azar con pasajes bíblicos y reflexiones.", cat: "Dinámicas", url: "mazos.html", icon: "fa-layer-group" },
     { title: "Desafíos por Edades (Quizzes)", desc: "Trivias para niños, adolescentes y adultos.", cat: "Dinámicas", url: "quiz.html", icon: "fa-clipboard-question" },
     { title: "Luz para el Alma", desc: "Frases de inspiración cristiana, bíblica o de los santos.", cat: "Dinámicas", url: "frases.html", icon: "fa-lightbulb" },
+    { title: "Juegos Católicos", desc: "Ahorcado, sopa de letras, verdadero o falso y crucigrama.", cat: "Dinámicas", url: "juegos.html", icon: "fa-gamepad" },
+    { title: "Ahorcado Católico", desc: "Adiviná la palabra católica antes de quedarte sin vidas.", cat: "Dinámicas", url: "ahorcado.html", icon: "fa-heart-crack" },
+    { title: "Sopa de Letras Católica", desc: "Encontrá las palabras católicas escondidas en la grilla.", cat: "Dinámicas", url: "sopa-letras.html", icon: "fa-magnifying-glass" },
+    { title: "Verdadero o Falso Relámpago", desc: "Rondas rápidas de preguntas sobre santos, Biblia y más.", cat: "Dinámicas", url: "verdadero-falso.html", icon: "fa-bolt" },
+    { title: "Crucigrama Católico", desc: "Crucigramas por tema: Santos, Sacramentos, Biblia y Navidad.", cat: "Dinámicas", url: "crucigrama.html", icon: "fa-table-cells" },
 
     // 12 mazos
     { title: "Mazo: Niños (4 a 6)", desc: "Semillitas de amor para hablar de Jesús con los más chicos.", cat: "Mazo de cartas", url: "nenes4-6.html", icon: "fa-child-reaching" },
