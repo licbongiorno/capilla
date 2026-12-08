@@ -100,7 +100,7 @@
         .ad-wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px 90px; }
 
         /* Corona */
-        .ad-corona { display: block; margin: 10px auto 0; width: min(300px, 80vw); height: auto; }
+        .ad-corona { display: block; margin: 10px auto 0; width: min(400px, 90vw); height: auto; overflow: visible; }
         .ad-corona .llama { transform-box: fill-box; transform-origin: 50% 100%; animation: titila 2.4s ease-in-out infinite; }
         .ad-corona .llama:nth-of-type(2n) { animation-delay: -1.1s; }
         @keyframes titila { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(0.92, 1.08); } }
@@ -169,6 +169,20 @@
         .ad-semana details summary { cursor: pointer; color: var(--morado); font-weight: 600; font-size: 0.88rem; padding: 6px 0; }
         .ad-semana details p { font-style: italic; margin-top: 6px; }
 
+        /* Velas de las semanas y puertas (detalle) */
+        .ad-semana .vela { position: relative; width: 14px; height: 34px; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #3B1659, #8C5BBC 40%, #6E3AA0 65%, #3B1659); margin: 14px 12px 0 2px; flex: 0 0 auto; }
+        .ad-semana .vela.rosa { background: linear-gradient(90deg, #8E2E55, #E28DAE 40%, #C9608A 65%, #8E2E55); }
+        .ad-semana .vela::after { content: ''; position: absolute; left: 50%; top: -6px; width: 2px; height: 6px; background: #2A1D15; transform: translateX(-50%); border-radius: 1px; }
+        .ad-semana .vela.encendida::before { content: ''; position: absolute; left: 50%; top: -22px; width: 10px; height: 16px; margin-left: -5px; background: radial-gradient(ellipse at 50% 75%, #FFF6C8 0 25%, #FFC233 45%, #FF8A00 80%); border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; box-shadow: 0 0 12px 4px rgba(255, 190, 60, 0.45); animation: titila 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+        .ad-semana h3 { align-items: flex-end; }
+        .ad-puerta { background: linear-gradient(180deg, var(--blanco) 0%, var(--blanco) 70%, var(--tinte) 100%); border-top: 4px solid var(--morado); overflow: hidden; }
+        .ad-puerta.gaudete { border-top-color: var(--rosa); }
+        .ad-puerta.navidad { border-top-color: var(--acento); }
+        .ad-puerta .estrella { color: var(--acento); font-size: 0.9rem; }
+        .ad-puerta.activa .estrella { color: inherit; }
+        .ad-puerta[aria-disabled="true"] { border-top-style: dashed; }
+        .ad-puerta.hoy::before { content: 'HOY'; position: absolute; top: 6px; left: 8px; font-size: 0.58rem; font-weight: 800; letter-spacing: 1px; color: var(--morado); }
+        .ad-puerta.hoy.activa::before { color: inherit; }
         .ad-guia { background: var(--blanco); border: 1px solid var(--linea); border-radius: 22px; padding: clamp(24px, 4vw, 40px); max-width: 780px; margin: 0 auto 30px; }
         .ad-guia ol { padding-left: 22px; line-height: 1.8; margin: 0; }
         .ad-guia li { margin-bottom: 8px; }
@@ -228,7 +242,7 @@
     <p class="ad-eyebrow">Tiempo de Adviento</p>
     <h1>Camino de Adviento<span>Un paso cada día hacia la Navidad</span></h1>
     <p class="ad-estado" id="adEstado">Preparemos juntos el corazón para recibir a Jesús.</p>
-    <svg class="ad-corona" id="adCorona" viewBox="0 0 300 190" role="img" aria-labelledby="adCoronaTxt"><title id="adCoronaTxt">Corona de Adviento</title></svg>
+    <svg class="ad-corona" id="adCorona" viewBox="0 0 320 230" role="img" aria-labelledby="adCoronaTxt"><title id="adCoronaTxt">Corona de Adviento</title></svg>
     <p class="ad-velas-txt" id="adVelasTxt" aria-hidden="true"></p>
 </header>
 

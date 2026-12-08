@@ -56,29 +56,90 @@
     function dibujarCorona(encendidas) {
         const svg = $('adCorona');
         const ns = 'http://www.w3.org/2000/svg';
-        const el = (tag, at) => { const n = document.createElementNS(ns, tag); for (const k in at) n.setAttribute(k, at[k]); return n; };
-        // ramas
-        svg.appendChild(el('ellipse', { cx: 150, cy: 150, rx: 125, ry: 30, fill: 'none', stroke: '#2F6B3A', 'stroke-width': 18 }));
-        svg.appendChild(el('ellipse', { cx: 150, cy: 150, rx: 125, ry: 30, fill: 'none', stroke: '#4C8F55', 'stroke-width': 7, 'stroke-dasharray': '6 9' }));
-        [[40,148],[95,172],[205,172],[262,148],[150,123]].forEach(([x, y]) => svg.appendChild(el('circle', { cx: x, cy: y, r: 5, fill: '#B3261E' })));
-        // velas: orden de encendido 1 (morada), 2 (morada), 3 (rosa), 4 (morada) + blanca central
-        const velas = [
-            { x: 62,  y: 150, c: '#5B2A86', h: 70 },
-            { x: 112, y: 168, c: '#5B2A86', h: 70 },
-            { x: 188, y: 168, c: '#C2557F', h: 70 },
-            { x: 238, y: 150, c: '#5B2A86', h: 70 },
-            { x: 150, y: 140, c: '#F4EFE6', h: 92, stroke: '#C9BFA8' }
-        ];
-        velas.forEach((v, i) => {
-            const top = v.y - v.h;
-            svg.appendChild(el('rect', { x: v.x - 9, y: top, width: 18, height: v.h, rx: 3, fill: v.c, stroke: v.stroke || 'none' }));
-            svg.appendChild(el('line', { x1: v.x, y1: top, x2: v.x, y2: top - 6, stroke: '#3a2a20', 'stroke-width': 2 }));
-            const lit = i < 4 ? i < encendidas : encendidas >= 5;
-            if (lit) {
-                svg.appendChild(el('ellipse', { cx: v.x, cy: top - 14, rx: 14, ry: 18, fill: 'rgba(255,196,0,0.18)' }));
-                svg.appendChild(el('path', { class: 'llama', d: 'M' + v.x + ' ' + (top - 26) + ' C ' + (v.x + 8) + ' ' + (top - 14) + ', ' + (v.x + 6) + ' ' + (top - 4) + ', ' + v.x + ' ' + (top - 3) + ' C ' + (v.x - 6) + ' ' + (top - 4) + ', ' + (v.x - 8) + ' ' + (top - 14) + ', ' + v.x + ' ' + (top - 26) + ' Z', fill: '#F7B500' }));
+        const el = (tag, at, padre) => { const n = document.createElementNS(ns, tag); for (const k in at) n.setAttribute(k, at[k]); (padre || svg).appendChild(n); return n; };
+        svg.setAttribute('viewBox', '0 0 320 230');
+        const CX = 160, CY = 182, RX = 128, RY = 32;
+
+        // --- Degradados
+        const defs = el('defs', {});
+        const grad = (id, stops, at) => { const g = el(at && at.r ? 'radialGradient' : 'linearGradient', Object.assign({ id }, at || { x1: 0, x2: 1, y1: 0, y2: 0 }), defs); stops.forEach(([o, c, op]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': op == null ? 1 : op }, g)); };
+        const tonos = { morada: ['#3B1659', '#6E3AA0', '#8C5BBC'], rosa: ['#8E2E55', '#C9608A', '#E28DAE'], blanca: ['#CFC6B4', '#FBF8F1', '#FFFFFF'] };
+        for (const k in tonos) { const [o, m, c] = tonos[k]; grad('cv-' + k, [[0, o], [0.35, c], [0.6, m], [1, o]]); grad('ct-' + k, [[0, m], [1, c]]); }
+        grad('halo', [[0, '#FFD66B', 0.55], [0.4, '#FFB52E', 0.18], [1, '#FFB52E', 0]], { r: '50%', cx: '50%', cy: '50%' });
+        grad('llamaExt', [[0, '#FF8A00'], [0.6, '#FFB300'], [1, '#FFE07A']], { x1: 0, x2: 0, y1: 1, y2: 0 });
+        grad('llamaInt', [[0, '#FFF4C2'], [1, '#FFFFFF']], { x1: 0, x2: 0, y1: 1, y2: 0 });
+        grad('resplandor', [[0, '#FFE9A8', 0.5], [1, '#FFE9A8', 0]], { r: '50%', cx: '50%', cy: '50%' });
+        grad('sombra', [[0, '#000', 0.22], [1, '#000', 0]], { r: '50%', cx: '50%', cy: '50%' });
+
+        // Resplandor general según cuántas velas hay encendidas
+        if (encendidas > 0) el('ellipse', { cx: CX, cy: 120, rx: 150, ry: 110, fill: 'url(#resplandor)', opacity: Math.min(1, 0.35 + encendidas * 0.15) });
+        el('ellipse', { cx: CX, cy: CY + 14, rx: RX + 20, ry: RY + 10, fill: 'url(#sombra)' });
+
+        // Base de follaje (rellena los huecos entre hojas)
+        el('ellipse', { cx: CX, cy: CY - 2, rx: RX, ry: RY, fill: 'none', stroke: '#1E4A29', 'stroke-width': 20 });
+        // --- Piezas a dibujar ordenadas por profundidad (y)
+        const piezas = [];
+        const verdes = ['#1F4D2B', '#2E6B3A', '#3F8A4B', '#55A05F'];
+        const hoja = (x, y, rot, c, s) => (g) => { el('path', { d: 'M0 0 C 6 -5, 16 -5, 22 0 C 16 5, 6 5, 0 0 Z', fill: c, transform: 'translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')' }, g); };
+        // follaje: tres anillos de hojas
+        let semilla = 7; const azar = () => (semilla = (semilla * 9301 + 49297) % 233280) / 233280;
+        for (let capa = 0; capa < 4; capa++) {
+            for (let i = 0; i < 58; i++) {
+                const a = (i / 58) * Math.PI * 2 + capa * 0.05;
+                const r = 1 + (capa - 1.5) * 0.06 + (azar() - 0.5) * 0.05;
+                const x = CX + Math.cos(a) * RX * r, y = CY + Math.sin(a) * RY * r - capa * 3;
+                const rot = (a * 180 / Math.PI) + 90 + (azar() - 0.5) * 70;
+                piezas.push({ y, draw: hoja(x - 8, y, rot, verdes[(i + capa) % 4], 0.95 + azar() * 0.45) });
             }
+        }
+        // piñas y bayas
+        [0.35, 1.9, 3.5, 5.0].forEach((a) => {
+            const x = CX + Math.cos(a) * RX, y = CY + Math.sin(a) * RY + 2;
+            piezas.push({ y: y + 1, draw: (g) => { el('ellipse', { cx: x, cy: y, rx: 7, ry: 9, fill: '#6B4226', transform: 'rotate(' + (a * 40) + ' ' + x + ' ' + y + ')' }, g); el('path', { d: 'M' + (x - 5) + ' ' + (y - 3) + ' l5 3 l5 -3 M' + (x - 5) + ' ' + (y + 2) + ' l5 3 l5 -3', stroke: '#3E2614', 'stroke-width': 1.2, fill: 'none' }, g); } });
         });
+        for (let i = 0; i < 16; i++) {
+            const a = (i / 16) * Math.PI * 2 + 0.2;
+            const x = CX + Math.cos(a) * RX * 1.03, y = CY + Math.sin(a) * RY * 1.03 - 2;
+            piezas.push({ y: y + 0.5, draw: (g) => { [[0, 0], [5, 2], [2, 5]].forEach(([dx, dy]) => { el('circle', { cx: x + dx, cy: y + dy, r: 3.6, fill: '#B3261E' }, g); el('circle', { cx: x + dx - 1.2, cy: y + dy - 1.2, r: 1, fill: '#FFB3AB' }, g); }); } });
+        }
+
+        // --- Velas: 1 y 2 atrás, 3 (rosa) y 4 adelante, Cristo al centro
+        const posiciones = [[200, 'morada'], [292, 'morada'], [20, 'rosa'], [112, 'morada']];
+        const vela = (x, base, alto, tono, lit, idx) => (g) => {
+            const w = 22, top = base - alto;
+            el('rect', { x: x - w / 2, y: top, width: w, height: alto, fill: 'url(#cv-' + tono + ')' }, g);
+            el('ellipse', { cx: x, cy: base, rx: w / 2, ry: 4, fill: 'url(#cv-' + tono + ')' }, g);
+            el('ellipse', { cx: x, cy: top, rx: w / 2, ry: 4, fill: 'url(#ct-' + tono + ')' }, g);
+            if (tono === 'blanca') {
+                el('path', { d: 'M' + x + ' ' + (top + 20) + ' v26 M' + (x - 7) + ' ' + (top + 29) + ' h14', stroke: '#B8860B', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+            }
+            if (lit) {
+                // gotas de cera
+                el('path', { d: 'M' + (x - 8) + ' ' + top + ' q 0 12 2 14 q 2 2 2 -4 q 0 -6 1 -10 Z', fill: 'url(#ct-' + tono + ')', opacity: 0.95 }, g);
+                el('path', { d: 'M' + (x + 4) + ' ' + top + ' q 1 7 2.5 8 q 2 1 2 -3 q 0 -3 0.5 -5 Z', fill: 'url(#ct-' + tono + ')', opacity: 0.95 }, g);
+            }
+            el('path', { d: 'M' + x + ' ' + (top - 1) + ' q 1.5 -4 0 -8', stroke: '#2A1D15', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }, g);
+            if (lit) {
+                el('circle', { cx: x, cy: top - 20, r: 30, fill: 'url(#halo)' }, g);
+                const f = el('g', { class: 'llama', style: 'animation-delay:' + (-idx * 0.37) + 's' }, g);
+                el('path', { d: 'M' + x + ' ' + (top - 38) + ' C ' + (x + 11) + ' ' + (top - 22) + ', ' + (x + 9) + ' ' + (top - 6) + ', ' + x + ' ' + (top - 5) + ' C ' + (x - 9) + ' ' + (top - 6) + ', ' + (x - 11) + ' ' + (top - 22) + ', ' + x + ' ' + (top - 38) + ' Z', fill: 'url(#llamaExt)' }, f);
+                el('path', { d: 'M' + x + ' ' + (top - 27) + ' C ' + (x + 5) + ' ' + (top - 18) + ', ' + (x + 4) + ' ' + (top - 9) + ', ' + x + ' ' + (top - 8) + ' C ' + (x - 4) + ' ' + (top - 9) + ', ' + (x - 5) + ' ' + (top - 18) + ', ' + x + ' ' + (top - 27) + ' Z', fill: 'url(#llamaInt)' }, f);
+                el('ellipse', { cx: x, cy: top - 8, rx: 2.6, ry: 3.2, fill: '#5C8DFF', opacity: 0.75 }, f);
+            }
+        };
+        posiciones.forEach(([ang, tono], i) => {
+            const a = ang * Math.PI / 180;
+            const x = CX + Math.cos(a) * RX * 0.86, base = CY + Math.sin(a) * RY * 0.86 + 2;
+            const lit = i < encendidas;
+            // cada semana encendida la vela se gasta un poco
+            const usadas = encendidas >= 5 ? 4 - i : Math.max(0, encendidas - i);
+            const alto = 92 - usadas * 9 - (Math.sin(a) < 0 ? 4 : 0);
+            piezas.push({ y: base - 0.1, draw: vela(x, base, alto, tono, lit, i) });
+        });
+        piezas.push({ y: CY - 0.2, draw: vela(CX, CY + 2, 118, 'blanca', encendidas >= 5, 4) });
+
+        piezas.sort((a, b) => a.y - b.y).forEach((p) => p.draw(svg));
+
         const txt = encendidas >= 5 ? 'Las cuatro velas y la vela de Cristo encendidas: ¡es Navidad!' :
             encendidas === 0 ? 'Las velas todavía están apagadas.' :
             encendidas === 1 ? 'Una vela encendida' : (encendidas + ' velas encendidas');
@@ -137,10 +198,10 @@
         const li = document.createElement('li');
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'ad-puerta' + (d === 25 ? ' navidad' : '') + (modo === 'adviento' && d === diaHoy ? ' hoy' : '');
+        b.className = 'ad-puerta' + (d === 25 ? ' navidad' : '') + (Math.floor((Date.UTC(anio, 11, d) - inicio) / (7 * DIA)) === 2 ? ' gaudete' : '') + (modo === 'adviento' && d === diaHoy ? ' hoy' : '');
         b.dataset.dia = d;
         const libre = abierta(d);
-        b.innerHTML = '<span class="num">' + d + '</span><span class="mini">' + (libre ? x.t : '<i class="fa-solid fa-lock" aria-hidden="true"></i>') + '</span>';
+        b.innerHTML = (d === 25 ? '<i class="fa-solid fa-star estrella" aria-hidden="true"></i>' : '') + '<span class="num">' + d + '</span><span class="mini">' + (libre ? x.t : '<i class="fa-solid fa-lock" aria-hidden="true"></i>') + '</span>';
         b.setAttribute('aria-label', d + ' de diciembre' + (libre ? ': ' + x.t : ', se abre ese día'));
         if (!libre) b.setAttribute('aria-disabled', 'true');
         b.addEventListener('click', () => {
@@ -193,7 +254,7 @@
         const dom = inicioRef + (s.n - 1) * 7 * DIA;
         const div = document.createElement('article');
         div.className = 'ad-semana' + (modo === 'adviento' && s.n === semana ? ' actual' : '');
-        div.innerHTML = '<h3><span class="vela' + (s.color === 'rosa' ? ' rosa' : '') + '" aria-hidden="true"></span>' + s.n + '.ª · ' + s.nombre + '</h3>' +
+        div.innerHTML = '<h3><span class="vela' + (s.color === 'rosa' ? ' rosa' : '') + ((modo === 'adviento' && s.n <= semana) || modo === 'navidad' ? ' encendida' : '') + '" aria-hidden="true"></span>' + s.n + '.ª · ' + s.nombre + '</h3>' +
             '<p class="tema">' + s.tema + '</p>' +
             '<p class="fecha">Domingo ' + fechaTxt(dom) + (modo === 'adviento' && s.n === semana ? ' · <strong>esta semana</strong>' : '') + '</p>' +
             '<p>' + s.texto + '</p>' +
