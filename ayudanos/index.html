@@ -216,6 +216,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../profundiza/search-widget.css">
+    <link rel="stylesheet" href="../assets/sitio.css">
 </head>
 <body>
     <div id="preloader">
@@ -234,22 +236,23 @@
     <div class="progress-container"><div class="progress-bar" id="myBar"></div></div>
     
     <nav>
-        <a href="index.html" class="logo-container">
-            <img src="../icono.png" alt="Cruz de la Capilla" class="nav-logo-img" width="1024" height="559">
+        <a href="../index.html" class="logo-container" aria-label="Capilla Santa Ana, ir al inicio">
+            <img src="../icono.png" alt="" class="nav-logo-img" width="1024" height="559">
             <span class="logo-texto">Capilla Santa Ana</span>
         </a>
         
         <div class="nav-right">
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html#horarios" onclick="closeMenu()"><i class="fas fa-church"></i> Misas</a></li>
-                <li><a href="index.html#comunidad" onclick="closeMenu()"><i class="fas fa-users"></i> Comunidad</a></li>
-                <li><a href="index.html#contacto" onclick="closeMenu()"><i class="fas fa-map-marker-alt"></i> Contacto</a></li>
-                <li><a href="https://www.capillasantaana.com.ar/profundiza" onclick="closeMenu()"><i class="fas fa-book-open"></i> Profundiza</a></li>
-                <li><a href="#" onclick="closeMenu()"><i class="fas fa-hands-helping"></i> Ayudanos</a></li>
-                <li><a onclick="abrirModalDonar(); closeMenu()"><i class="fas fa-heart corazon-late"></i> Sumá tu corazón</a></li>
+                <li><a href="../index.html#horarios" onclick="closeMenu()"><i class="fas fa-church" aria-hidden="true"></i> Misas</a></li>
+                <li><a href="../profundiza/" onclick="closeMenu()"><i class="fas fa-book-open" aria-hidden="true"></i> Profundizá</a></li>
+                <li><a href="../profundiza/sacramentos.html" onclick="closeMenu()"><i class="fas fa-list-check" aria-hidden="true"></i> Sacramentos</a></li>
+                <li><a href="#" class="active" aria-current="page" onclick="closeMenu()"><i class="fas fa-hands-helping" aria-hidden="true"></i> Ayudanos</a></li>
+                <li><a href="../index.html#contacto" onclick="closeMenu()"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Contacto</a></li>
+                <li><a href="#" onclick="abrirModalDonar(); closeMenu(); return false;"><i class="fas fa-heart corazon-late" aria-hidden="true"></i> Donar</a></li>
             </ul>
             <div class="nav-actions">
                 <button class="icon-btn" aria-label="Cambiar modo oscuro" onclick="toggleDarkMode()"><i class="fas fa-moon" id="darkIcon"></i></button>
+                <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar en el sitio" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
                 <button class="menu-toggle" aria-label="Abrir menú" onclick="toggleMenu()">
                     <span></span>
                     <span></span>
@@ -556,5 +559,19 @@
     </script>
     <script src="/sw-register.js" defer></script>
     <script src="../donacion-config.js"></script>
+
+<div class="site-search-overlay" id="siteSearchOverlay">
+    <div class="site-search-box" onclick="event.stopPropagation()">
+        <div class="site-search-input-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="siteSearchInput" placeholder="Buscar en el sitio: misas, sacramentos, oraciones…" autocomplete="off" aria-label="Buscar en el sitio">
+            <button class="site-search-close-btn" onclick="cerrarBusqueda()" aria-label="Cerrar búsqueda"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="site-search-results" id="siteSearchResults"></div>
+    </div>
+</div>
+<script src="../profundiza/search-index.js"></script>
+<script src="../profundiza/search-widget.js"></script>
+<script src="../assets/sitio.js"></script>
 </body>
 </html>

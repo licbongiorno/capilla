@@ -78,23 +78,24 @@
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
     </style>
+    <link rel="stylesheet" href="../assets/sitio.css">
 </head>
 <body>
 
 <nav class="navbar">
-    <a href="../index.html" class="nav-brand"><i class="fa-solid fa-cross"></i> Capilla Santa Ana</a>
+    <a href="../index.html" class="nav-brand" aria-label="Capilla Santa Ana, ir al inicio"><img src="../icono.png" alt="" class="site-logo" width="1024" height="559"> Capilla Santa Ana</a>
     <div class="nav-menu">
         <ul class="nav-links">
             <li><a href="../index.html">Inicio</a></li>
-            <li><a href="juegos.html">Juegos</a></li>
-            <li><a href="index.html">Profundizá</a></li>
+            <li><a href="index.html" class="active">Profundizá</a></li>
+            <li><a href="sacramentos.html">Sacramentos</a></li>
             <li><a href="../ayudanos">Ayudanos</a></li>
-            <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late"></i> Donaciones</a></li>
+            <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late" aria-hidden="true"></i> Donar</a></li>
         </ul>
-        <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
+    </div>
+    <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
             <i class="fa-solid fa-moon"></i>
         </button>
-    </div>
     <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
 </nav>
@@ -324,5 +325,6 @@
 <script src="search-widget.js"></script>
 <script src="/sw-register.js" defer></script>
 <script src="../donacion-config.js"></script>
+<script src="../assets/sitio.js"></script>
 </body>
 </html>

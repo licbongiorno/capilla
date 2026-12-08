@@ -222,31 +222,32 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
         }
         body.dark-mode #btnEnviar { color: #1A1A1A; }
     </style>
+    <link rel="stylesheet" href="../assets/sitio.css">
 </head>
 <body>
 
     <nav class="navbar">
-        <div class="nav-brand">
-            <i class="fa-solid fa-cross"></i> Capilla Santa Ana
-        </div>
+        <a href="../index.html" class="nav-brand" aria-label="Capilla Santa Ana, ir al inicio"><img src="../icono.png" alt="" class="site-logo" width="1024" height="559"> Capilla Santa Ana</a>
         
         <div class="nav-menu">
             <ul class="nav-links">
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="index.html" class="active">Profundizar</a></li>
-                <li><a href="../ayudanos">Ayudanos</a></li>
-                <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late"></i> Donaciones</a></li>
-            </ul>
-            <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
-                <i class="fa-solid fa-moon"></i>
-            </button>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="index.html" class="active">Profundizá</a></li>
+            <li><a href="sacramentos.html">Sacramentos</a></li>
+            <li><a href="../ayudanos">Ayudanos</a></li>
+            <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late" aria-hidden="true"></i> Donar</a></li>
+        </ul>
         </div>
 
-        <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
+        <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+    <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
         <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú">
             <i class="fa-solid fa-bars"></i>
         </button>
     </nav>
+<nav class="site-migas" aria-label="Ruta de navegación"><ol><li><a href="../index.html">Inicio</a></li><li><a href="index.html">Profundizá</a></li><li><span aria-current="page">Muro de la Gratitud</span></li></ol></nav>
 
     <header>
         <h1>Muro de la Gratitud</h1>
@@ -560,5 +561,6 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
     <script src="search-widget.js"></script>
     <script src="/sw-register.js" defer></script>
     <script src="../donacion-config.js"></script>
+<script src="../assets/sitio.js"></script>
 </body>
 </html>
