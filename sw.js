@@ -1,7 +1,7 @@
 // Service Worker de Capilla Santa Ana — cachea el sitio para uso offline básico.
 // Subí el número de versión cada vez que quieras forzar que los visitantes
 // descarten el caché viejo y tomen los archivos nuevos.
-const CACHE_VERSION = 'capilla-sa-v1';
+const CACHE_VERSION = 'capilla-sa-v2';
 
 const PRECACHE_URLS = [
     '/',
@@ -53,17 +53,22 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Assets estáticos (css, js, imágenes, fuentes): caché primero, red de respaldo
+    // Assets estáticos (css, js, imágenes, fuentes): se sirve el caché al instante
+    // y en segundo plano se pide la versión nueva (stale-while-revalidate), así
+    // los cambios del sitio llegan a quien ya lo visitó sin tener que subir la versión.
     event.respondWith(
-        caches.match(req).then((cached) => {
-            if (cached) return cached;
-            return fetch(req).then((res) => {
-                if (res.ok) {
-                    const clone = res.clone();
-                    caches.open(CACHE_VERSION).then((cache) => cache.put(req, clone));
+        caches.open(CACHE_VERSION).then((cache) =>
+            cache.match(req).then((cached) => {
+                const network = fetch(req).then((res) => {
+                    if (res.ok) cache.put(req, res.clone());
+                    return res;
+                }).catch(() => cached);
+                if (cached) {
+                    event.waitUntil(network.catch(() => {}));
+                    return cached;
                 }
-                return res;
-            }).catch(() => cached);
-        })
+                return network;
+            })
+        )
     );
 });

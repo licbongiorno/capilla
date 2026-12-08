@@ -312,6 +312,17 @@
         .btn-primary:hover::before { left: 150%; }
         .btn-primary:hover { background: #ab855a; transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 25px rgba(193, 154, 107, 0.4); }
 
+        .aviso-adviento { max-width: 800px; margin: 30px auto 0; display: flex; align-items: center; gap: 18px; padding: 20px 26px; border-radius: 18px; background: var(--blanco); border: 2px solid #5B2A86; color: var(--texto); text-decoration: none; box-shadow: var(--sombra-fuerte); transition: transform 0.3s; }
+        .aviso-adviento[hidden] { display: none; }
+        .aviso-adviento:hover { transform: translateY(-3px); }
+        .aviso-adviento .aa-icono { flex: 0 0 52px; height: 52px; border-radius: 50%; background: #5B2A86; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .aviso-adviento strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.2; margin-bottom: 4px; color: var(--primario); }
+        .aviso-adviento span { line-height: 1.5; }
+        .aviso-adviento span { font-size: 0.95rem; }
+        .aviso-adviento .aa-flecha { margin-left: auto; color: #5B2A86; font-size: 1.2rem; }
+        body.dark-mode .aviso-adviento { border-color: #C9A6EE; }
+        body.dark-mode .aviso-adviento .aa-icono { background: #C9A6EE; color: #1A1A1A; }
+        body.dark-mode .aviso-adviento .aa-flecha { color: #C9A6EE; }
         #versiculo-diario { max-width: 800px; margin: 0 auto; background: var(--blanco); padding: 50px; border-radius: 20px; box-shadow: var(--sombra-fuerte); text-align: center; border-top: 5px solid var(--acento); position: relative; transition: transform 0.3s; }
         #versiculo-diario:hover { transform: translateY(-5px); }
         #versiculo-diario i.fa-quote-left { font-size: 3rem; color: var(--gold-light); position: absolute; top: 30px; left: 30px; }
@@ -464,6 +475,26 @@
                     <i class="fas fa-sync-alt"></i> Leer otro pasaje
                 </button>
             </div>
+            <a href="profundiza/adviento.html" class="aviso-adviento" id="avisoAdviento" hidden>
+                <span class="aa-icono" aria-hidden="true"><i class="fas fa-fire"></i></span>
+                <span><strong id="aaTitulo">Camino de Adviento</strong><span id="aaTexto">Un paso cada día hacia la Navidad.</span></span>
+                <i class="fas fa-arrow-right aa-flecha" aria-hidden="true"></i>
+            </a>
+            <script>
+            (function () {
+                var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Cordoba', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+                var y = +p[0], hoy = Date.UTC(y, +p[1] - 1, +p[2]);
+                var dow = new Date(Date.UTC(y, 11, 25)).getUTCDay();
+                var inicio = Date.UTC(y, 11, 25 - (dow === 0 ? 7 : dow) - 21), fin = Date.UTC(y, 11, 31);
+                if (hoy < inicio || hoy > fin) return;
+                var el = document.getElementById('avisoAdviento'); el.hidden = false;
+                var d = +p[2], dic = +p[1] === 12;
+                if (dic && d === 24) { document.getElementById('aaTitulo').textContent = 'Nochebuena'; document.getElementById('aaTexto').textContent = 'Abrí la última puerta del Camino de Adviento.'; }
+                else if (dic && d >= 25) { document.getElementById('aaTitulo').textContent = '¡Feliz Navidad!'; document.getElementById('aaTexto').textContent = 'Recorré de nuevo el Camino de Adviento.'; }
+                else if (dic) { document.getElementById('aaTexto').textContent = 'Hoy se abre la puerta ' + d + ' · faltan ' + (25 - d) + ' días para Navidad.'; }
+                else { document.getElementById('aaTexto').textContent = 'Comenzó el Adviento: encendé la primera vela con nosotros.'; }
+            })();
+            </script>
         </section>
 
         <section id="comunidad" class="bg-white">

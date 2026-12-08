@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../icono.svg">
+    <link rel="icon" type="image/png" href="../icono.png">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#5D4037">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Camino de Adviento: calendario diario hacia la Navidad | Capilla Santa Ana</title>
+    <meta name="description" content="Calendario de Adviento católico día por día: una Palabra, un gesto y una oración para cada día de diciembre, la corona de Adviento con sus cuatro velas y las antífonas «Oh». De la Capilla Santa Ana.">
+    <link rel="canonical" href="https://www.capillasantaana.com.ar/profundiza/adviento.html">
+    <meta property="og:title" content="Camino de Adviento | Capilla Santa Ana">
+    <meta property="og:description" content="Un paso cada día hacia la Navidad: Palabra, gesto y oración, con la corona de Adviento.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.capillasantaana.com.ar/profundiza/adviento.html">
+    <meta property="og:image" content="https://www.capillasantaana.com.ar/1.webp">
+
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="search-widget.css">
+
+    <style>
+        :root {
+            --primario: #4A332D;
+            --acento: #966D09;
+            --fondo: #FDFCF0;
+            --blanco: #FFFFFF;
+            --texto: #2C2C2C;
+            --sombra: 0 15px 35px rgba(184, 134, 11, 0.08);
+            --sombra-hover: 0 20px 40px rgba(184, 134, 11, 0.15);
+        }
+
+        body.dark-mode {
+            --primario: #E2E2E2;
+            --acento: #D4AF37;
+            --fondo: #1A1A1A;
+            --blanco: #242424;
+            --texto: #EAEAEA;
+            --sombra: 0 15px 35px rgba(0, 0, 0, 0.4);
+            --sombra-hover: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--fondo); }
+        ::-webkit-scrollbar-thumb { background: var(--acento); border-radius: 10px; }
+
+        * { box-sizing: border-box; transition: background-color 0.4s, color 0.4s; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--fondo);
+            background-image: radial-gradient(circle at 50% -20%, rgba(184,134,11,0.08) 0%, transparent 70%);
+            color: var(--texto);
+            margin: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        header { text-align: center; padding: 40px 20px 40px; position: relative; }
+        header::after { content: '☩'; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 1.5rem; color: var(--acento); opacity: 0.6; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; color: var(--acento); margin: 0; font-weight: 700; text-shadow: 2px 2px 4px rgba(0,0,0,0.02); }
+        .subtitle { font-weight: 300; font-style: italic; color: var(--primario); margin-top: 15px; font-size: 1.1rem; max-width: 600px; margin-inline: auto; }
+
+        .navbar { position: sticky; top: 0; z-index: 3000; background: var(--fondo); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.08); }
+        body.dark-mode .navbar { box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--primario); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-brand i { color: var(--acento); }
+        .nav-menu { display: flex; align-items: center; gap: 30px; }
+        .nav-links { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--texto); font-weight: 500; font-size: 0.95rem; transition: color 0.3s; display: flex; align-items: center; gap: 6px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--acento); }
+        .icon-btn { background: transparent; border: none; box-shadow: none; width: auto; height: auto; font-size: 1.2rem; cursor: pointer; color: var(--acento); }
+        .icon-btn:hover { background: transparent; color: var(--acento); transform: scale(1.1); }
+        .hamburger { display: none; background: transparent; border: none; font-size: 1.5rem; color: var(--primario); cursor: pointer; }
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu { position: fixed; top: 65px; left: -100%; width: 100%; height: calc(100vh - 65px); background: var(--fondo); flex-direction: column; justify-content: center; transition: 0.4s ease-in-out; box-shadow: var(--sombra); z-index: 2999; }
+            .nav-menu.active { left: 0; }
+            .nav-links { flex-direction: column; text-align: center; gap: 30px; }
+            .nav-links a { font-size: 1.2rem; }
+        }
+
+        /* ===================== Camino de Adviento ===================== */
+        :root { --suave: #6B5B53; --linea: rgba(74, 51, 45, 0.12); --tinte: rgba(150, 109, 9, 0.07); --morado: #5B2A86; --rosa: #B4456F; }
+        body.dark-mode { --suave: #B9B0A8; --linea: rgba(255, 255, 255, 0.12); --tinte: rgba(212, 175, 55, 0.08); --morado: #C9A6EE; --rosa: #F2A2C0; }
+        [hidden] { display: none !important; }
+        .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .skip-link { position: absolute; left: -9999px; top: 10px; z-index: 5000; background: var(--blanco); color: var(--primario); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+        .skip-link:focus { left: 10px; }
+
+        .ad-header { text-align: center; padding: 60px 20px 30px; }
+        .ad-header::after { content: none; }
+        .ad-eyebrow { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: var(--morado); font-weight: 700; margin: 0 0 14px; }
+        .ad-header h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 6vw, 3.6rem); color: var(--primario); margin: 0; font-weight: 600; line-height: 1.1; }
+        .ad-header h1 span { display: block; font-size: 0.5em; font-style: italic; font-weight: 500; color: var(--acento); margin-top: 10px; }
+        .ad-estado { margin: 22px auto 0; color: var(--suave); font-size: 1.02rem; max-width: 620px; }
+        .ad-estado strong { color: var(--primario); }
+
+        .ad-wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px 90px; }
+
+        /* Corona */
+        .ad-corona { display: block; margin: 10px auto 0; width: min(300px, 80vw); height: auto; }
+        .ad-corona .llama { transform-box: fill-box; transform-origin: 50% 100%; animation: titila 2.4s ease-in-out infinite; }
+        .ad-corona .llama:nth-of-type(2n) { animation-delay: -1.1s; }
+        @keyframes titila { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(0.92, 1.08); } }
+        .ad-velas-txt { text-align: center; color: var(--suave); font-size: 0.9rem; margin: 6px 0 40px; }
+
+        /* Tarjeta del día */
+        .ad-hoy { background: var(--blanco); border: 1px solid var(--linea); border-radius: 22px; padding: clamp(26px, 5vw, 46px); margin: 0 auto 60px; max-width: 780px; box-shadow: var(--sombra); position: relative; overflow: hidden; }
+        .ad-hoy::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--morado); }
+        .ad-hoy.rosa::before { background: var(--rosa); }
+        .ad-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--morado); font-weight: 700; }
+        .ad-fiesta { display: inline-block; margin-left: 8px; padding: 3px 12px; border-radius: 50px; background: var(--tinte); color: var(--primario); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+        .ad-hoy h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 4vw, 2.4rem); color: var(--primario); margin: 12px 0 18px; font-weight: 600; }
+        .ad-cita { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; line-height: 1.55; color: var(--texto); margin: 0 0 6px; font-style: italic; border-left: 3px solid var(--acento); padding-left: 18px; }
+        .ad-ref { display: block; color: var(--acento); font-size: 0.85rem; font-weight: 600; margin: 0 0 22px 21px; }
+        .ad-antifona { background: var(--tinte); border-radius: 14px; padding: 16px 20px; margin: 0 0 22px; font-size: 0.95rem; line-height: 1.7; }
+        .ad-antifona b { display: block; color: var(--acento); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+        .ad-refl { line-height: 1.8; margin: 0 0 22px; }
+        .ad-bloque { border-top: 1px solid var(--linea); padding-top: 18px; margin-top: 18px; }
+        .ad-bloque h3 { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--acento); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+        .ad-bloque p { margin: 0; line-height: 1.7; }
+        .ad-oracion { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; }
+        .ad-check { display: flex; align-items: center; gap: 12px; margin-top: 16px; cursor: pointer; font-weight: 600; color: var(--primario); min-height: 44px; }
+        .ad-check input { width: 22px; height: 22px; accent-color: var(--morado); cursor: pointer; }
+        .ad-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+        .ad-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 22px; border-radius: 50px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1.5px solid var(--acento); background: transparent; color: var(--primario); text-decoration: none; min-height: 44px; }
+        .ad-btn:hover { background: var(--tinte); }
+        .ad-btn-primario { background: var(--morado); border-color: var(--morado); color: #fff; }
+        .ad-btn-primario:hover { background: #47206a; }
+        body.dark-mode .ad-btn-primario { color: #1A1A1A; }
+        body.dark-mode .ad-btn-primario:hover { background: #dcc4f5; }
+        .ad-link { color: var(--morado); font-weight: 600; }
+
+        /* Calendario de puertas */
+        .ad-titulo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--primario); text-align: center; margin: 0 0 8px; font-weight: 600; }
+        .ad-sub { text-align: center; color: var(--suave); margin: 0 0 26px; font-size: 0.95rem; }
+        .ad-progreso { max-width: 420px; margin: 0 auto 28px; }
+        .ad-barra { height: 10px; border-radius: 10px; background: var(--linea); overflow: hidden; }
+        .ad-barra span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--morado), var(--rosa)); transition: width 0.6s; }
+        .ad-progreso p { text-align: center; font-size: 0.85rem; color: var(--suave); margin: 8px 0 0; }
+        .ad-puertas { list-style: none; margin: 0 0 70px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+        .ad-puerta { width: 100%; aspect-ratio: 1 / 1.1; border-radius: 16px; border: 1px solid var(--linea); background: var(--blanco); color: var(--primario); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: 'Montserrat', sans-serif; position: relative; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+        .ad-puerta .num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+        .ad-puerta .mini { font-size: 0.68rem; color: var(--suave); text-align: center; padding: 0 6px; line-height: 1.25; }
+        .ad-puerta:hover:not([aria-disabled="true"]) { transform: translateY(-3px); border-color: var(--morado); box-shadow: var(--sombra); }
+        .ad-puerta[aria-disabled="true"] { cursor: not-allowed; background: var(--tinte); color: var(--suave); }
+        .ad-puerta[aria-disabled="true"] .num { opacity: 0.55; }
+        .ad-puerta.hoy { border: 2px solid var(--morado); box-shadow: 0 0 0 4px rgba(91, 42, 134, 0.12); }
+        .ad-puerta.hecho::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: 8px; right: 9px; font-size: 0.75rem; color: #fff; background: #2E7D32; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .ad-puerta.activa { background: var(--morado); color: #fff; }
+        .ad-puerta.activa .mini { color: rgba(255,255,255,0.9); }
+        body.dark-mode .ad-puerta.activa { color: #1A1A1A; }
+        body.dark-mode .ad-puerta.activa .mini { color: #1A1A1A; }
+        .ad-puerta.navidad .num { color: var(--acento); }
+        .ad-puerta.activa.navidad .num { color: inherit; }
+
+        /* Semanas y corona en familia */
+        .ad-semanas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin: 0 0 70px; }
+        .ad-semana { background: var(--blanco); border: 1px solid var(--linea); border-radius: 18px; padding: 24px 22px; }
+        .ad-semana.actual { border: 2px solid var(--morado); }
+        .ad-semana .vela { display: inline-block; width: 12px; height: 30px; border-radius: 3px; background: var(--morado); vertical-align: middle; margin-right: 8px; }
+        .ad-semana .vela.rosa { background: var(--rosa); }
+        .ad-semana h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--primario); margin: 0 0 4px; display: flex; align-items: center; }
+        .ad-semana .tema { color: var(--acento); font-weight: 700; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 10px; }
+        .ad-semana p { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.65; }
+        .ad-semana .fecha { color: var(--suave); font-size: 0.8rem; }
+        .ad-semana details summary { cursor: pointer; color: var(--morado); font-weight: 600; font-size: 0.88rem; padding: 6px 0; }
+        .ad-semana details p { font-style: italic; margin-top: 6px; }
+
+        .ad-guia { background: var(--blanco); border: 1px solid var(--linea); border-radius: 22px; padding: clamp(24px, 4vw, 40px); max-width: 780px; margin: 0 auto 30px; }
+        .ad-guia ol { padding-left: 22px; line-height: 1.8; margin: 0; }
+        .ad-guia li { margin-bottom: 8px; }
+        .ad-guia .bendicion { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; background: var(--tinte); border-radius: 14px; padding: 18px 22px; margin: 18px 0 0; line-height: 1.6; }
+        .ad-privado { text-align: center; color: var(--suave); font-size: 0.82rem; margin: 0 0 40px; }
+        .ad-toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); background: var(--primario); color: var(--fondo); padding: 12px 22px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; z-index: 5000; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+        @media (max-width: 600px) {
+            .ad-puertas { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+            .ad-puerta { border-radius: 12px; }
+            .ad-puerta .num { font-size: 1.6rem; }
+            .ad-puerta .mini { display: none; }
+            .ad-acciones .ad-btn { flex: 1 1 100%; }
+        }
+
+        footer { text-align: center; padding: 40px 20px; color: var(--texto); font-size: 0.85rem; border-top: 1px solid var(--linea); }
+        @keyframes latido { 0% { transform: scale(1); } 20% { transform: scale(1.15); } 40% { transform: scale(1); } 60% { transform: scale(1.15); } 80% { transform: scale(1); } 100% { transform: scale(1); } }
+        .corazon-late { animation: latido 1.5s infinite; color: #e74c3c !important; display: inline-block; }
+        .float-container { position: fixed; bottom: calc(30px + env(safe-area-inset-bottom)); right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 999; pointer-events: auto; }
+        .f-btn { width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: none; cursor: pointer; box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4); transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; font-size: 1.8rem; background: #FFF; border: 3px solid #e74c3c; }
+        .f-btn:hover { transform: scale(1.15) rotate(5deg); box-shadow: 0 12px 35px rgba(231, 76, 60, 0.6); }
+        @media (max-width: 768px) { .float-container { right: 15px; bottom: 20px; } .f-btn { width: 60px; height: 60px; font-size: 1.6rem; } }
+        #modalDonar { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
+        #modalDonar.show { display: flex; opacity: 1; }
+        #modalDonar .modal-content { background: #FFF; padding: 50px; border-radius: 20px; width: 100%; max-width: 550px; position: relative; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); margin: auto; }
+        #modalDonar.show .modal-content { transform: scale(1); }
+        #modalDonar .modal-close { position: absolute; top: 25px; right: 25px; background: none; border: none; font-size: 2.5rem; cursor: pointer; color: #333; transition: 0.3s; }
+        #modalDonar .modal-close:hover { color: #e74c3c; transform: rotate(90deg); }
+        #modalDonar .alias-box { font-size: clamp(16px, 4vw, 24px); white-space: nowrap; overflow-x: auto; text-align: center; letter-spacing: 1px; padding: 15px; background-color: var(--fondo); border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; color: var(--primario); font-weight: 700; font-family: monospace; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#adHoy">Saltar al día de hoy</a>
+
+<nav class="navbar">
+    <a href="../index.html" class="nav-brand"><i class="fa-solid fa-cross"></i> Capilla Santa Ana</a>
+    <div class="nav-menu">
+        <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="adviento.html" class="active" aria-current="page">Adviento</a></li>
+            <li><a href="index.html">Profundizá</a></li>
+            <li><a href="../ayudanos">Ayudanos</a></li>
+            <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late"></i> Donaciones</a></li>
+        </ul>
+        <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+    <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<header class="ad-header">
+    <p class="ad-eyebrow">Tiempo de Adviento</p>
+    <h1>Camino de Adviento<span>Un paso cada día hacia la Navidad</span></h1>
+    <p class="ad-estado" id="adEstado">Preparemos juntos el corazón para recibir a Jesús.</p>
+    <svg class="ad-corona" id="adCorona" viewBox="0 0 300 190" role="img" aria-labelledby="adCoronaTxt"><title id="adCoronaTxt">Corona de Adviento</title></svg>
+    <p class="ad-velas-txt" id="adVelasTxt" aria-hidden="true"></p>
+</header>
+
+<main class="ad-wrap" id="contenido">
+
+    <article class="ad-hoy" id="adHoy" aria-live="polite" tabindex="-1">
+        <span class="ad-label"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="hLabel">Hoy</span></span><span class="ad-fiesta" id="hFiesta" hidden></span>
+        <h2 id="hTitulo"></h2>
+        <p class="ad-antifona" id="hAntifona" hidden></p>
+        <blockquote class="ad-cita" id="hCita"></blockquote>
+        <span class="ad-ref" id="hRef"></span>
+        <p class="ad-refl" id="hRefl"></p>
+        <div class="ad-bloque">
+            <h3><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Gesto del día</h3>
+            <p id="hGesto"></p>
+            <label class="ad-check" id="hCheckWrap"><input type="checkbox" id="hCheck"> <span>Lo hice</span></label>
+        </div>
+        <div class="ad-bloque">
+            <h3><i class="fa-solid fa-hands-praying" aria-hidden="true"></i> Oración</h3>
+            <p class="ad-oracion" id="hOracion"></p>
+        </div>
+        <div class="ad-acciones">
+            <button type="button" class="ad-btn ad-btn-primario" id="hCompartir"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartir este día</button>
+            <button type="button" class="ad-btn" id="hVolver" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Volver a hoy</button>
+        </div>
+    </article>
+
+    <section aria-labelledby="calTitulo">
+        <h2 class="ad-titulo" id="calTitulo">Calendario de Adviento</h2>
+        <p class="ad-sub">Cada día se abre una puerta nueva con una Palabra, un gesto y una oración.</p>
+        <div class="ad-progreso">
+            <div class="ad-barra" aria-hidden="true"><span id="adBarra"></span></div>
+            <p id="adProgresoTxt"></p>
+        </div>
+        <ul class="ad-puertas" id="adPuertas"></ul>
+    </section>
+
+    <section aria-labelledby="semTitulo">
+        <h2 class="ad-titulo" id="semTitulo">Las cuatro velas</h2>
+        <p class="ad-sub">Cada domingo encendemos una vela más. Tocá "Oración para encenderla" para rezar en familia.</p>
+        <div class="ad-semanas" id="adSemanas"></div>
+    </section>
+
+    <section class="ad-guia" aria-labelledby="guiaTitulo">
+        <h2 class="ad-titulo" id="guiaTitulo" style="text-align:left">La corona en familia</h2>
+        <ol>
+            <li><strong>Armala:</strong> un círculo de ramas verdes (la vida que no muere) con cuatro velas: tres moradas y una rosa. En el centro puede ir una vela blanca, que se enciende en Navidad.</li>
+            <li><strong>Elegí un momento:</strong> la cena del domingo es ideal. Apaguen la tele y los celulares.</li>
+            <li><strong>Encendé las velas</strong> que correspondan a la semana, leé la Palabra del día y rezá la oración de la vela.</li>
+            <li><strong>Terminen</strong> con un Padrenuestro y cantando "Ven, Señor, no tardes".</li>
+        </ol>
+        <p class="bendicion">Bendición de la corona: «Señor Dios, bendice con tu poder esta corona que vamos a encender. Que su luz nos ilumine y nos prepare para recibir a tu Hijo, que viene a salvarnos. Por Jesucristo, nuestro Señor. Amén.»</p>
+    </section>
+
+    <p class="ad-privado"><i class="fa-solid fa-lock" aria-hidden="true"></i> Los gestos que marcás se guardan solo en este dispositivo. No se envían a ningún lado.</p>
+</main>
+<div class="ad-toast" id="adToast" role="status" aria-live="polite" hidden></div>
+
+<footer>
+    &copy; 2026 Capilla Santa Ana | Que la Palabra ilumine tu vida.
+    <div class="site-credit">
+        <span class="site-credit-text">Sitio diseñado y desarrollado por <strong>Nicolás Bongiorno</strong></span>
+        <a href="https://wa.me/5493516575261?text=Hola%20Nico!%20Vi%20el%20sitio%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20consultarte." target="_blank" rel="noopener" class="site-credit-wa" aria-label="Escribir a Nicolás Bongiorno por WhatsApp">
+            <i class="fab fa-whatsapp"></i> Hablemos
+        </a>
+    </div>
+</footer>
+
+<div class="float-container">
+    <button aria-label="Ayudar a la Capilla" class="f-btn" onclick="abrirModalDonar()">
+        <i class="fas fa-heart corazon-late"></i>
+    </button>
+</div>
+
+<div id="modalDonar">
+    <div class="modal-content">
+        <button class="modal-close" onclick="cerrarModalDonar()" aria-label="Cerrar ventana">
+            <i class="fas fa-times"></i>
+        </button>
+        <i class="fas fa-hand-holding-heart corazon-late" style="font-size: 4rem; color: var(--acento); margin-bottom: 20px;"></i>
+        <h3 style="margin-bottom:15px; color: var(--primario); font-size: 2.2rem; font-family: 'Playfair Display', serif;">Sumá tu Corazón</h3>
+        <p style="font-size: 1.05rem; opacity: 0.9; margin-bottom: 25px; line-height: 1.6; color: #333;">Cada aporte, grande o pequeño, es un abrazo a nuestra comunidad. Gracias a tu generosidad, mantenemos las puertas abiertas, sostenemos el ropero comunitario y Cáritas, y hacemos posible nuestra labor pastoral. <strong>¡Que Dios multiplique tu ayuda!</strong></p>
+        <div class="alias-box" style="margin-bottom: 10px;">
+            <span id="alias-modal">parroquia.fatima.ag</span>
+        </div>
+        <p style="font-size: 0.9rem; color: #555; margin-bottom: 25px; font-weight: 600;">Destinatario: Parroquia De Nuestra Señora De Fátima</p>
+        <button class="btn btn-primary" onclick="copiarAliasModal(this)" style="width: 100%; margin-bottom: 30px; font-size: 1.1rem; padding: 15px; border-radius: 50px; border: none; cursor: pointer; background: var(--acento); color: white; font-weight: bold;"><i class="far fa-copy"></i> Copiar Alias</button>
+        <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 25px;">
+            <p style="font-size: 0.95rem; font-weight: 600; margin-bottom: 15px; color: #333;">Una vez hecha la transferencia, te pedimos que nos compartas el comprobante:</p>
+            <a href="https://wa.me/5493517023789?text=Hola!%20Les%20paso%20el%20comprobante%20de%20mi%20donaci%C3%B3n%20a%20la%20Capilla.%20%C2%A1Bendiciones!" target="_blank" style="background: #25D366; color: white; width: 100%; margin-bottom: 25px; padding: 15px; border-radius: 50px; text-decoration: none; display: inline-block; font-weight: bold;"><i class="fab fa-whatsapp"></i> Compartir Comprobante</a>
+        </div>
+        <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px;">
+            <a href="../ayudanos" style="color: var(--primario); font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;"><i class="fas fa-hands-helping"></i> Ver otras formas de colaborar</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const icon = document.querySelector('.icon-btn i');
+        if (document.body.classList.contains('dark-mode')) { icon.classList.replace('fa-moon', 'fa-sun'); localStorage.setItem('theme', 'dark'); }
+        else { icon.classList.replace('fa-sun', 'fa-moon'); localStorage.setItem('theme', 'light'); }
+    }
+    window.onload = () => {
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.icon-btn i').classList.replace('fa-moon', 'fa-sun');
+        }
+    };
+    function toggleMenu() {
+        const navMenu = document.querySelector('.nav-menu');
+        const hamburgerIcon = document.querySelector('.hamburger i');
+        navMenu.classList.toggle('active');
+        if (navMenu.classList.contains('active')) { hamburgerIcon.classList.replace('fa-bars', 'fa-xmark'); }
+        else { hamburgerIcon.classList.replace('fa-xmark', 'fa-bars'); }
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            const navMenu = document.querySelector('.nav-menu');
+            const hamburgerIcon = document.querySelector('.hamburger i');
+            if (navMenu) navMenu.classList.remove('active');
+            if (hamburgerIcon) hamburgerIcon.classList.replace('fa-xmark', 'fa-bars');
+        });
+    });
+    function abrirModalDonar() {
+        document.getElementById('modalDonar').classList.add('show');
+        const navMenu = document.querySelector('.nav-menu');
+        const hamburgerIcon = document.querySelector('.hamburger i');
+        if (navMenu && navMenu.classList.contains('active')) { navMenu.classList.remove('active'); if (hamburgerIcon) hamburgerIcon.classList.replace('fa-xmark', 'fa-bars'); }
+    }
+    function cerrarModalDonar() { document.getElementById('modalDonar').classList.remove('show'); }
+    function copiarAliasModal(btn) {
+        const alias = document.getElementById('alias-modal').innerText;
+        navigator.clipboard.writeText(alias);
+        const oldTxt = btn.innerHTML;
+        btn.innerHTML = "<i class='fas fa-check'></i> ¡ALIAS COPIADO!";
+        btn.style.backgroundColor = "#25D366"; btn.style.color = "white";
+        setTimeout(() => { btn.innerHTML = oldTxt; btn.style.backgroundColor = "var(--acento)"; }, 3000);
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === "Escape") cerrarModalDonar(); });
+    document.getElementById('modalDonar').addEventListener('click', (e) => { if (e.target === document.getElementById('modalDonar')) cerrarModalDonar(); });
+</script>
+
+<div class="site-search-overlay" id="siteSearchOverlay">
+    <div class="site-search-box" onclick="event.stopPropagation()">
+        <div class="site-search-input-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="siteSearchInput" placeholder="Buscar mazos, quizzes, sabías que, glosario..." autocomplete="off">
+            <button class="site-search-close-btn" onclick="cerrarBusqueda()" aria-label="Cerrar búsqueda"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="site-search-results" id="siteSearchResults"></div>
+    </div>
+</div>
+
+<script src="data-adviento.js"></script>
+<script src="adviento.js"></script>
+<script src="search-index.js"></script>
+<script src="search-widget.js"></script>
+<script src="/sw-register.js" defer></script>
+<script src="../donacion-config.js"></script>
+</body>
+</html>

@@ -25,6 +25,7 @@ const SEARCH_INDEX = [
     { title: "Sopa de Letras Católica", desc: "Encontrá las palabras católicas escondidas en la grilla.", cat: "Dinámicas", url: "sopa-letras.html", icon: "fa-magnifying-glass" },
     { title: "Verdadero o Falso Relámpago", desc: "Rondas rápidas de preguntas sobre santos, Biblia y más.", cat: "Dinámicas", url: "verdadero-falso.html", icon: "fa-bolt" },
     { title: "Crucigrama Católico", desc: "Crucigramas por tema: Santos, Sacramentos, Biblia y Navidad.", cat: "Dinámicas", url: "crucigrama.html", icon: "fa-table-cells" },
+    { title: "Camino de Adviento", desc: "Calendario de Adviento: Palabra, gesto y oración para cada día de diciembre, corona de Adviento y antífonas «Oh».", cat: "Oración", url: "adviento.html", icon: "fa-fire" },
     { title: "Caminos de Interioridad: Ejercicios Espirituales", desc: "Recomendador personal y 21 maestros de oración (Ignacio, Teresa, Lectio Divina...) con práctica guiada.", cat: "Oración", url: "ejercicios.html", icon: "fa-dove" },
 
     // 12 mazos
