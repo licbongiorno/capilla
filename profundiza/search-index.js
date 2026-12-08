@@ -25,7 +25,7 @@ const SEARCH_INDEX = [
     { title: "Sopa de Letras Católica", desc: "Encontrá las palabras católicas escondidas en la grilla.", cat: "Dinámicas", url: "sopa-letras.html", icon: "fa-magnifying-glass" },
     { title: "Verdadero o Falso Relámpago", desc: "Rondas rápidas de preguntas sobre santos, Biblia y más.", cat: "Dinámicas", url: "verdadero-falso.html", icon: "fa-bolt" },
     { title: "Crucigrama Católico", desc: "Crucigramas por tema: Santos, Sacramentos, Biblia y Navidad.", cat: "Dinámicas", url: "crucigrama.html", icon: "fa-table-cells" },
-    { title: "Caminos de Interioridad: Ejercicios Espirituales", desc: "21 maestros de oración (Ignacio, Teresa, Juan de la Cruz, Lectio Divina...) con práctica guiada.", cat: "Oración", url: "ejercicios.html", icon: "fa-dove" },
+    { title: "Caminos de Interioridad: Ejercicios Espirituales", desc: "Recomendador personal y 21 maestros de oración (Ignacio, Teresa, Lectio Divina...) con práctica guiada.", cat: "Oración", url: "ejercicios.html", icon: "fa-dove" },
 
     // 12 mazos
     { title: "Mazo: Niños (4 a 6)", desc: "Semillitas de amor para hablar de Jesús con los más chicos.", cat: "Mazo de cartas", url: "nenes4-6.html", icon: "fa-child-reaching" },

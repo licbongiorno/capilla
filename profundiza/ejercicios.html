@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#5D4037">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Caminos de Interioridad: 21 Maestros y Ejercicios Espirituales | Capilla Santa Ana</title>
-    <meta name="description" content="Ejercicios espirituales guiados de 21 maestros de la tradición cristiana: San Ignacio, Santa Teresa, San Juan de la Cruz, la Lectio Divina, los Padres del Desierto y más. Con temporizador, respiración y espacio privado para tu propósito.">
+    <meta name="description" content="Recomendador y ejercicios espirituales guiados de 21 maestros de la tradición cristiana: San Ignacio, Santa Teresa, San Juan de la Cruz, la Lectio Divina, los Padres del Desierto y más. Con temporizador, respiración y espacio privado para tu propósito.">
     <link rel="canonical" href="https://www.capillasantaana.com.ar/profundiza/ejercicios.html">
     <meta property="og:title" content="Caminos de Interioridad | Capilla Santa Ana">
     <meta property="og:description" content="21 maestros y ejercicios espirituales para orar en lo cotidiano, con práctica guiada.">
@@ -206,7 +206,68 @@
         .ci-estado { font-size: 0.82rem; color: var(--acento); font-weight: 600; min-height: 1.3em; margin-top: 8px; }
         .ci-linkbtn { background: none; border: none; color: var(--suave); text-decoration: underline; font-family: 'Montserrat', sans-serif; font-size: 0.82rem; cursor: pointer; padding: 8px 4px; min-height: 44px; }
 
+        /* --- Recomendador --- */
+        .ci-reco { background: var(--blanco); border: 1px solid var(--linea); border-radius: 22px; padding: clamp(28px, 5vw, 50px); margin: 0 auto 80px; box-shadow: var(--sombra); }
+        .ci-reco .ci-dia-label { display: flex; justify-content: center; }
+        .ci-reco .ci-seccion-titulo { margin-top: 10px; }
+        .ci-reco-grupo { border: none; margin: 0 0 30px; padding: 0; }
+        .ci-reco-grupo legend { font-weight: 600; color: var(--primario); margin-bottom: 14px; font-size: 1rem; padding: 0; }
+        .ci-reco-grupo legend span { font-weight: 400; color: var(--suave); font-size: 0.85rem; }
+        .ci-reco-opciones { display: flex; flex-wrap: wrap; gap: 10px; }
+        .ci-op { position: relative; }
+        .ci-op input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .ci-op span { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 10px 18px; border-radius: 50px; border: 1px solid var(--linea); background: var(--fondo); font-size: 0.88rem; cursor: pointer; line-height: 1.3; }
+        .ci-op span i { color: var(--acento); }
+        .ci-op span:hover { border-color: var(--acento); }
+        .ci-op input:checked + span { background: var(--primario); color: var(--fondo); border-color: var(--primario); }
+        .ci-op input:checked + span i { color: inherit; }
+        .ci-op input:focus-visible + span { outline: 3px solid var(--acento); outline-offset: 2px; }
+        .ci-op input:disabled + span { opacity: 0.4; cursor: not-allowed; }
+        .ci-reco-aviso { font-size: 0.82rem; color: var(--suave); min-height: 1.3em; margin: 10px 0 0; }
+        .ci-reco-acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .ci-reco-res { margin-top: 10px; }
+        .ci-reco-res:focus { outline: none; }
+        .ci-reco-res > h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--primario); margin: 40px 0 6px; font-weight: 600; border-top: 1px solid var(--linea); padding-top: 34px; }
+        .ci-reco-res > p { color: var(--suave); margin: 0 0 24px; font-size: 0.92rem; }
+        .ci-reco-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+        .ci-rec { border: 1px solid var(--linea); border-radius: 18px; padding: 24px 26px; background: var(--fondo); display: grid; gap: 10px; }
+        .ci-rec-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .ci-rec-pos { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--acento); font-weight: 700; }
+        .ci-rec h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: var(--primario); margin: 0; font-weight: 600; line-height: 1.2; }
+        .ci-rec-obra { font-size: 0.84rem; color: var(--suave); font-style: italic; margin: 0; }
+        .ci-rec ul { margin: 4px 0 0; padding-left: 20px; line-height: 1.7; font-size: 0.93rem; }
+        .ci-rec ul strong { color: var(--primario); }
+        .ci-rec .ci-breve { margin: 6px 0 0; }
+        .ci-rec .ci-acciones { margin-top: 8px; }
+        .ci-afinidad { display: inline-flex; gap: 4px; color: var(--acento); font-size: 0.8rem; }
+        .ci-afinidad .apagado { opacity: 0.25; }
+
+        .ci-breve { background: var(--tinte); border-radius: 14px; padding: 16px 20px; line-height: 1.75; margin: 0; }
+        .ci-breve strong { color: var(--primario); }
+        .ci-f-para { font-size: 1.05rem; line-height: 1.75; color: var(--primario); font-style: italic; margin: 18px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; }
+        .ci-lista { margin: 0; padding-left: 22px; line-height: 1.8; }
+        .ci-lista li { margin-bottom: 10px; }
+        .ci-tag-nivel { background: transparent; border: 1px solid var(--acento); color: var(--acento); }
+        .ci-detalles { margin-top: 18px; border: 1px solid var(--linea); border-radius: 14px; padding: 4px 20px; background: var(--blanco); }
+        .ci-detalles summary { cursor: pointer; font-weight: 600; color: var(--primario); padding: 12px 0; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+        .ci-detalles[open] summary { margin-bottom: 10px; }
+        .ci-detalles .ci-pasos { margin-bottom: 8px; }
+
+        /* --- Cuaderno --- */
+        .ci-cuaderno { margin: 90px auto 0; max-width: 820px; }
+        .ci-cuaderno-lista { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; }
+        .ci-entrada { background: var(--blanco); border: 1px solid var(--linea); border-radius: 16px; padding: 20px 24px; }
+        .ci-entrada-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+        .ci-entrada h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--primario); margin: 0; font-weight: 600; }
+        .ci-entrada time { font-size: 0.78rem; color: var(--suave); }
+        .ci-entrada p { margin: 10px 0 6px; white-space: pre-wrap; line-height: 1.7; }
+        .ci-entrada .ci-linkbtn { padding-left: 0; color: var(--acento); }
+        .ci-cuaderno-vacio { text-align: center; color: var(--suave); background: var(--blanco); border: 1px dashed var(--linea); border-radius: 16px; padding: 30px 20px; margin: 0 0 20px; }
+        .ci-cuaderno .ci-acciones { justify-content: center; }
+
         @media (max-width: 600px) {
+            .ci-op span { font-size: 0.84rem; padding: 9px 14px; }
+            .ci-reco-acciones .ci-btn, .ci-rec .ci-btn { flex: 1 1 100%; }
             .ci-header { padding: 50px 18px 34px; }
             .ci-dialog { max-height: 100%; height: 100%; max-width: 100%; border-radius: 0; margin: 0; }
             .ci-grid { grid-template-columns: 1fr; }
@@ -276,6 +337,41 @@
         </div>
     </section>
 
+    <section class="ci-reco" id="recomendador" aria-labelledby="recoTitulo">
+        <span class="ci-dia-label"><i class="fa-solid fa-compass" aria-hidden="true"></i> Recomendador personal</span>
+        <h2 class="ci-seccion-titulo" id="recoTitulo">¿Qué estás buscando?</h2>
+        <p class="ci-seccion-sub">Contanos qué te mueve hoy y te sugerimos los caminos que mejor pueden ayudarte. Tus respuestas quedan solo en este dispositivo.</p>
+
+        <form id="recoForm" novalidate>
+            <fieldset class="ci-reco-grupo">
+                <legend>1 · ¿Qué te gustaría vivir o sanar? <span>(elegí hasta 3)</span></legend>
+                <div class="ci-reco-opciones" id="recoNecesidades"></div>
+                <p class="ci-reco-aviso" id="recoAviso" role="status" aria-live="polite"></p>
+            </fieldset>
+            <fieldset class="ci-reco-grupo">
+                <legend>2 · ¿Cuánto tiempo tenés?</legend>
+                <div class="ci-reco-opciones">
+                    <label class="ci-op"><input type="radio" name="recoTiempo" value="3"><span><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Solo unos minutos</span></label>
+                    <label class="ci-op"><input type="radio" name="recoTiempo" value="10" checked><span><i class="fa-solid fa-clock" aria-hidden="true"></i> Entre 5 y 10 minutos</span></label>
+                    <label class="ci-op"><input type="radio" name="recoTiempo" value="15"><span><i class="fa-solid fa-hourglass" aria-hidden="true"></i> 15 minutos o más</span></label>
+                </div>
+            </fieldset>
+            <fieldset class="ci-reco-grupo">
+                <legend>3 · ¿Cómo es hoy tu vida de oración?</legend>
+                <div class="ci-reco-opciones">
+                    <label class="ci-op"><input type="radio" name="recoNivel" value="1" checked><span><i class="fa-solid fa-seedling" aria-hidden="true"></i> Estoy empezando</span></label>
+                    <label class="ci-op"><input type="radio" name="recoNivel" value="2"><span><i class="fa-solid fa-leaf" aria-hidden="true"></i> Rezo con cierta regularidad</span></label>
+                    <label class="ci-op"><input type="radio" name="recoNivel" value="3"><span><i class="fa-solid fa-tree" aria-hidden="true"></i> Tengo un camino recorrido</span></label>
+                </div>
+            </fieldset>
+            <div class="ci-reco-acciones">
+                <button type="submit" class="ci-btn ci-btn-primario"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Ver mis recomendaciones</button>
+                <button type="button" class="ci-linkbtn" id="recoLimpiar">Empezar de nuevo</button>
+            </div>
+        </form>
+        <div class="ci-reco-res" id="recoResultados" tabindex="-1"></div>
+    </section>
+
     <section aria-labelledby="catalogoTitulo" id="catalogo" tabindex="-1">
         <h2 class="ci-seccion-titulo" id="catalogoTitulo">Los 21 maestros</h2>
         <p class="ci-seccion-sub">Buscá por santo, obra o palabra clave, o elegí un enfoque práctico.</p>
@@ -297,6 +393,17 @@
         </div>
     </section>
 
+    <section class="ci-cuaderno" id="cuaderno" aria-labelledby="cuadernoTitulo">
+        <h2 class="ci-seccion-titulo" id="cuadernoTitulo">Mi cuaderno espiritual</h2>
+        <p class="ci-seccion-sub"><i class="fa-solid fa-lock" aria-hidden="true"></i> Tus propósitos y reflexiones, guardados solo en este dispositivo.</p>
+        <ul class="ci-cuaderno-lista" id="cuadernoLista"></ul>
+        <p class="ci-cuaderno-vacio" id="cuadernoVacio">Todavía no anotaste nada. Al terminar una práctica guiada, escribí tu propósito: va a aparecer acá para que puedas volver a él.</p>
+        <div class="ci-acciones" id="cuadernoAcciones">
+            <button type="button" class="ci-btn" id="cuadernoDescargar"><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar mi cuaderno (.txt)</button>
+            <button type="button" class="ci-linkbtn" id="cuadernoBorrar">Borrar todo el cuaderno</button>
+        </div>
+    </section>
+
     <p class="ci-nota-pastoral"><i class="fa-solid fa-hands-praying" aria-hidden="true"></i> Estas fichas son una puerta de entrada. Si sentís el deseo de profundizar o de hacer Ejercicios completos, acercate a la Capilla: un acompañamiento espiritual puede ayudarte a discernir el camino que Dios tiene para vos.</p>
 </main>
 
@@ -311,6 +418,7 @@
             <h2 id="fTitulo" tabindex="-1"></h2>
             <p class="ci-f-obras" id="fObras"></p>
             <div class="ci-tags" id="fTags"></div>
+            <p class="ci-f-para" id="fPara"></p>
 
             <h3><i class="fa-solid fa-seedling" aria-hidden="true"></i> Idea central</h3>
             <p class="ci-f-idea" id="fIdea"></p>
@@ -321,6 +429,21 @@
 
             <h3><i class="fa-solid fa-book-bible" aria-hidden="true"></i> Texto sugerido</h3>
             <p class="ci-texto"><i class="fa-solid fa-bookmark" aria-hidden="true"></i><span id="fTexto"></span></p>
+
+            <h3><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Si tenés solo 3 minutos</h3>
+            <p class="ci-breve" id="fBreve"></p>
+
+            <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Consejos y dificultades frecuentes</h3>
+            <ul class="ci-lista" id="fConsejos"></ul>
+
+            <h3><i class="fa-solid fa-apple-whole" aria-hidden="true"></i> Frutos que suele dar</h3>
+            <div class="ci-tags" id="fFrutos"></div>
+
+            <h3><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i> Para profundizar</h3>
+            <p class="ci-f-idea" id="fProfunda"></p>
+
+            <h3><i class="fa-solid fa-compass" aria-hidden="true"></i> Te puede ayudar a…</h3>
+            <ul class="ci-lista" id="fNecesidades"></ul>
 
             <div class="ci-f-acciones">
                 <div class="ci-nav-maestros">
@@ -339,6 +462,11 @@
 
             <span class="ci-p-paso">1 · Consigna inicial</span>
             <p class="ci-p-consigna" id="pConsigna"></p>
+            <p class="ci-breve" id="pBreve" hidden></p>
+            <details class="ci-detalles">
+                <summary><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> Ver los pasos mientras rezás</summary>
+                <ol class="ci-pasos" id="pPasos"></ol>
+            </details>
 
             <span class="ci-p-paso">2 · Respirá y aquietate</span>
             <div class="ci-respira">
@@ -357,6 +485,7 @@
                     <label><input type="radio" name="ciDur" value="3"><span>3 min</span></label>
                     <label><input type="radio" name="ciDur" value="5" checked><span>5 min</span></label>
                     <label><input type="radio" name="ciDur" value="10"><span>10 min</span></label>
+                    <label><input type="radio" name="ciDur" value="15"><span>15 min</span></label>
                     <label><input type="radio" name="ciDur" value="0"><span>Sin temporizador</span></label>
                 </fieldset>
                 <div class="ci-reloj" id="pReloj" aria-hidden="true">05:00</div>
@@ -483,6 +612,7 @@
 </div>
 
 <script src="data-ejercicios.js"></script>
+<script src="data-ejercicios-guia.js"></script>
 <script src="ejercicios.js"></script>
 <script src="search-index.js"></script>
 <script src="search-widget.js"></script>
