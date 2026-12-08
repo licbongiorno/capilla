@@ -8,6 +8,7 @@ const SEARCH_INDEX = [
     { title: "Calendario Litúrgico", desc: "Tiempos, colores litúrgicos y fiestas importantes del año.", cat: "Catequesis", url: "calendario.html", icon: "fa-calendar-alt" },
     { title: "Glosario de la Fe", desc: "Diccionario simple y amigable de términos de la Iglesia.", cat: "Catequesis", url: "glosario.html", icon: "fa-book" },
     { title: "La Santa Misa", desc: "El misterio, los símbolos y el silencio de la Liturgia.", cat: "Catequesis", url: "misas.html", icon: "fa-church" },
+    { title: "Sacramentos: requisitos y cómo empezar", desc: "Bautismo, Comunión, Confirmación, casamiento, confesión y Unción: qué se necesita, padrinos y consultas por WhatsApp.", cat: "Catequesis", url: "sacramentos.html", icon: "fa-list-check" },
     { title: "Vivir la Liturgia", desc: "Un recorrido por los 7 Sacramentos.", cat: "Catequesis", url: "vivirliturgia.html", icon: "fa-ring" },
     { title: "Vidas que Inspiran", desc: "Encuentros con los Santos y personas que dejaron huella.", cat: "Catequesis", url: "vidas.html", icon: "fa-dove" },
 
