@@ -189,7 +189,7 @@
         }
         .modal.show .modal-content { transform: scale(1); }
 
-        .close-btn {
+        .close-btn { background: none; border: none; padding: 0; font-family: inherit;
             position: absolute; top: 20px; right: 25px; font-size: 2rem;
             color: var(--primario); cursor: pointer; line-height: 1;
         }
@@ -272,7 +272,7 @@
 
 <div id="misaModal" class="modal" onclick="cerrarModal()">
     <div class="modal-content" onclick="event.stopPropagation()">
-        <span class="close-btn" onclick="cerrarModal()">&times;</span>
+        <button type="button" class="close-btn" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
         <div class="modal-icon" id="mIcon"></div>
         <h2 id="mTitle"></h2>
         <div class="modal-text" id="mText"></div>

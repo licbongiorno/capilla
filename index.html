@@ -115,7 +115,7 @@
 
     <style>
         :root {
-            --primario: #5D4037; --acento: #966F3F; --fondo: #F5F5F0; --blanco: #FFFFFF;
+            --primario: #5D4037; --acento: #7F5C33; --fondo: #F5F5F0; --blanco: #FFFFFF;
             --texto: #2D2D2D; --verde-wa: #25D366; --google-maps: #4285F4;
             --gold-light: rgba(193, 154, 107, 0.2); --sombra: 0 10px 30px rgba(0,0,0,0.08);
             --sombra-fuerte: 0 15px 40px rgba(93, 64, 55, 0.15);
@@ -268,6 +268,27 @@
         .next-mass-banner { background: var(--acento); color: white; padding: 15px 35px; border-radius: 50px; margin-bottom: 30px; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: var(--sombra-fuerte); display: inline-block; animation: flotar 3s ease-in-out infinite; }
                 
         .quick-links { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+        a.next-mass-banner { text-decoration: none; }
+        a.next-mass-banner:hover { filter: brightness(1.08); }
+        body.dark-mode .next-mass-banner { color: #1A1A1A; }
+        @media (max-width: 600px) { .next-mass-banner { padding: 12px 22px; font-size: 0.85rem; letter-spacing: 0.8px; } }
+
+        /* Próxima misa (sección Horarios) */
+        .proxima-misa { margin-top: 22px; padding: 24px 22px; border-radius: 16px; background: var(--blanco); border: 1px solid var(--gold-light); text-align: center; }
+        .pm-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; color: var(--acento); margin: 0; }
+        .pm-fecha { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; color: var(--primario); margin: 8px 0 4px; line-height: 1.25; }
+        .pm-falta { font-weight: 700; color: var(--texto); margin: 0; }
+        .pm-hoy { display: inline-block; background: #0F7A3F; color: #fff; padding: 4px 14px; border-radius: 50px; font-size: 0.85rem; }
+        .pm-siguiente { font-size: 0.9rem; color: var(--texto); margin: 10px 0 0; }
+        .pm-agendar { font-size: 0.85rem; font-weight: 700; color: var(--primario); margin: 18px 0 0; }
+        .pm-acciones { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
+        .pm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 50px; font-family: inherit; font-size: 0.9rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 2px solid var(--primario); background: transparent; color: var(--primario); }
+        .pm-btn:hover { background: var(--primario); color: var(--blanco); }
+        .pm-btn-principal { background: var(--primario); color: var(--blanco); }
+        .pm-btn-principal:hover { filter: brightness(1.15); }
+        .pm-nota { font-size: 0.82rem; color: var(--texto); margin: 14px 0 0; }
+        .pm-nota a { color: var(--primario); font-weight: 700; }
+        @media (max-width: 600px) { .pm-btn { flex: 1 1 100%; } .proxima-misa { padding: 20px 14px; } .pm-fecha { font-size: 1.3rem; } }
         .quick-btn { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 10px; transition: all 0.3s; cursor: pointer; }
         .quick-btn:hover { background: white; color: var(--primario); transform: translateY(-3px) scale(1.05); }
 
@@ -330,9 +351,9 @@
         .social-links a:hover { color: white; transform: translateY(-8px) scale(1.1); }
 
         .site-credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; text-align: center; margin-top: 18px; }
-        .site-credit-text { font-size: 0.78rem; opacity: 0.7; }
+        .site-credit-text { font-size: 0.78rem; opacity: 1; }
         .site-credit-text strong { opacity: 1; font-weight: 700; color: #ccc; }
-        .site-credit-wa { display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #fff; padding: 6px 14px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.75rem; transition: transform 0.2s ease, opacity 0.2s ease; white-space: nowrap; }
+        .site-credit-wa { display: inline-flex; align-items: center; gap: 6px; background: #0F7A3F; color: #fff; padding: 6px 14px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.75rem; transition: transform 0.2s ease, opacity 0.2s ease; white-space: nowrap; }
         .site-credit-wa:hover { transform: translateY(-2px); opacity: 0.9; }
 
         /* Foco de teclado visible (accesibilidad) */
@@ -405,7 +426,7 @@
             </picture>
                         
             <div class="hero-content">
-                <div class="next-mass-banner fade-up"><i class="fas fa-hands-helping"></i> Un hogar de puertas abiertas</div>
+                <a href="#horarios" class="next-mass-banner fade-up" id="pmBanner"><i class="fas fa-church" aria-hidden="true"></i> <span id="pmBannerTexto">Un hogar de puertas abiertas</span></a>
                 <h1 class="fade-up">Bienvenido a Casa</h1>
                 <h2 class="fade-up">Tu refugio espiritual está aquí. Un espacio de encuentro, paz y vida en comunidad en el corazón de Villa Parque Santa Ana.</h2>
                                 
@@ -580,6 +601,20 @@
                     
                     <div style="background: var(--fondo); padding: 15px; border-radius: 12px; font-size: 0.95rem; text-align: left; border-left: 4px solid var(--acento);">
                         <i class="fas fa-pray" style="color:var(--acento); margin-right:8px;"></i> <strong>Confesiones:</strong> Antes de cada misa.
+                    </div>
+
+                    <div class="proxima-misa" id="proximaMisa" hidden>
+                        <p class="pm-label">Próxima misa</p>
+                        <p class="pm-fecha" id="pmFecha"></p>
+                        <p class="pm-falta" id="pmFalta"></p>
+                        <p class="pm-siguiente" id="pmSiguiente"></p>
+                        <p class="pm-agendar" id="pmAgendarTitulo">Guardala en tu calendario:</p>
+                        <div class="pm-acciones" role="group" aria-labelledby="pmAgendarTitulo">
+                            <a class="pm-btn pm-btn-principal" id="pmGoogle" href="#" target="_blank" rel="noopener"><i class="fab fa-google" aria-hidden="true"></i> Google Calendar</a>
+                            <button type="button" class="pm-btn" id="pmIcs"><i class="fas fa-calendar-plus" aria-hidden="true"></i> iPhone / Outlook</button>
+                            <a class="pm-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-31.6826622,-64.4578168" target="_blank" rel="noopener"><i class="fas fa-route" aria-hidden="true"></i> Cómo llegar</a>
+                        </div>
+                        <p class="pm-nota">Al agendar se guardan todas las misas (2º y 4º domingo) con un recordatorio. Si hay cambios, avisamos por el <a href="#contacto">canal de difusión</a>.</p>
                     </div>
                 </div>
             </div>
@@ -879,5 +914,76 @@
     </script>
     <script src="/sw-register.js" defer></script>
     <script src="donacion-config.js"></script>
+<script>
+// Próxima misa: 2º y 4º domingo de cada mes a las 18:30 (hora de Córdoba, UTC-3, sin horario de verano).
+(function () {
+    const HORA = 18, MIN = 30, DURACION_MIN = 60, OFFSET_AR = -3;
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    // Instante UTC de una misa en una fecha argentina dada
+    const instante = (a, m, d) => Date.UTC(a, m, d, HORA - OFFSET_AR, MIN);
+    function misasDelMes(a, m) {
+        const dow = new Date(Date.UTC(a, m, 1)).getUTCDay();
+        const primerDomingo = 1 + ((7 - dow) % 7);
+        return [primerDomingo + 7, primerDomingo + 21].map((d) => ({ a, m, d, t: instante(a, m, d) }));
+    }
+    function proximas(n) {
+        const ahora = Date.now();
+        const ar = new Date(ahora + OFFSET_AR * 3600e3);
+        let a = ar.getUTCFullYear(), m = ar.getUTCMonth();
+        const lista = [];
+        while (lista.length < n) {
+            misasDelMes(a, m).forEach((x) => { if (x.t + DURACION_MIN * 60e3 > ahora && lista.length < n) lista.push(x); });
+            if (++m > 11) { m = 0; a++; }
+        }
+        return lista;
+    }
+    const [p1, p2] = proximas(2);
+    const ahora = Date.now();
+    const hoyAR = new Date(ahora + OFFSET_AR * 3600e3);
+    const esHoy = p1.a === hoyAR.getUTCFullYear() && p1.m === hoyAR.getUTCMonth() && p1.d === hoyAR.getUTCDate();
+    const enCurso = ahora >= p1.t;
+    const dias = Math.round((Date.UTC(p1.a, p1.m, p1.d) - Date.UTC(hoyAR.getUTCFullYear(), hoyAR.getUTCMonth(), hoyAR.getUTCDate())) / 86400e3);
+    const fechaLarga = (x) => `domingo ${x.d} de ${MESES[x.m]}`;
+    const hora = `${HORA}:${String(MIN).padStart(2, '0')} hs`;
+
+    const banner = document.getElementById('pmBannerTexto');
+    const horaCorta = `${HORA}:${String(MIN).padStart(2, '0')}`;
+    if (banner) banner.textContent = enCurso ? 'Misa en curso'
+        : esHoy ? 'Hoy hay misa · ' + horaCorta
+        : `Próxima misa: dom ${p1.d}/${p1.m + 1} · ${horaCorta}`;
+
+    const caja = document.getElementById('proximaMisa');
+    if (!caja) return;
+    document.getElementById('pmFecha').textContent = `${fechaLarga(p1).replace(/^d/, 'D')} · ${hora}`;
+    document.getElementById('pmFalta').innerHTML = enCurso ? '<span class="pm-hoy">Está sucediendo ahora</span>'
+        : esHoy ? '<span class="pm-hoy">¡Es hoy!</span>'
+        : dias === 1 ? 'Es mañana' : `Faltan ${dias} días`;
+    document.getElementById('pmSiguiente').textContent = `La siguiente: ${fechaLarga(p2)}.`;
+    caja.hidden = false;
+
+    // Agendar: evento recurrente (2º y 4º domingo) con recordatorio 2 horas antes
+    const z = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const RRULE = 'RRULE:FREQ=MONTHLY;BYDAY=2SU,4SU';
+    const TITULO = 'Misa en la Capilla Santa Ana';
+    const LUGAR = 'Capilla Santa Ana, Villa Parque Santa Ana, Córdoba, Argentina';
+    const DETALLE = 'Misa del 2º y 4º domingo. Confesiones antes de cada misa. www.capillasantaana.com.ar';
+    const inicio = z(p1.t), fin = z(p1.t + DURACION_MIN * 60e3);
+    document.getElementById('pmGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+        + '&text=' + encodeURIComponent(TITULO) + '&dates=' + inicio + '/' + fin
+        + '&recur=' + encodeURIComponent(RRULE) + '&location=' + encodeURIComponent(LUGAR)
+        + '&details=' + encodeURIComponent(DETALLE) + '&ctz=America/Argentina/Cordoba';
+    document.getElementById('pmIcs').addEventListener('click', () => {
+        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Capilla Santa Ana//Misas//ES', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+            'UID:misas-2-4-domingo@capillasantaana.com.ar', 'DTSTAMP:' + z(Date.now()), 'DTSTART:' + inicio, 'DTEND:' + fin, RRULE,
+            'SUMMARY:' + TITULO, 'LOCATION:' + LUGAR.replace(/,/g, '\\,'), 'DESCRIPTION:' + DETALLE.replace(/,/g, '\\,'),
+            'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + TITULO, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = 'misas-capilla-santa-ana.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+})();
+</script>
 </body>
 </html>

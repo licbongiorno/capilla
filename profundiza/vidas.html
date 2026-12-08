@@ -22,7 +22,7 @@
 
     <style>
         :root {
-            --oro-viejo: #B8860B;
+            --oro-viejo: #8A6508;
             --oro-brillante: #D4AF37;
             --pergamino: #FDFCF0;
             --texto-sagrado: #2C2C2C;
@@ -175,7 +175,7 @@
 
         .vida-meta-card {
             font-size: 0.8rem;
-            color: #888;
+            color: #666;
             margin-bottom: 15px;
             font-style: italic;
         }
@@ -238,7 +238,7 @@
         }
         .modal.mostrar .modal-content { transform: scale(1); }
 
-        .close-btn {
+        .close-btn { background: none; border: none; padding: 0; font-family: inherit;
             position: absolute; top: 20px; right: 30px;
             font-size: 2.5rem; cursor: pointer; color: var(--charcoal);
             line-height: 1;
@@ -432,7 +432,7 @@
 
 <div id="modal" class="modal" onclick="cerrarVista()">
     <div class="modal-content" onclick="event.stopPropagation()">
-        <span class="close-btn" onclick="cerrarVista()">&times;</span>
+        <button type="button" class="close-btn" onclick="cerrarVista()" aria-label="Cerrar">&times;</button>
         <div id="modalData"></div>
         <a id="waLink" class="wa-share" target="_blank">
             <i class="fab fa-whatsapp"></i> COMPARTIR TESTIMONIO
@@ -508,7 +508,7 @@
         }
 
         if (vidasFiltradas.length === 0) {
-            grid.innerHTML = "<p style='text-align:center; grid-column: 1 / -1; color: #888; font-style:italic;'>No se encontraron testimonios. Intenta con otra palabra.</p>";
+            grid.innerHTML = "<p style='text-align:center; grid-column: 1 / -1; color: #666; font-style:italic;'>No se encontraron testimonios. Intenta con otra palabra.</p>";
             btnCargarMas.style.display = 'none';
             return;
         }

@@ -24,7 +24,7 @@
         /* PALETA DE COLORES Y MODO OSCURO */
         :root {
             --primario: #5D4037; 
-            --acento: #966F3F; 
+            --acento: #7F5C33; 
             --fondo: #F5F5F0; 
             --blanco: #FFFFFF;
             --texto: #2D2D2D; 
@@ -163,7 +163,7 @@
         /* FOOTER */
         footer { text-align: center; padding: 20px; margin-top: auto; background: var(--blanco); color: var(--primario); box-shadow: 0 -4px 15px rgba(0,0,0,0.03); }
         .f-title { font-weight: 700; font-size: 1rem; }
-        .f-sub { font-size: 0.8rem; opacity: 0.6; margin-top: 5px; }
+        .f-sub { font-size: 0.8rem; opacity: 1; margin-top: 5px; }
 
 /* --- Navbar Nuevo --- */
 .navbar {
@@ -297,7 +297,7 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
         <i class="fas fa-times toast-close" onclick="closeToast('toast-liturgico')"></i>
     </div>
 
-    <div id="toast-diccionario">
+    <div id="toast-diccionario" role="status" aria-live="polite">
         <div class="dic-title" id="dic-word">Palabra</div>
         <div id="dic-def">Definición de la palabra.</div>
     </div>
@@ -346,7 +346,7 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
                         <span class="color-badge bg-blanco"><i class="fas fa-palette"></i> Blanco / Dorado</span>
                         <span class="date-badge" id="fecha-navidad"><i class="fas fa-calendar-alt"></i> Cargando fecha...</span>
                     </div>
-                    <p>¡Llegó la luz! Celebramos el milagro de que Dios se hizo uno de nosotros. Este tiempo se extiende hasta la fiesta del Bautismo del Señor, e incluye la llegada de los Reyes Magos o <span class="diccionario" onclick="mostrarDefinicion('Epifanía', 'Viene del griego y significa manifestación. Es la fiesta donde Jesús se da a conocer al mundo entero, representado por los Reyes Magos.')">Epifanía</span>.</p>
+                    <p>¡Llegó la luz! Celebramos el milagro de que Dios se hizo uno de nosotros. Este tiempo se extiende hasta la fiesta del Bautismo del Señor, e incluye la llegada de los Reyes Magos o <span class="diccionario" role="button" tabindex="0" onclick="mostrarDefinicion('Epifanía', 'Viene del griego y significa manifestación. Es la fiesta donde Jesús se da a conocer al mundo entero, representado por los Reyes Magos.')">Epifanía</span>.</p>
                     
                     <div class="time-box">
                         <span class="step-title"><i class="fas fa-person-praying"></i> ¿Cómo vivirlo? Acciones concretas:</span>
@@ -396,14 +396,14 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
                         <span class="color-badge bg-blanco"><i class="fas fa-palette"></i> Blanco / Dorado</span>
                         <span class="date-badge" id="fecha-pascua"><i class="fas fa-calendar-alt"></i> Cargando fecha...</span>
                     </div>
-                    <p>Es el corazón de nuestra fe. ¡Jesús venció a la muerte! Celebramos su Resurrección durante 50 días exactos, finalizando con el fuego de <span class="diccionario" onclick="mostrarDefinicion('Pentecostés', 'Significa cincuenta días. Es la fiesta donde celebramos la venida del Espíritu Santo como lenguas de fuego sobre los apóstoles.')">Pentecostés</span>.</p>
+                    <p>Es el corazón de nuestra fe. ¡Jesús venció a la muerte! Celebramos su Resurrección durante 50 días exactos, finalizando con el fuego de <span class="diccionario" role="button" tabindex="0" onclick="mostrarDefinicion('Pentecostés', 'Significa cincuenta días. Es la fiesta donde celebramos la venida del Espíritu Santo como lenguas de fuego sobre los apóstoles.')">Pentecostés</span>.</p>
                     
                     <div class="time-box">
                         <span class="step-title"><i class="fas fa-person-praying"></i> ¿Cómo vivirlo? Acciones concretas:</span>
                         <ul class="action-list">
                             <li><i></i> <strong>Domingos de fiesta:</strong> El domingo de Pascua no es uno solo. Celebrá cada domingo de estos 50 días con un postre lindo o comida especial.</li>
                             <li><i></i> <strong>Agua bendita:</strong> Llevate agua bendecida en la Vigilia Pascual a tu casa y persignate con ella antes de salir a trabajar.</li>
-                            <li><i></i> <strong>Regina Coeli:</strong> En este tiempo, la Iglesia no reza el Ángelus al mediodía, sino el <span class="diccionario" onclick="mostrarDefinicion('Regina Coeli', 'Del latín Reina del Cielo. Es una oración mariana muy alegre para festejar con la Virgen que Jesús resucitó.')">Regina Coeli</span>. Aprendelo y rezalo en familia.</li>
+                            <li><i></i> <strong>Regina Coeli:</strong> En este tiempo, la Iglesia no reza el Ángelus al mediodía, sino el <span class="diccionario" role="button" tabindex="0" onclick="mostrarDefinicion('Regina Coeli', 'Del latín Reina del Cielo. Es una oración mariana muy alegre para festejar con la Virgen que Jesús resucitó.')">Regina Coeli</span>. Aprendelo y rezalo en familia.</li>
                         </ul>
                     </div>
                 </div>

@@ -64,6 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.target === overlay) cerrarBusqueda();
         });
     }
+    // Accesibilidad: los elementos con role="button" responden a Enter y Espacio como un botón real.
+    document.addEventListener('keydown', (e) => {
+        const el = e.target;
+        if ((e.key === 'Enter' || e.key === ' ') && el.getAttribute && el.getAttribute('role') === 'button' && el.tagName !== 'BUTTON') {
+            e.preventDefault();
+            el.click();
+        }
+    });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') cerrarBusqueda();
         if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {

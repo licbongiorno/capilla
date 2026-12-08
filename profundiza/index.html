@@ -24,7 +24,7 @@
         /* PALETA DE COLORES Y MODO OSCURO */
         :root {
             --primario: #5D4037; 
-            --acento: #966F3F; 
+            --acento: #7F5C33; 
             --fondo: #F5F5F0; 
             --blanco: #FFFFFF;
             --texto: #2D2D2D; 
@@ -141,7 +141,7 @@
         /* FOOTER Y WHATSAPP */
         footer { text-align: center; padding: 20px; margin-top: auto; background: var(--blanco); color: var(--primario); box-shadow: 0 -4px 15px rgba(0,0,0,0.03); }
         .f-title { font-weight: 700; font-size: 1rem; }
-        .f-sub { font-size: 0.8rem; opacity: 0.6; margin-top: 5px; }
+        .f-sub { font-size: 0.8rem; opacity: 1; margin-top: 5px; }
 
         /* --- Animación de Corazón --- */
         @keyframes latido { 0% { transform: scale(1); } 20% { transform: scale(1.15); } 40% { transform: scale(1); } 60% { transform: scale(1.15); } 80% { transform: scale(1); } 100% { transform: scale(1); } }
@@ -170,6 +170,7 @@
                 scroll-behavior: auto !important;
             }
         }
+        body.dark-mode .tool-btn { color: #1A1A1A; }
     </style>
 </head>
 <body>

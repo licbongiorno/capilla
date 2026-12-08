@@ -1,7 +1,7 @@
 /* app-cartas.css */
 :root {
     --primario: #5D4037; 
-    --acento: #966F3F; 
+    --acento: #7F5C33; 
     --fondo: #F5F5F0; 
     --blanco: #FFFFFF;
     --texto: #2D2D2D; 
@@ -86,8 +86,8 @@ main.deck-container {
 }
 
 /* --- Breadcrumb --- */
-.breadcrumb { max-width: 900px; margin: 0 auto; width: 100%; padding: 14px 20px 0; font-size: 0.85rem; color: var(--texto); opacity: 0.75; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.breadcrumb a { color: var(--texto); text-decoration: none; opacity: 0.85; transition: color 0.3s; }
+.breadcrumb { max-width: 900px; margin: 0 auto; width: 100%; padding: 14px 20px 0; font-size: 0.85rem; color: var(--texto); opacity: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.breadcrumb a { color: var(--texto); text-decoration: none; opacity: 1; transition: color 0.3s; }
 .breadcrumb a:hover { color: var(--acento); text-decoration: underline; }
 .breadcrumb .sep { opacity: 0.5; }
 .breadcrumb .current { color: var(--primario); font-weight: 600; opacity: 1; }
@@ -139,6 +139,7 @@ body.dark-mode .card-display { box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
 .btn-share { background: transparent; color: var(--acento); border: 2px solid var(--acento); }
 .btn-share:hover { background: var(--acento); color: var(--blanco); }
 .btn-next { background: var(--primario); color: white; box-shadow: 0 4px 15px rgba(93, 64, 55, 0.4); }
+body.dark-mode .btn-next { color: #1A1A1A; }
 .btn-next:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(93, 64, 55, 0.6); }
 
 /* Flotante Donar */

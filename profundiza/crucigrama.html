@@ -57,7 +57,7 @@
             .nav-links { flex-direction: column; text-align: center; gap: 30px; }
             .nav-links a { font-size: 1.2rem; }
         }
-        .breadcrumb { max-width: 900px; margin: 18px auto 0; padding: 0 20px; font-size: 0.85rem; opacity: 0.75; }
+        .breadcrumb { max-width: 900px; margin: 18px auto 0; padding: 0 20px; font-size: 0.85rem; opacity: 1; }
         .breadcrumb a { color: var(--acento); text-decoration: none; }
         .breadcrumb a:hover { text-decoration: underline; }
         footer { text-align: center; padding: 40px; color: var(--primario); font-size: 0.85rem; }
@@ -116,8 +116,8 @@
         <div class="crucigrama-layout">
             <div class="crossword-grid" id="crosswordGrid"></div>
             <div class="clues-columns">
-                <ul class="clues-list" id="cluesAcross"><h4>Horizontales</h4></ul>
-                <ul class="clues-list" id="cluesDown"><h4>Verticales</h4></ul>
+                <div class="clues-col"><h4 class="clues-titulo">Horizontales</h4><ul class="clues-list" id="cluesAcross"></ul></div>
+                <div class="clues-col"><h4 class="clues-titulo">Verticales</h4><ul class="clues-list" id="cluesDown"></ul></div>
             </div>
         </div>
         <button class="btn-juego outline" style="margin-top: 25px;" onclick="verificar(true)"><i class="fa-solid fa-check"></i> Verificar</button>
@@ -394,13 +394,16 @@
     function pintarPistas() {
         const acrossUl = document.getElementById('cluesAcross');
         const downUl = document.getElementById('cluesDown');
-        acrossUl.innerHTML = '<h4>Horizontales</h4>';
-        downUl.innerHTML = '<h4>Verticales</h4>';
+        acrossUl.innerHTML = '';
+        downUl.innerHTML = '';
         crucigrama.entradas.forEach((e, idx) => {
             const li = document.createElement('li');
             li.innerHTML = `<span>${e.numero}.</span> ${e.pista}`;
             li.dataset.idx = idx;
             li.onclick = () => seleccionarEntrada(idx);
+            li.tabIndex = 0;
+            li.setAttribute('aria-label', `${e.numero} ${e.dir === 0 ? 'horizontal' : 'vertical'}: ${e.pista}`);
+            li.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); seleccionarEntrada(idx); } };
             (e.dir === 0 ? acrossUl : downUl).appendChild(li);
         });
     }

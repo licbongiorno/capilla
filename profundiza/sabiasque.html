@@ -24,7 +24,7 @@
         /* PALETA DE COLORES Y MODO OSCURO */
         :root {
             --primario: #5D4037; 
-            --acento: #966F3F; 
+            --acento: #7F5C33; 
             --fondo: #F5F5F0; 
             --blanco: #FFFFFF;
             --texto: #2D2D2D; 
@@ -95,7 +95,7 @@
         /* FOOTER Y WHATSAPP */
         footer { text-align: center; padding: 20px; margin-top: auto; background: var(--blanco); color: var(--primario); box-shadow: 0 -4px 15px rgba(0,0,0,0.03); }
         .f-title { font-weight: 700; font-size: 1rem; }
-        .f-sub { font-size: 0.8rem; opacity: 0.6; margin-top: 5px; }
+        .f-sub { font-size: 0.8rem; opacity: 1; margin-top: 5px; }
 
 /* --- Navbar Nuevo --- */
 .navbar { position: sticky; top: 0; z-index: 3000; background: var(--fondo); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.1); }
@@ -350,7 +350,7 @@
         // Función para cambiar el Modo Oscuro
         function toggleDarkMode() {
             document.body.classList.toggle('dark-mode');
-            const icon = document.querySelector('.icon-btn i');
+            const icon = document.querySelector('.theme-toggle i');
             
             if (document.body.classList.contains('dark-mode')) {
                 icon.classList.replace('fa-moon', 'fa-sun');
@@ -426,12 +426,12 @@
         // Cargar tema guardado al abrir la página
         window.onload = () => {
             const savedTheme = localStorage.getItem('theme');
-            const icon = document.querySelector('.icon-btn i');
+            const icon = document.querySelector('.theme-toggle i');
             
             // Chequea si el usuario ya tenía el modo oscuro activado
             if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.body.classList.add('dark-mode');
-                icon.classList.replace('fa-moon', 'fa-sun');
+                if (icon) icon.classList.replace('fa-moon', 'fa-sun');
             }
         };
     </script>

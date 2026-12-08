@@ -94,8 +94,8 @@
         }
 
         /* CONTENEDOR */
-        .breadcrumb { max-width: 600px; margin: 0 auto 10px; padding: 0 20px; font-size: 0.8rem; color: var(--texto); opacity: 0.7; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; text-align: center; }
-        .breadcrumb a { color: var(--texto); text-decoration: none; opacity: 0.85; }
+        .breadcrumb { max-width: 600px; margin: 0 auto 10px; padding: 0 20px; font-size: 0.8rem; color: var(--texto); opacity: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; text-align: center; }
+        .breadcrumb a { color: var(--texto); text-decoration: none; opacity: 1; }
         .breadcrumb a:hover { color: var(--acento); text-decoration: underline; }
         .breadcrumb .sep { opacity: 0.5; }
         .breadcrumb .current { color: var(--primario); font-weight: 600; opacity: 1; }
@@ -167,7 +167,7 @@
         }
         .btn-sec:hover { background: #F2F4F4; }
 
-        .mazo-footer { text-align: center; padding: 20px; font-size: 11px; font-weight: 500; color: #95A5A6; margin-top: auto; letter-spacing: 1px; text-transform: uppercase; }
+        .mazo-footer { text-align: center; padding: 20px; font-size: 11px; font-weight: 500; color: #5F6B6D; margin-top: auto; letter-spacing: 1px; text-transform: uppercase; }
     
 /* --- Navbar Nuevo --- */
 .navbar { position: sticky; top: 0; z-index: 3000; background: var(--caja-bg); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.1); }
@@ -414,7 +414,7 @@ function renderQuestion() {
     c.opts.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn";
-        btn.innerHTML = `<span style="opacity:0.4; font-weight:800; padding-right:5px;">${String.fromCharCode(65+idx)}.</span> <span>${opt}</span>`;
+        btn.innerHTML = `<span style="opacity:0.75; font-weight:800; padding-right:5px;">${String.fromCharCode(65+idx)}.</span> <span>${opt}</span>`;
         btn.onclick = () => checkAns(idx, btn);
         container.appendChild(btn);
     });
