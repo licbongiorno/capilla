@@ -42,6 +42,12 @@
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.capillasantaana.com.ar/profundiza/cuaresma.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://www.capillasantaana.com.ar/profundiza/ejercicios.html</loc>

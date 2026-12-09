@@ -504,8 +504,21 @@
                 var y = +p[0], hoy = Date.UTC(y, +p[1] - 1, +p[2]);
                 var dow = new Date(Date.UTC(y, 11, 25)).getUTCDay();
                 var inicio = Date.UTC(y, 11, 25 - (dow === 0 ? 7 : dow) - 21), fin = Date.UTC(y, 11, 31);
+                var el = document.getElementById('avisoAdviento');
+                // Cuaresma: del Miércoles de Ceniza al Domingo de Pascua
+                var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+                var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+                var pascua = Date.UTC(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1), ceniza = pascua - 46 * 864e5;
+                if (hoy >= ceniza && hoy <= pascua) {
+                    var falta = Math.round((pascua - hoy) / 864e5), n = 47 - falta;
+                    el.href = 'profundiza/cuaresma.html'; el.classList.add('aviso-cuaresma'); el.hidden = false;
+                    el.querySelector('.aa-icono i').className = falta === 0 ? 'fas fa-sun' : 'fas fa-cross';
+                    document.getElementById('aaTitulo').textContent = falta === 0 ? '¡Felices Pascuas!' : 'Camino de Cuaresma';
+                    document.getElementById('aaTexto').textContent = falta === 0 ? 'Cristo resucitó. ¡Aleluya!' : (n === 1 ? 'Hoy es Miércoles de Ceniza: empezá el camino hacia la Pascua.' : 'Día ' + n + ' de 47 · faltan ' + falta + (falta === 1 ? ' día' : ' días') + ' para la Pascua.');
+                    return;
+                }
                 if (hoy < inicio || hoy > fin) return;
-                var el = document.getElementById('avisoAdviento'); el.hidden = false;
+                el.hidden = false;
                 var d = +p[2], dic = +p[1] === 12;
                 if (dic && d === 24) { document.getElementById('aaTitulo').textContent = 'Nochebuena'; document.getElementById('aaTexto').textContent = 'Abrí la última puerta del Camino de Adviento.'; }
                 else if (dic && d >= 25) { document.getElementById('aaTitulo').textContent = '¡Feliz Navidad!'; document.getElementById('aaTexto').textContent = 'Recorré de nuevo el Camino de Adviento.'; }
