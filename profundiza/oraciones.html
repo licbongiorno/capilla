@@ -425,7 +425,7 @@
     <section id="otras" aria-labelledby="otrTitulo">
         <h2 class="sc-titulo" id="otrTitulo">Oraciones para cada momento</h2>
         <div class="ro-oraciones">
-            <article class="ro-or" id="santa-ana"><h3>Oración a Santa Ana, nuestra patrona</h3>
+            <article class="ro-or" id="santa-ana"><h3>Oración a Santa Ana, nuestra patrona <a href="santa-ana.html" style="font-size:.75rem; font-family:Montserrat,sans-serif; font-weight:600; color:var(--acento)">· Su historia</a></h3>
                 <p>Gloriosa Santa Ana, madre de la Virgen María y abuela de Jesús: vos que esperaste con fe y supiste educar en el amor de Dios a la Madre del Salvador, cuidá a nuestras familias. Te encomendamos a nuestros abuelos y a nuestros chicos, a los que están solos y a los que sufren. Enseñanos a rezar con paciencia y a confiar siempre en la bondad de Dios. Intercedé por nuestra Capilla y por todo nuestro barrio. Amén.</p></article>
             <article class="ro-or" id="angel-de-la-guarda"><h3>Ángel de la Guarda</h3>
                 <p>Ángel de la Guarda, dulce compañía, no me desampares ni de noche ni de día. No me dejes solo, que me perdería. Amén.</p></article>
@@ -439,7 +439,7 @@
                 <p>San Miguel Arcángel, defiéndenos en la lucha. Sé nuestro amparo contra la perversidad y las asechanzas del demonio. Reprímale Dios, pedimos suplicantes, y tú, Príncipe de la milicia celestial, arroja al infierno con el divino poder a Satanás y a los otros espíritus malignos que andan dispersos por el mundo para la perdición de las almas. Amén.</p></article>
             <article class="ro-or" id="bendicion-de-la-mesa"><h3>Bendición de la mesa</h3>
                 <p>Bendice, Señor, estos alimentos que vamos a recibir, bendice a quienes los prepararon, y da pan a los que no tienen. Amén.</p></article>
-            <article class="ro-or" id="por-los-difuntos"><h3>Por los difuntos</h3>
+            <article class="ro-or" id="por-los-difuntos"><h3>Por los difuntos <a href="difuntos.html" style="font-size:.75rem; font-family:Montserrat,sans-serif; font-weight:600; color:var(--acento)">· Más oraciones</a></h3>
                 <p>Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Que descansen en paz. Amén.</p></article>
             <article class="ro-or" id="antes-de-dormir"><h3>Antes de dormir</h3>
                 <p>Gracias, Señor, por este día. Perdoná lo que hice mal y ayudame a empezar mañana con un corazón nuevo. Cuidá a mi familia y a todos los que quiero, y a los que hoy no tienen dónde dormir. En tus manos pongo mi descanso. Amén.</p></article>
@@ -702,7 +702,7 @@
 
     // Copiar y compartir cada oración
     document.querySelectorAll('.ro-or').forEach(function (a) {
-        var t = a.querySelector('h3').textContent, p = a.querySelector('p').innerText.trim();
+        var t = a.querySelector('h3').firstChild.textContent.trim(), p = a.querySelector('p').innerText.trim();
         var box = document.createElement('div'); box.className = 'ro-acc';
         var cp = document.createElement('button'); cp.type = 'button'; cp.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i> Copiar';
         cp.setAttribute('aria-label', 'Copiar ' + t);

@@ -509,6 +509,14 @@
                 var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
                 var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
                 var pascua = Date.UTC(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1), ceniza = pascua - 46 * 864e5;
+                var mes = +p[1], dd = +p[2];
+                if (mes === 7 && dd >= 17 && dd <= 26) {
+                    el.href = 'profundiza/' + (dd === 26 ? 'santa-ana.html' : 'novenas.html#santa-ana'); el.hidden = false;
+                    el.querySelector('.aa-icono i').className = 'fas fa-people-roof';
+                    document.getElementById('aaTitulo').textContent = dd === 26 ? '¡Feliz día de Santa Ana!' : 'Novena a Santa Ana';
+                    document.getElementById('aaTexto').textContent = dd === 26 ? 'Hoy celebramos a nuestra patrona, la abuela de Jesús.' : 'Hoy rezamos el día ' + (dd - 16) + ' de la novena a nuestra patrona.';
+                    return;
+                }
                 if (hoy >= ceniza && hoy <= pascua) {
                     var falta = Math.round((pascua - hoy) / 864e5), n = 47 - falta;
                     el.href = 'profundiza/cuaresma.html'; el.classList.add('aviso-cuaresma'); el.hidden = false;
@@ -758,6 +766,7 @@
     <footer class="fade-up">
         <h3 style="color: white; margin-bottom: 10px; font-size: 2rem;">Capilla Santa Ana</h3>
         <p style="font-size: 1.1rem;">Dependiente de la Arquidiócesis de Córdoba.</p>
+        <p style="font-size: 1rem; margin-top: 8px;">Nuestra patrona: <a href="profundiza/santa-ana.html" style="color: #E8C56A; font-weight: 700;">Santa Ana, madre de la Virgen María</a> · Fiesta el 26 de julio</p>
         
         <div class="social-links">
             <a href="https://www.facebook.com/share/1eNqdVNbnw/" target="_blank" rel="noopener" aria-label="Seguinos en Facebook"><i class="fab fa-facebook"></i></a>

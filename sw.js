@@ -1,7 +1,7 @@
 // Service Worker de Capilla Santa Ana — cachea el sitio para uso offline básico.
 // Subí el número de versión cada vez que quieras forzar que los visitantes
 // descarten el caché viejo y tomen los archivos nuevos.
-const CACHE_VERSION = 'capilla-sa-v4';
+const CACHE_VERSION = 'capilla-sa-v5';
 
 const PRECACHE_URLS = [
     '/',
