@@ -417,7 +417,7 @@ const glosarioTerminos = [
     { 
         id: "genuflexion",
         termino: "Genuflexión", 
-        definicion: "Gesto de doblar la rodilla derecha hasta tocar el suelo como señal de máxima adoración y respeto, reservado únicamente frente a Jesús presente en el Sagrario.",
+        definicion: "Gesto de doblar la rodilla derecha hasta tocar el suelo como señal de máxima adoración y respeto, reservado sobre todo a Jesús presente en el Sagrario (y a la Cruz el Viernes Santo).",
         categoria: "Liturgia y Sacramentos"
     },
     { 
@@ -777,7 +777,7 @@ const glosarioTerminos = [
     { 
         id: "querubin",
         termino: "Querubín", 
-        definicion: "Ángel perteneciente a un coro celestial muy cercano a Dios. Su nombre significa 'los que rezan' o 'los que interceden'.",
+        definicion: "Ángel perteneciente a un coro celestial muy cercano a Dios. En la Biblia custodian la presencia de Dios (como sobre el Arca de la Alianza); la tradición interpretó su nombre como 'plenitud de sabiduría'.",
         categoria: "Doctrina y Fe"
     },
 
@@ -959,7 +959,7 @@ const glosarioTerminos = [
     { 
         id: "yahve",
         termino: "Yahvé", 
-        definicion: "Nombre sagrado de Dios revelado a Moisés. Significa 'Yo soy el que soy', indicando que Él es la fuente inagotable de toda la vida y que siempre está presente a nuestro lado.",
+        definicion: "Nombre sagrado de Dios revelado a Moisés. Significa 'Yo soy el que soy', indicando que Él es la fuente inagotable de toda la vida y que siempre está presente a nuestro lado. Por respeto, en la liturgia católica no se pronuncia este nombre: se dice 'el Señor', como hacían los judíos.",
         categoria: "Biblia"
     },
 

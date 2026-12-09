@@ -9,7 +9,7 @@ const temasCrucigrama = [
         palabras: [
             { palabra: "FRANCISCO", pista: "Papa argentino, tomó su nombre por amor a los pobres y la naturaleza." },
             { palabra: "TERESITA", pista: "Doctora de la Iglesia que vivió su 'caminito' de humildad y amor." },
-            { palabra: "DOMINGO", pista: "Fundó la orden de los predicadores, muy devota del Rosario." },
+            { palabra: "DOMINGO", pista: "Fundó la orden de los predicadores, gran difusor del Rosario." },
             { palabra: "IGNACIO", pista: "Fundador de los jesuitas; antes fue soldado español." },
             { palabra: "AGUSTÍN", pista: "Obispo de Hipona, autor de 'Las Confesiones'." },
             { palabra: "MÓNICA", pista: "Madre que oró años enteros por la conversión de su hijo." },
