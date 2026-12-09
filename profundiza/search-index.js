@@ -30,6 +30,8 @@ const SEARCH_INDEX = [
     { title: "Verdadero o Falso Relámpago", desc: "Rondas rápidas de preguntas sobre santos, Biblia y más.", cat: "Dinámicas", url: "verdadero-falso.html", icon: "fa-bolt" },
     { title: "Crucigrama Católico", desc: "Crucigramas por tema: Santos, Sacramentos, Biblia y Navidad.", cat: "Dinámicas", url: "crucigrama.html", icon: "fa-table-cells" },
     { title: "Camino de Adviento", desc: "Calendario de Adviento: Palabra, gesto y oración para cada día de diciembre, corona de Adviento y antífonas «Oh».", cat: "Oración", url: "adviento.html", icon: "fa-fire" },
+    { title: "Agenda de la Capilla", desc: "Horarios de Misa, Cenas Solidarias, ropero, talleres, grupos juveniles y fechas especiales: Semana Santa, fiesta patronal, Navidad.", cat: "Comunidad", url: "agenda.html", icon: "fa-calendar-days" },
+    { title: "Pedir una intención para la Misa", desc: "Enviá tu intención por salud, un difunto, acción de gracias, familia o trabajo para la próxima Misa.", cat: "Comunidad", url: "../index.html#intenciones", icon: "fa-hands-praying" },
     { title: "Santa Ana", desc: "Historia de Santa Ana, madre de la Virgen María y abuela de Jesús, patrona de la Capilla. Fiesta del 26 de julio, Día de los Abuelos y oraciones.", cat: "Oración", url: "santa-ana.html", icon: "fa-people-roof" },
     { title: "Novenas", desc: "Novena a Santa Ana, novena a la Virgen de Luján y novena de Navidad, día por día.", cat: "Oración", url: "novenas.html", icon: "fa-calendar-check" },
     { title: "Novena a la Virgen de Luján", desc: "Nueve días con la patrona de la Argentina, del 29 de abril al 7 de mayo.", cat: "Oración", url: "novenas.html#lujan", icon: "fa-crown" },

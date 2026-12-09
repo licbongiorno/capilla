@@ -120,14 +120,6 @@
     }
     </script>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-
     <style>
         :root {
             --primario: #5D4037; --acento: #7F5C33; --fondo: #F5F5F0; --blanco: #FFFFFF;
@@ -348,6 +340,25 @@
         .form-box input, .form-box textarea { width: 100%; padding: 20px; margin-bottom: 25px; border-radius: 12px; border: 1px solid #ddd; font-family: inherit; background: var(--blanco); color: var(--texto); font-size: 1.05rem; transition: border 0.3s, box-shadow 0.3s; }
         .form-box input:focus, .form-box textarea:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 10px rgba(193, 154, 107, 0.2); }
 
+
+        /* Buzón de intenciones */
+        .int-label { display: block; font-weight: 700; color: var(--primario); font-size: .95rem; margin: 0 0 10px; }
+        .int-tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+        .int-tipos button { font-family: inherit; font-size: .85rem; font-weight: 600; color: var(--primario); background: var(--blanco); border: 1.5px solid rgba(0,0,0,.12); border-radius: 12px; padding: 10px 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; }
+        .int-tipos button i { color: var(--acento); }
+        .int-tipos button[aria-checked="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+        .int-tipos button[aria-checked="true"] i { color: #fff; }
+        body.dark-mode .int-tipos button { border-color: rgba(255,255,255,.15); }
+        body.dark-mode .int-tipos button[aria-checked="true"], body.dark-mode .int-tipos button[aria-checked="true"] i { color: #1A1A1A; }
+        .int-misa { display: flex; gap: 10px; align-items: center; font-size: .92rem; background: var(--blanco); border-radius: 12px; padding: 12px 16px; margin: -5px 0 18px; }
+        .int-misa i { color: var(--acento); }
+        .int-error { color: #B3261E; font-weight: 600; font-size: .9rem; margin: -6px 0 12px; }
+        .int-error:empty { display: none; }
+        body.dark-mode .int-error { color: #FF8A80; }
+        .int-nota { font-size: .85rem; text-align: center; margin: 16px 0 0; line-height: 1.6; }
+        .int-nota a { color: var(--primario); font-weight: 700; }
+        @media (max-width: 520px) { .int-tipos { grid-template-columns: repeat(2, 1fr); } .form-box { padding: 30px 22px; } }
+
         /* Ajuste clave para el texto del ALIAS en celulares */
         .alias-box { font-size: clamp(16px, 4vw, 24px); white-space: nowrap; overflow-x: auto; text-align: center; letter-spacing: 1px; padding: 15px; background-color: var(--fondo); border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; color: var(--primario); font-weight: 700; font-family: monospace; }
         body.dark-mode .alias-box { background-color: #222; border-color: #333; color: var(--acento); }
@@ -431,6 +442,7 @@
                 <li><a href="#horarios" onclick="closeMenu()"><i class="fas fa-church" aria-hidden="true"></i> Misas</a></li>
                 <li><a href="profundiza/" onclick="closeMenu()"><i class="fas fa-book-open" aria-hidden="true"></i> Profundizá</a></li>
                 <li><a href="profundiza/sacramentos.html" onclick="closeMenu()"><i class="fas fa-list-check" aria-hidden="true"></i> Sacramentos</a></li>
+                <li><a href="profundiza/agenda.html" onclick="closeMenu()"><i class="far fa-calendar-days" aria-hidden="true"></i> Agenda</a></li>
                 <li><a href="ayudanos/" onclick="closeMenu()"><i class="fas fa-hands-helping" aria-hidden="true"></i> Ayudanos</a></li>
                 <li><a href="#contacto" onclick="closeMenu()"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Contacto</a></li>
                 <li><a href="#" onclick="abrirModalDonar(); closeMenu(); return false;"><i class="fas fa-heart corazon-late" aria-hidden="true"></i> Donar</a></li>
@@ -685,6 +697,7 @@
                             <button type="button" class="pm-btn" id="pmIcs"><i class="fas fa-calendar-plus" aria-hidden="true"></i> iPhone / Outlook</button>
                             <a class="pm-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-31.6826622,-64.4578168" target="_blank" rel="noopener"><i class="fas fa-route" aria-hidden="true"></i> Cómo llegar</a>
                         </div>
+                        <p class="pm-nota" style="margin-bottom:8px"><a href="profundiza/agenda.html" style="color:var(--acento); font-weight:700">Ver la agenda completa de la Capilla →</a></p>
                         <p class="pm-nota">Al agendar se guardan todas las misas (2º y 4º domingo) con un recordatorio. Si hay cambios, avisamos por el <a href="#contacto">canal de difusión</a>.</p>
                     </div>
                 </div>
@@ -699,13 +712,27 @@
                 <p class="subtitle">Escribí tu pedido por salud, trabajo, una acción de gracias o por un ser querido que partió. Lo llevaremos directamente al Altar en la próxima Misa.</p>
             </div>
             <div class="form-box fade-up">
-                <label for="nombreIntencion" class="sr-only">Tu nombre (opcional)</label>
-                <input type="text" id="nombreIntencion" placeholder="Tu nombre (Opcional, para saber quién pide)">
-                <label for="textoIntencion" class="sr-only">Tu intención de oración</label>
-                <textarea id="textoIntencion" rows="5" placeholder="Escribí aquí tu intención. Ejemplo: 'Pido por la salud de mi madre...' o 'Acción de gracias por el trabajo...'"></textarea>
-                <button onclick="enviarIntencion()" class="btn btn-primary" style="width: 100%;">
-                    <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i> Enviar Intención
+                <p class="int-label" id="intTipoLabel">¿Por qué querés pedir?</p>
+                <div class="int-tipos" role="radiogroup" aria-labelledby="intTipoLabel" id="intTipos">
+                    <button type="button" role="radio" aria-checked="true" data-t="salud"><i class="fas fa-heart-pulse" aria-hidden="true"></i> Salud</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="gracias"><i class="fas fa-hands-praying" aria-hidden="true"></i> Acción de gracias</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="difunto"><i class="fas fa-dove" aria-hidden="true"></i> Un difunto</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="familia"><i class="fas fa-people-roof" aria-hidden="true"></i> Familia</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="trabajo"><i class="fas fa-briefcase" aria-hidden="true"></i> Trabajo</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="otra"><i class="fas fa-ellipsis" aria-hidden="true"></i> Otra</button>
+                </div>
+                <label for="porQuienIntencion" class="int-label" id="intPorQuienLabel">¿Por quién?</label>
+                <input type="text" id="porQuienIntencion" placeholder="Nombre de la persona (opcional)" maxlength="80">
+                <label for="textoIntencion" class="int-label">Tu intención</label>
+                <textarea id="textoIntencion" rows="4" placeholder="Ejemplo: «Por la pronta recuperación de mi mamá»" maxlength="500"></textarea>
+                <label for="nombreIntencion" class="int-label">Tu nombre <span style="font-weight:500">(opcional)</span></label>
+                <input type="text" id="nombreIntencion" placeholder="Para saber quién pide" maxlength="60">
+                <p class="int-misa" id="intMisa"><i class="fas fa-church" aria-hidden="true"></i> <span>Se llevará al altar en la próxima Misa.</span></p>
+                <p class="int-error" id="intError" role="alert"></p>
+                <button type="button" onclick="enviarIntencion()" class="btn btn-primary" style="width: 100%;">
+                    <i class="fab fa-whatsapp" style="font-size: 1.4rem;" aria-hidden="true"></i> Enviar intención por WhatsApp
                 </button>
+                <p class="int-nota">Se abre WhatsApp con tu mensaje listo para enviar a la secretaría. ¿Querés rezar ahora? <a href="profundiza/oraciones.html">Oraciones</a> · <a href="profundiza/difuntos.html">Por los difuntos</a></p>
             </div>
         </section>
 
@@ -950,17 +977,42 @@
         localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
     }
 
+    const INT_TIPOS = {
+        salud: { quien: '¿Por quién pedís salud?', frase: 'por la salud de' },
+        gracias: { quien: '¿Por quién o por qué das gracias?', frase: 'en acción de gracias por' },
+        difunto: { quien: 'Nombre de la persona fallecida', frase: 'por el eterno descanso de' },
+        familia: { quien: '¿Por qué familia o persona?', frase: 'por' },
+        trabajo: { quien: '¿Por quién pedís? (podés ser vos)', frase: 'por el trabajo de' },
+        otra: { quien: '¿Por quién? (opcional)', frase: 'por' }
+    };
+    let intTipo = 'salud';
+    document.querySelectorAll('#intTipos button').forEach((b, i, todos) => {
+        b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1;
+        const elegir = () => {
+            intTipo = b.dataset.t;
+            todos.forEach((x) => { const s = x === b; x.setAttribute('aria-checked', s); x.tabIndex = s ? 0 : -1; });
+            document.getElementById('intPorQuienLabel').textContent = INT_TIPOS[intTipo].quien;
+        };
+        b.addEventListener('click', elegir);
+        b.addEventListener('keydown', (e) => {
+            const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+            if (!d) return; e.preventDefault();
+            const n = todos[(i + d + todos.length) % todos.length]; n.click(); n.focus();
+        });
+    });
     function enviarIntencion() {
         const nombre = document.getElementById('nombreIntencion').value.trim();
+        const porQuien = document.getElementById('porQuienIntencion').value.trim();
         const texto = document.getElementById('textoIntencion').value.trim();
-        if(!texto) { alert("Por favor escribí la intención que llevaremos al altar."); return; }
-        
+        const err = document.getElementById('intError');
+        if (!texto && !porQuien) { err.textContent = 'Escribí tu intención o el nombre de la persona por la que pedís.'; document.getElementById('textoIntencion').focus(); return; }
+        err.textContent = '';
         const hora = new Date().getHours();
-        const saludo = hora < 12 ? "Buenos días" : hora < 20 ? "Buenas tardes" : "Buenas noches";
-        const emisor = nombre ? nombre : "un miembro de la comunidad";
-        
-        const msg = encodeURIComponent(`${saludo} Padre/Secretaría. Soy ${emisor}. Quisiera acercar la siguiente intención para la Misa: "${texto}". ¡Muchas gracias y bendiciones!`);
-        window.open(`https://wa.me/5493517023789?text=${msg}`, '_blank');
+        const saludo = hora < 12 ? 'Buenos días' : hora < 20 ? 'Buenas tardes' : 'Buenas noches';
+        const misa = document.getElementById('intMisa').dataset.misa;
+        const linea = porQuien ? `Pido ${INT_TIPOS[intTipo].frase} ${porQuien}.` : '';
+        const msg = `${saludo}. Soy ${nombre || 'un miembro de la comunidad'}. Quisiera acercar esta intención para la Misa${misa ? ' del ' + misa : ''}:\n${linea}${linea && texto ? '\n' : ''}${texto ? '«' + texto + '»' : ''}\n¡Muchas gracias y bendiciones!`;
+        window.open('https://wa.me/5493517023789?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }
 
     // Funciones del Modal Donar (Añadida animación smooth al abrir/cerrar)
@@ -1037,6 +1089,8 @@
         : esHoy ? '<span class="pm-hoy">¡Es hoy!</span>'
         : dias === 1 ? 'Es mañana' : `Faltan ${dias} días`;
     document.getElementById('pmSiguiente').textContent = `La siguiente: ${fechaLarga(p2)}.`;
+    const intMisa = document.getElementById('intMisa');
+    if (intMisa) { intMisa.dataset.misa = fechaLarga(enCurso ? p2 : p1); intMisa.querySelector('span').textContent = 'Se llevará al altar en la Misa del ' + fechaLarga(enCurso ? p2 : p1) + ', a las ' + hora + '.'; }
     caja.hidden = false;
 
     // Agendar: evento recurrente (2º y 4º domingo) con recordatorio 2 horas antes
