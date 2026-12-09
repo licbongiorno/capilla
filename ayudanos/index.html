@@ -56,7 +56,7 @@
             color: var(--texto); 
             line-height: 1.8; 
             transition: background 0.3s; 
-            padding-bottom: calc(120px + env(safe-area-inset-bottom)); 
+            padding-bottom: 0;
         }
         body.no-scroll { overflow: hidden; }
         
@@ -189,7 +189,7 @@
         .modal-close { position: absolute; top: 25px; right: 25px; background: none; border: none; font-size: 2.5rem; cursor: pointer; color: var(--texto); transition: 0.3s; }
         .modal-close:hover { color: var(--acento); transform: rotate(90deg); }
         
-        footer { background: #111; color: #888; padding: 80px 5% 40px; text-align: center; }
+        footer { background: #111; color: #888; padding: 80px 5% calc(110px + env(safe-area-inset-bottom)); text-align: center; }
         .social-links { display: flex; justify-content: center; gap: 30px; margin: 35px 0; }
         .social-links a { color: #888; font-size: 2.2rem; transition: 0.3s; }
         .social-links a:hover { color: white; transform: translateY(-8px) scale(1.1); }
@@ -396,11 +396,17 @@
         <p style="font-size: 0.9rem; border-top: 1px solid #333; padding-top: 30px; margin-top: 20px;">
             © 2026 Todos los derechos reservados.
         </p>
-        <div class="site-credit">
-            <span class="site-credit-text">Sitio diseñado y desarrollado por <strong>Nicolás Bongiorno</strong></span>
-            <a href="https://wa.me/5493516575261?text=Hola%20Nico!%20Vi%20el%20sitio%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20consultarte." target="_blank" rel="noopener" class="site-credit-wa" aria-label="Escribir a Nicolás Bongiorno por WhatsApp">
-                <i class="fab fa-whatsapp"></i> Hablemos
-            </a>
+        <div class="credito-dev">
+            <div class="cd-avatar" aria-hidden="true">NB</div>
+            <div class="cd-info">
+                <span class="cd-label">Diseño y desarrollo web</span>
+                <strong class="cd-nombre">Nicolás Bongiorno</strong>
+                <span class="cd-sub">¿Te gustó esta web? Podés agradecer o pedir una para tu parroquia, emprendimiento o proyecto.</span>
+            </div>
+            <div class="cd-acciones">
+                <a class="cd-btn cd-gracias" href="https://wa.me/5493516575261?text=%C2%A1Hola%20Nico%21%20Entr%C3%A9%20a%20la%20web%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20agradecerte%20por%20el%20trabajo.%20%C2%A1Qued%C3%B3%20hermosa%21%20%F0%9F%99%8F" target="_blank" rel="noopener" aria-label="Agradecer a Nicolás Bongiorno por WhatsApp"><i class="fas fa-heart" aria-hidden="true"></i> Agradecer</a>
+                <a class="cd-btn cd-pedir" href="https://wa.me/5493516575261?text=%C2%A1Hola%20Nico%21%20Vi%20la%20web%20que%20hiciste%20para%20la%20Capilla%20Santa%20Ana%20y%20me%20gustar%C3%ADa%20una%20web%20as%C3%AD%20para%20mi%20proyecto.%20%C2%BFPodemos%20hablar%3F" target="_blank" rel="noopener" aria-label="Pedirle una web a Nicolás Bongiorno por WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero una web así</a>
+            </div>
         </div>
     </footer>
 

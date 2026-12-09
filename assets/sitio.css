@@ -112,3 +112,124 @@ body.dark-mode[data-tema="quiz"] :is(.site-search-toggle, .hamburger, .theme-tog
 .breadcrumb a { color: var(--texto) !important; text-decoration: none !important; }
 .breadcrumb a:hover { color: var(--acento) !important; text-decoration: underline !important; }
 .btn.btn-outline { white-space: nowrap; }
+
+/* =====================================================================
+   Créditos del sitio
+   ===================================================================== */
+.credito-dev {
+    display: flex; align-items: center; gap: 18px; text-align: left;
+    max-width: 760px; margin: 28px auto 0; padding: 20px 24px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FBF5E6 100%);
+    border: 1px solid rgba(150, 109, 9, 0.28); border-radius: 26px;
+    box-shadow: 0 14px 40px -18px rgba(74, 51, 45, 0.45);
+    color: #2C2C2C; font-family: 'Montserrat', sans-serif;
+}
+.cd-avatar {
+    flex: 0 0 auto; width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, #B8860B 0%, #5D4037 100%);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; letter-spacing: 1px;
+    box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.18);
+}
+.cd-info { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.cd-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #7A5A06; }
+.cd-nombre { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: #4A332D; line-height: 1.15; }
+.cd-sub { font-size: 0.82rem; color: #5A4E47; line-height: 1.5; }
+.cd-acciones { display: flex; flex-direction: column; gap: 8px; flex: 0 0 auto; }
+.cd-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+    text-decoration: none; white-space: nowrap; min-height: 42px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cd-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(0,0,0,0.35); }
+.cd-gracias { background: #FDECEA; color: #A93226; border: 1.5px solid #E8B4AE; }
+.cd-pedir { background: #0F7A3F; color: #FFFFFF; border: 1.5px solid #0F7A3F; }
+body.dark-mode .credito-dev { background: linear-gradient(135deg, #262320 0%, #1F1C19 100%); border-color: rgba(212, 175, 55, 0.3); color: #EAEAEA; }
+body.dark-mode .cd-label { color: #E3C45E; }
+body.dark-mode .cd-nombre { color: #F3E9DC; }
+body.dark-mode .cd-sub { color: #C9BFB5; }
+body.dark-mode .cd-gracias { background: #3A2420; color: #FFB4A9; border-color: #6B3A33; }
+@media (max-width: 640px) {
+    .credito-dev { flex-direction: column; text-align: center; padding: 22px 20px; }
+    .cd-info { align-items: center; }
+    .cd-acciones { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .cd-btn { flex: 1 1 150px; }
+}
+
+/* =====================================================================
+   Estilo 2026: bordes más redondeados, sombras suaves en capas,
+   superficies con vidrio esmerilado y movimiento sutil.
+   ===================================================================== */
+:root {
+    --r-xl: 28px; --r-l: 22px; --r-m: 16px;
+    --sombra-capas: 0 1px 2px rgba(60, 40, 30, 0.05), 0 10px 30px -12px rgba(60, 40, 30, 0.22);
+    --sombra-capas-hover: 0 2px 4px rgba(60, 40, 30, 0.06), 0 22px 44px -16px rgba(60, 40, 30, 0.32);
+}
+body.dark-mode {
+    --sombra-capas: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+    --sombra-capas-hover: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px -16px rgba(0, 0, 0, 0.85);
+}
+::selection { background: rgba(184, 134, 11, 0.28); }
+
+/* Tarjetas y paneles grandes */
+.tool-card, .card, .mazo-card, .gratitud-card, .term-card, .form-box, .form-container,
+.donar-container, .donacion-banner, .ci-card, .ci-dia, .ci-reco, .ci-dialog, .sc-sac, .ad-hoy,
+.ad-semana, .ad-guia, .quiz-box, .proxima-misa, #versiculo-diario, .modal-content,
+.site-search-box, .aviso-adviento, .sc-faq details {
+    border-radius: var(--r-xl) !important;
+}
+/* Recuadros internos */
+.sc-caja, .alias-box, .cite-box, .pista-box, .ci-texto, .ci-detalles, .ci-breve, .ad-antifona,
+.bendicion, .time-box, .error-msg, .site-search-result-item, .vf-feedback, .resultado-banner {
+    border-radius: var(--r-m) !important;
+}
+/* Campos de texto */
+#siteSearchInput, .search-box, .search-box input, .ci-buscar input, textarea, select {
+    border-radius: var(--r-m);
+}
+.search-box, .ci-buscar input { border-radius: 50px !important; }
+
+/* Barra superior con vidrio esmerilado */
+.navbar, body > nav:first-of-type {
+    background: color-mix(in srgb, var(--fondo) 82%, transparent) !important;
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    backdrop-filter: saturate(1.6) blur(16px);
+    border-bottom: 1px solid color-mix(in srgb, var(--primario) 10%, transparent) !important;
+    box-shadow: 0 6px 24px -14px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Portal Profundizá: tarjetas modernas */
+.tool-card {
+    border: 1px solid color-mix(in srgb, var(--acento) 16%, transparent) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--acento) 16%, transparent) !important;
+    box-shadow: var(--sombra-capas) !important;
+    padding: 30px 24px 26px !important;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s, border-color 0.35s !important;
+}
+.tool-card:hover { transform: translateY(-6px) !important; box-shadow: var(--sombra-capas-hover) !important; border-color: color-mix(in srgb, var(--acento) 45%, transparent) !important; }
+.tool-icon {
+    border-radius: var(--r-l) !important;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--acento) 20%, transparent), color-mix(in srgb, var(--acento) 6%, transparent)) !important;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1) !important;
+}
+.tool-card:hover .tool-icon { transform: rotate(-6deg) scale(1.06); }
+.tool-btn { padding: 10px 22px !important; display: inline-flex; align-items: center; gap: 8px; }
+.tool-btn::after { content: '→'; transition: transform 0.25s; }
+.tool-card:hover .tool-btn::after { transform: translateX(4px); }
+.section-title, .category-title { border-bottom: none !important; position: relative; padding-bottom: 18px !important; }
+.section-title::after, .category-title::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 56px; height: 4px; border-radius: 4px; transform: translateX(-50%); background: linear-gradient(90deg, var(--acento), color-mix(in srgb, var(--acento) 35%, transparent)); }
+
+/* Tarjetas de la portada */
+.grid-cards .card { box-shadow: var(--sombra-capas) !important; transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s !important; }
+.grid-cards .card:hover { transform: translateY(-5px); box-shadow: var(--sombra-capas-hover) !important; }
+
+/* Botones: un poco más de presencia y respuesta al toque */
+.btn, .sc-btn, .ci-btn, .ad-btn, .pm-btn, .quick-btn, .btn-main, .btn-next { transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important; }
+.btn:active, .sc-btn:active, .ci-btn:active, .ad-btn:active, .pm-btn:active, .quick-btn:active, .btn-main:active, .btn-next:active { transform: scale(0.97) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-card:hover, .grid-cards .card:hover, .tool-card:hover .tool-icon { transform: none !important; }
+}
+/* Tarjetas que giran ("Sabías que", mazos): caras con el mismo redondeo que la tarjeta */
+.card-face, .card-face-back, .card-display { border-radius: var(--r-xl) !important; }
