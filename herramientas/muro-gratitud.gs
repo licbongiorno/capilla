@@ -5,12 +5,13 @@
  * Cómo instalarlo (una sola vez, unos 5 minutos):
  *  1. Abrí la planilla en Google Drive → menú Extensiones → Apps Script.
  *  2. Borrá todo lo que haya en el editor y pegá este archivo completo. Guardá (ícono del disquete).
- *  3. Botón azul "Implementar" → "Nueva implementación" → tipo "Aplicación web".
- *       - Ejecutar como: Yo
+ *  3. Botón azul "Implementar" → "Administrar implementaciones" → lápiz de la que ya existe
+ *       - Versión: Nueva versión
  *       - Quién tiene acceso: Cualquier usuario   ← importante: sin esto el muro no funciona
+ *     Así la dirección (/exec) no cambia y la web lo toma sola.
+ *     Si no hay ninguna: "Nueva implementación" → "Aplicación web", Ejecutar como: Yo,
+ *     Cualquier usuario, y poné la URL nueva en profundiza/gratitud.html (MURO_URL).
  *  4. Autorizá los permisos que pide Google (es tu propia cuenta).
- *  5. Copiá la "URL de la aplicación web" (termina en /exec) y pegala en
- *     profundiza/gratitud.html, en la línea MURO_URL.
  *
  * Los mensajes se guardan en una pestaña nueva llamada "Muro".
  * Para ocultar un mensaje, escribí NO en la columna "visible" de esa fila.

@@ -9,7 +9,7 @@ Estos dos pasos se hacen desde tu cuenta de Google (no se pueden hacer desde el 
 Es lo que aparece a la derecha cuando alguien busca "Capilla Santa Ana" o "misa cerca" en Google y en Google Maps.
 
 1. Entrá a **https://business.google.com** con tu cuenta de Google.
-2. Tocá **Agregar empresa** → **Crear perfil de empresa**.
+2. Ya existe un lugar "Santa Ana Chapel" en el mapa de Parque Santa Ana: buscalo en Google Maps y tocá **Reclamar esta empresa**. Si no aparece, tocá **Agregar empresa** → **Crear perfil de empresa**.
    - Si Google dice que la Capilla ya existe en el mapa, elegí **Reclamar este perfil** en lugar de crear uno nuevo.
 3. Completá con estos datos (podés copiarlos y pegarlos):
 
