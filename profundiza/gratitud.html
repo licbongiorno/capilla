@@ -285,6 +285,38 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
             }
         }
         body.dark-mode #btnEnviar { color: #1A1A1A; }
+        /* Formulario y diario (renovado) */
+        .opc { font-weight: 500; }
+        .cuenta { display: block; text-align: right; font-size: .75rem; opacity: .7; margin-top: 4px; }
+        .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .publicar { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; margin: 0 0 6px; min-height: 44px; font-size: .92rem; }
+        .publicar input { width: 20px; height: 20px; accent-color: var(--acento); flex: 0 0 20px; }
+        .ayuda { font-size: .82rem; opacity: .85; margin: 0 0 16px; line-height: 1.5; }
+        .ayuda i { color: var(--acento); }
+        .estado { font-size: .9rem; font-weight: 600; margin: 0 0 14px; line-height: 1.5; }
+        .estado:empty { display: none; }
+        .estado.ok { color: #1E7B34; } .estado.aviso { color: #8A5A00; } .estado.error { color: #B3261E; }
+        body.dark-mode .estado.ok { color: #7BD88F; } body.dark-mode .estado.aviso { color: #F2C14E; } body.dark-mode .estado.error { color: #FF8A80; }
+        .diario { max-width: 800px; margin: 0 auto 50px; width: calc(100% - 40px); background: var(--blanco); border: 1px solid var(--gold-light); border-radius: 20px; padding: 26px 28px; box-shadow: var(--sombra); }
+        .diario[hidden] { display: none; }
+        .diario-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+        .diario h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--primario); display: flex; gap: 10px; align-items: center; }
+        .diario h2 i { color: var(--acento); font-size: 1.2rem; }
+        .diario-acc { display: flex; gap: 8px; flex-wrap: wrap; }
+        .diario-acc button, .diario-item button { font-family: inherit; font-size: .8rem; font-weight: 600; color: var(--primario); background: var(--fondo); border: 1px solid var(--gold-light); border-radius: 50px; padding: 8px 14px; cursor: pointer; min-height: 36px; display: inline-flex; gap: 6px; align-items: center; }
+        .diario-acc button:hover, .diario-item button:hover { border-color: var(--acento); }
+        .diario-sub { font-size: .85rem; opacity: .8; margin-bottom: 16px; line-height: 1.5; }
+        .diario-lista { list-style: none; display: grid; gap: 12px; }
+        .diario-item { border-left: 4px solid var(--acento); background: var(--fondo); border-radius: 12px; padding: 14px 16px; }
+        .diario-item .di-cab { display: flex; justify-content: space-between; gap: 10px; font-size: .75rem; opacity: .8; margin-bottom: 4px; flex-wrap: wrap; }
+        .diario-item strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--primario); margin-bottom: 4px; word-break: break-word; }
+        .diario-item p { font-size: .93rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+        .diario-item .di-pie { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .etiqueta { font-size: .7rem; font-weight: 700; padding: 3px 10px; border-radius: 50px; background: var(--gold-light); color: var(--primario); }
+        .etiqueta.pend { background: rgba(242, 193, 78, .25); }
+        .muro-titulo { font-family: 'Playfair Display', serif; text-align: center; color: var(--primario); font-size: 1.7rem; margin: 10px 20px 20px; }
+        .muro-vacio { grid-column: 1 / -1; text-align: center; max-width: 560px; margin: 0 auto; line-height: 1.6; opacity: .85; }
+
     </style>
     <link rel="stylesheet" href="../assets/sitio.css">
 </head>
@@ -319,25 +351,43 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
     </header>
 
     <div class="form-container">
-        <form id="gratitudForm">
+        <form id="gratitudForm" novalidate>
             <div class="input-group">
-                <label for="nombre">Tu Nombre</label>
-                <input type="text" id="nombre" placeholder="Escribe tu nombre">
+                <label for="nombre">Tu nombre <span class="opc">(opcional)</span></label>
+                <input type="text" id="nombre" placeholder="Podés dejarlo vacío" maxlength="40" autocomplete="given-name">
             </div>
             <div class="input-group">
                 <label for="agradezcoA">¿A quién agradecés hoy?</label>
-                <input type="text" id="agradezcoA" placeholder="Escribe a quién diriges tu agradecimiento" maxlength="60" required>
+                <input type="text" id="agradezcoA" placeholder="A Dios, a mi mamá, a la Virgen…" maxlength="60" required>
             </div>
             <div class="input-group">
                 <label for="mensaje">Tu mensaje de gratitud</label>
-                <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                <textarea id="mensaje" rows="4" placeholder="Contá qué agradecés…" maxlength="600" required aria-describedby="mensajeCuenta"></textarea>
+                <small class="cuenta" id="mensajeCuenta">0 / 600</small>
             </div>
-            <button type="submit" class="submit-btn" id="btnEnviar">Publicar en el Muro</button>
+            <div class="trampa" aria-hidden="true"><label for="web">No completar</label><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
+            <label class="publicar"><input type="checkbox" id="publicar" checked> <span>Compartirlo también en el muro de la comunidad</span></label>
+            <p class="ayuda"><i class="fas fa-book-bookmark" aria-hidden="true"></i> Siempre queda guardado en <strong>tu diario de gratitud</strong>, en este dispositivo.</p>
+            <p class="estado" id="estadoForm" role="status" aria-live="polite"></p>
+            <button type="submit" class="submit-btn" id="btnEnviar"><i class="fas fa-heart" aria-hidden="true"></i> Dar gracias</button>
         </form>
     </div>
 
-    <div id="loader"><i class="fas fa-spinner fa-spin"></i> Cargando mensajes...</div>
-    <main class="muro-grid" id="muroGrid"></main>
+    <section class="diario" id="diario" aria-labelledby="diarioTitulo">
+        <div class="diario-cab">
+            <h2 id="diarioTitulo"><i class="fas fa-book-bookmark" aria-hidden="true"></i> Mi diario de gratitud</h2>
+            <div class="diario-acc">
+                <button type="button" id="btnDescargar"><i class="fas fa-download" aria-hidden="true"></i> Descargar</button>
+                <button type="button" id="btnCompartirDiario"><i class="fab fa-whatsapp" aria-hidden="true"></i> Enviarme por WhatsApp</button>
+            </div>
+        </div>
+        <p class="diario-sub" id="diarioSub">Lo que agradecés queda guardado solo en este dispositivo. Podés descargarlo o enviártelo para no perderlo.</p>
+        <ol class="diario-lista" id="diarioLista"></ol>
+    </section>
+
+    <h2 class="muro-titulo" id="muroTitulo">Lo que agradece nuestra comunidad</h2>
+    <div id="loader" role="status"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Cargando mensajes...</div>
+    <main class="muro-grid" id="muroGrid" aria-labelledby="muroTitulo"></main>
 
     <div class="donacion-banner">
         <div class="donacion-title"><i class="fas fa-heart" style="color:var(--acento); margin-right:5px;"></i> Sosteniendo nuestra Misión</div>
@@ -413,7 +463,7 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
         </div>
     </div>
 
-    <div id="modalGratitud" class="modal-overlay" onclick="cerrarModal(event)">
+    <div id="modalGratitud" class="modal-overlay" onclick="cerrarModal()" role="dialog" aria-modal="true" aria-label="Mensaje de gratitud">
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
             <div id="modalBody">
@@ -422,113 +472,157 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
     </div>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyY9RqyqxL168ZLJCtCPJZ2RQ443y0vOwdjNhNHXC0bgAvqadurARV387-f4L9FTNHjFg/exec';
-        
-        // Variable global para guardar los mensajes y poder pasarlos al modal
+        // ===== Muro de la Gratitud =====
+        // Dirección de la aplicación web de Google Apps Script (ver herramientas/muro-gratitud.gs).
+        const MURO_URL = 'https://script.google.com/macros/s/AKfycbyY9RqyqxL168ZLJCtCPJZ2RQ443y0vOwdjNhNHXC0bgAvqadurARV387-f4L9FTNHjFg/exec';
+        const CLAVE_DIARIO = 'diario-gratitud';
         let mensajesCargados = [];
+        let muroDisponible = false;
 
+        const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const fechaTxt = (f) => { const d = new Date(f); return isNaN(d) ? '' : d.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+        // --- Diario personal (siempre funciona, se guarda en el dispositivo)
+        function leerDiario() { try { return JSON.parse(localStorage.getItem(CLAVE_DIARIO)) || []; } catch (e) { return []; } }
+        function guardarDiario(d) { try { localStorage.setItem(CLAVE_DIARIO, JSON.stringify(d)); return true; } catch (e) { return false; } }
+        function pintarDiario() {
+            const d = leerDiario();
+            const sec = document.getElementById('diario');
+            sec.hidden = d.length === 0;
+            document.getElementById('diarioSub').textContent = (d.length === 1 ? 'Tenés 1 agradecimiento guardado' : 'Tenés ' + d.length + ' agradecimientos guardados') + ' en este dispositivo. Podés descargarlos o enviártelos para no perderlos.';
+            document.getElementById('diarioLista').innerHTML = d.slice().reverse().map((x) => `
+                <li class="diario-item">
+                    <div class="di-cab"><span>${esc(fechaTxt(x.fecha))}</span>${x.estado === 'publicado' ? '<span class="etiqueta">En el muro</span>' : x.estado === 'pendiente' ? '<span class="etiqueta pend">Se publicará cuando el muro esté disponible</span>' : '<span class="etiqueta">Solo para mí</span>'}</div>
+                    <strong>Agradezco a ${esc(x.agradezcoA)}</strong>
+                    <p>${esc(x.mensaje)}</p>
+                    <div class="di-pie"><span></span><button type="button" onclick="borrarDelDiario('${esc(x.id)}')" aria-label="Borrar este agradecimiento de mi diario"><i class="far fa-trash-can" aria-hidden="true"></i> Borrar</button></div>
+                </li>`).join('');
+        }
+        function borrarDelDiario(id) {
+            if (!confirm('¿Borrar este agradecimiento de tu diario? (Si ya está en el muro, ahí sigue publicado.)')) return;
+            guardarDiario(leerDiario().filter((x) => x.id !== id)); pintarDiario();
+        }
+        function textoDiario() {
+            return 'Mi diario de gratitud\n\n' + leerDiario().map((x) => fechaTxt(x.fecha) + ' · Agradezco a ' + x.agradezcoA + '\n' + x.mensaje).join('\n\n') + '\n\n— Muro de la Gratitud, Capilla Santa Ana\nhttps://www.capillasantaana.com.ar/profundiza/gratitud.html';
+        }
+        document.getElementById('btnDescargar').addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([textoDiario()], { type: 'text/plain;charset=utf-8' }));
+            a.download = 'mi-diario-de-gratitud.txt'; document.body.appendChild(a); a.click();
+            setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        });
+        document.getElementById('btnCompartirDiario').addEventListener('click', () => {
+            window.open('https://wa.me/?text=' + encodeURIComponent(textoDiario().slice(0, 3500)), '_blank', 'noopener');
+        });
+
+        // --- Muro comunitario
+        async function pedirMuro() {
+            const r = await fetch(MURO_URL, { cache: 'no-store' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const data = await r.json();
+            const lista = Array.isArray(data) ? data.slice().reverse() : data.mensajes;
+            if (!Array.isArray(lista)) throw new Error('Respuesta inesperada');
+            return lista;
+        }
         async function cargarMensajes() {
+            const grid = document.getElementById('muroGrid');
+            const loader = document.getElementById('loader');
+            loader.style.display = 'block';
             try {
-                const response = await fetch(SCRIPT_URL);
-                const data = await response.json();
-                const grid = document.getElementById('muroGrid');
-                document.getElementById('loader').style.display = 'none';
-                
-                if (data.length === 0) {
-                    grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; opacity:0.5;">Aún no hay mensajes. ¡Sé el primero en agradecer!</p>';
+                mensajesCargados = await pedirMuro();
+                muroDisponible = true;
+                loader.style.display = 'none';
+                if (mensajesCargados.length === 0) {
+                    grid.innerHTML = '<p class="muro-vacio">Todavía no hay mensajes. ¡Sé el primero en dar gracias!</p>';
                     return;
                 }
-
-                // Guardamos los mensajes en orden (más nuevos primero)
-                mensajesCargados = data.reverse();
-
-                grid.innerHTML = mensajesCargados.map((m, index) => {
-                    const esLargo = m.mensaje && m.mensaje.length > 120;
-                    
-                    const mensajeHtml = esLargo 
-                        ? `<p class="mensaje text-clamp">${m.mensaje}</p>
-                           <button class="btn-leer-mas" onclick="abrirModal(${index})">Leer más</button>`
-                        : `<p class="mensaje">${m.mensaje}</p>`;
-
-                    return `
-                        <div class="gratitud-card">
-                            <div class="nombre">${m.nombre || 'Anónimo'}</div>
-                            <div class="agradezco-a">Agradezco a ${m.agradezcoA}</div>
-                            ${mensajeHtml}
-                            <span class="fecha">${new Date(m.fecha).toLocaleDateString('es-AR')}</span>
-                        </div>
-                    `;
+                grid.innerHTML = mensajesCargados.map((m, i) => {
+                    const largo = m.mensaje && String(m.mensaje).length > 160;
+                    return `<article class="gratitud-card">
+                            <div class="nombre">${esc(m.nombre || 'Anónimo')}</div>
+                            <div class="agradezco-a">Agradezco a ${esc(m.agradezcoA)}</div>
+                            <p class="mensaje${largo ? ' text-clamp' : ''}">${esc(m.mensaje)}</p>
+                            ${largo ? `<button class="btn-leer-mas" onclick="abrirModal(${i})">Leer más</button>` : ''}
+                            <span class="fecha">${esc(fechaTxt(m.fecha))}</span>
+                        </article>`;
                 }).join('');
-            } catch (error) {
-                console.error('Error:', error);
-                document.getElementById('loader').innerText = 'Hubo un problema al cargar el muro. Por favor, recargá la página.';
+                enviarPendientes();
+            } catch (e) {
+                muroDisponible = false;
+                loader.style.display = 'none';
+                grid.innerHTML = '<p class="muro-vacio"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> El muro de la comunidad se está renovando y por ahora no puede mostrar mensajes. Tu agradecimiento no se pierde: queda guardado en tu diario y se publicará solo cuando el muro vuelva a estar disponible.</p>';
             }
         }
+        async function publicar(x) {
+            const r = await fetch(MURO_URL, { method: 'POST', body: JSON.stringify({ nombre: x.nombre, agradezcoA: x.agradezcoA, mensaje: x.mensaje, web: x.web || '' }) });
+            const data = await r.json();
+            if (!data || data.ok !== true) throw new Error((data && data.error) || 'No se pudo publicar');
+            return data;
+        }
+        async function enviarPendientes() {
+            const d = leerDiario();
+            let cambios = false;
+            for (const x of d) {
+                if (x.estado !== 'pendiente') continue;
+                try { await publicar(x); x.estado = 'publicado'; cambios = true; } catch (e) { break; }
+            }
+            if (cambios) { guardarDiario(d); pintarDiario(); }
+        }
 
-        // FUNCIONES DEL MODAL
+        // --- Ventana para leer mensajes largos
         function abrirModal(index) {
             const m = mensajesCargados[index];
-            const modalBody = document.getElementById('modalBody');
-            
-            // Inyectamos el contenido en la ventana flotante
-            modalBody.innerHTML = `
-                <div class="nombre" style="font-weight:700; font-size:0.85rem; color:var(--acento); text-transform:uppercase; letter-spacing:1px;">
-                    ${m.nombre || 'Anónimo'}
-                </div>
-                <div class="agradezco-a" style="font-family:'Playfair Display', serif; font-size:1.5rem; color:var(--primario); margin:10px 0 20px; line-height:1.2; word-break:break-word;">
-                    Agradezco a ${m.agradezcoA}
-                </div>
-                <p class="mensaje" style="font-size:1.05rem; line-height:1.7; opacity:0.9; word-break:break-word; white-space:pre-wrap;">
-                    ${m.mensaje}
-                </p>
-                <span class="fecha" style="font-size:0.8rem; opacity:0.5; margin-top:25px; display:block; text-align:right;">
-                    ${new Date(m.fecha).toLocaleDateString('es-AR')}
-                </span>
-            `;
-            
+            document.getElementById('modalBody').innerHTML = `
+                <div class="nombre" style="font-weight:700; font-size:0.85rem; color:var(--acento); text-transform:uppercase; letter-spacing:1px;">${esc(m.nombre || 'Anónimo')}</div>
+                <div class="agradezco-a" style="font-family:'Playfair Display', serif; font-size:1.5rem; color:var(--primario); margin:10px 0 20px; line-height:1.2; word-break:break-word;">Agradezco a ${esc(m.agradezcoA)}</div>
+                <p class="mensaje" style="font-size:1.05rem; line-height:1.7; opacity:0.9; word-break:break-word; white-space:pre-wrap;">${esc(m.mensaje)}</p>
+                <span class="fecha" style="font-size:0.8rem; opacity:0.7; margin-top:25px; display:block; text-align:right;">${esc(fechaTxt(m.fecha))}</span>`;
             document.getElementById('modalGratitud').style.display = 'flex';
-            document.body.style.overflow = 'hidden'; // Bloquea el scroll de la página de fondo
+            document.body.style.overflow = 'hidden';
+            document.querySelector('#modalGratitud .modal-close').focus();
         }
-
         function cerrarModal() {
             document.getElementById('modalGratitud').style.display = 'none';
-            document.body.style.overflow = 'auto'; // Devuelve el scroll a la página
+            document.body.style.overflow = 'auto';
         }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
+
+        // --- Enviar
+        const campoMensaje = document.getElementById('mensaje');
+        campoMensaje.addEventListener('input', () => { document.getElementById('mensajeCuenta').textContent = campoMensaje.value.length + ' / 600'; });
+        function estado(txt, tipo) { const e = document.getElementById('estadoForm'); e.textContent = txt; e.className = 'estado ' + (tipo || ''); }
 
         document.getElementById('gratitudForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const agradezcoA = document.getElementById('agradezcoA').value.trim();
+            const mensaje = campoMensaje.value.trim();
+            if (!agradezcoA) { estado('Contanos a quién agradecés.', 'error'); document.getElementById('agradezcoA').focus(); return; }
+            if (mensaje.length < 3) { estado('Escribí tu mensaje de gratitud.', 'error'); campoMensaje.focus(); return; }
             const btn = document.getElementById('btnEnviar');
-            btn.innerText = 'Publicando...';
-            btn.disabled = true;
-
-            const datos = {
-                nombre: document.getElementById('nombre').value,
-                agradezcoA: document.getElementById('agradezcoA').value,
-                mensaje: document.getElementById('mensaje').value
-            };
-
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors', 
-                    cache: 'no-cache',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(datos)
-                });
-                
-                document.getElementById('gratitudForm').reset();
-                setTimeout(() => {
-                    btn.innerText = 'Publicar en el Muro';
-                    btn.disabled = false;
+            const quierePublicar = document.getElementById('publicar').checked;
+            const x = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), fecha: new Date().toISOString(), nombre: document.getElementById('nombre').value.trim(), agradezcoA, mensaje, web: document.getElementById('web').value, estado: quierePublicar ? 'pendiente' : 'privado' };
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Guardando…';
+            const d = leerDiario(); d.push(x);
+            const guardado = guardarDiario(d);
+            if (quierePublicar) {
+                try {
+                    const res = await publicar(x);
+                    x.estado = 'publicado'; guardarDiario(d);
+                    estado(res.moderado ? '¡Gracias! Tu mensaje se publicará en el muro después de ser revisado.' : '¡Gracias! Tu mensaje ya está en el muro de la comunidad.', 'ok');
                     cargarMensajes();
-                }, 1500);
-
-            } catch (error) {
-                alert('No pudimos publicar tu mensaje ahora. Intentá de nuevo en unos minutos.');
-                btn.innerText = 'Publicar en el Muro';
-                btn.disabled = false;
+                } catch (err) {
+                    estado(guardado ? 'Lo guardamos en tu diario. El muro de la comunidad no está disponible en este momento: lo publicaremos automáticamente cuando vuelva.' : 'No pudimos guardar ni publicar tu mensaje. Probá de nuevo en unos minutos.', guardado ? 'aviso' : 'error');
+                }
+            } else {
+                estado(guardado ? 'Guardado en tu diario de gratitud. 🙏' : 'No pudimos guardarlo en este dispositivo.', guardado ? 'ok' : 'error');
             }
+            if (guardado) { document.getElementById('gratitudForm').reset(); document.getElementById('mensajeCuenta').textContent = '0 / 600'; }
+            pintarDiario();
+            btn.disabled = false; btn.innerHTML = '<i class="fas fa-heart" aria-hidden="true"></i> Dar gracias';
         });
+
+        function iniciarMuro() { pintarDiario(); cargarMensajes(); }
+
 
         function toggleDarkMode() {
             document.body.classList.toggle('dark-mode');
@@ -547,7 +641,7 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
                 document.body.classList.add('dark-mode');
                 if(icon) icon.classList.replace('fa-moon', 'fa-sun');
             }
-            cargarMensajes();
+            iniciarMuro();
         };
 
         // --- Nuevas Funciones Navbar y Modales ---
