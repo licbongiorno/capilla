@@ -30,6 +30,8 @@ const SEARCH_INDEX = [
     { title: "Verdadero o Falso Relámpago", desc: "Rondas rápidas de preguntas sobre santos, Biblia y más.", cat: "Dinámicas", url: "verdadero-falso.html", icon: "fa-bolt" },
     { title: "Crucigrama Católico", desc: "Crucigramas por tema: Santos, Sacramentos, Biblia y Navidad.", cat: "Dinámicas", url: "crucigrama.html", icon: "fa-table-cells" },
     { title: "Camino de Adviento", desc: "Calendario de Adviento: Palabra, gesto y oración para cada día de diciembre, corona de Adviento y antífonas «Oh».", cat: "Oración", url: "adviento.html", icon: "fa-fire" },
+    { title: "Examen de conciencia", desc: "Preguntas para preparar una buena confesión: para chicos, adolescentes y adultos según los mandamientos. Cómo confesarse paso a paso y acto de contrición.", cat: "Oración", url: "examen.html", icon: "fa-magnifying-glass" },
+    { title: "Cómo confesarse", desc: "Los pasos de la confesión, qué decir al sacerdote y el acto de contrición.", cat: "Oración", url: "examen.html#como-confesarse", icon: "fa-dove" },
     { title: "Camino de Cuaresma", desc: "Cuaresma día por día: Palabra, gesto de oración, ayuno o caridad y oración desde el Miércoles de Ceniza hasta la Pascua. Vía Crucis y fechas de Semana Santa.", cat: "Oración", url: "cuaresma.html", icon: "fa-cross" },
     { title: "Vía Crucis", desc: "Las catorce estaciones del Vía Crucis para rezar los viernes de Cuaresma.", cat: "Oración", url: "cuaresma.html#via-crucis", icon: "fa-cross" },
     { title: "Caminos de Interioridad: Ejercicios Espirituales", desc: "Recomendador personal y 21 maestros de oración (Ignacio, Teresa, Lectio Divina...) con práctica guiada.", cat: "Oración", url: "ejercicios.html", icon: "fa-dove" },

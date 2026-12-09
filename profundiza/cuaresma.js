@@ -71,60 +71,56 @@
         const ns = 'http://www.w3.org/2000/svg';
         const el = (tag, at, padre) => { const n = document.createElementNS(ns, tag); for (const k in at) n.setAttribute(k, at[k]); (padre || svg).appendChild(n); return n; };
         const pascuaYa = avance >= 46;
+        const grad = (id, stops, at) => { const g = el(at && at.r ? 'radialGradient' : 'linearGradient', Object.assign({ id }, at || { x1: 0, y1: 0, x2: 0, y2: 1 }), defs); stops.forEach(([o, c, op]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': op == null ? 1 : op }, g)); };
         const defs = el('defs', {});
-        const cielo = el('linearGradient', { id: 'cuCielo', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-        el('stop', { offset: '0', 'stop-color': pascuaYa ? '#FFE7A8' : '#E9DDF3' }, cielo);
-        el('stop', { offset: '1', 'stop-color': pascuaYa ? '#FFF8E4' : '#FBF4EA' }, cielo);
-        const monte = el('linearGradient', { id: 'cuTierra', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-        el('stop', { offset: '0', 'stop-color': '#C9A77C' }, monte);
-        el('stop', { offset: '1', 'stop-color': '#9C7A52' }, monte);
-        const sol = el('radialGradient', { id: 'cuSol' }, defs);
-        el('stop', { offset: '0', 'stop-color': '#FFF6C8' }, sol);
-        el('stop', { offset: '0.5', 'stop-color': '#FFD15C', 'stop-opacity': '0.8' }, sol);
-        el('stop', { offset: '1', 'stop-color': '#FFD15C', 'stop-opacity': '0' }, sol);
+        grad('cuCielo', pascuaYa ? [[0, '#FFD98A'], [0.55, '#FFEFC7'], [1, '#FFF9EA']] : [[0, '#CDB8E3'], [0.6, '#EBDDEF'], [1, '#F8E9DA']]);
+        grad('cuLejos', pascuaYa ? [[0, '#E8C99A'], [1, '#D9B98A']] : [[0, '#B9A6C9'], [1, '#C9B6C8']]);
+        grad('cuMedio', [[0, '#D7B98E'], [1, '#C4A275']]);
+        grad('cuTierra', [[0, '#C79E6B'], [1, '#8E6A42']]);
+        grad('cuLuz', [[0, '#FFFBE6', 1], [0.35, '#FFE28A', 0.75], [1, '#FFD15C', 0]], { r: 1, cx: 0.5, cy: 0.5, fx: 0.5, fy: 0.5 });
+        grad('cuOlivo', [[0, '#8FA05A'], [1, '#5E7036']]);
 
         el('rect', { x: 0, y: 0, width: 360, height: 220, rx: 22, fill: 'url(#cuCielo)' });
-        if (pascuaYa) el('circle', { cx: 270, cy: 52, r: 70, fill: 'url(#cuSol)', class: 'cu-sol' });
-        // cerros de fondo
-        el('path', { d: 'M0 150 Q60 112 120 140 T240 128 T360 138 V220 H0Z', fill: '#D8C2A4', opacity: '0.7' });
-        // monte principal (Calvario)
-        el('path', { d: 'M0 220 L0 192 Q70 182 130 150 Q190 112 228 74 Q246 58 262 74 Q300 112 360 150 L360 220 Z', fill: 'url(#cuTierra)' });
-        // cruz en la cima (o tumba vacía con luz)
-        const g = el('g', { class: 'cu-cruz' });
-        el('rect', { x: 241, y: 20, width: 6, height: 54, rx: 1.5, fill: '#4A332D' }, g);
-        el('rect', { x: 229, y: 32, width: 30, height: 6, rx: 1.5, fill: '#4A332D' }, g);
-        if (pascuaYa) {
-            // sudario blanco sobre la cruz: la cruz vacía de la Pascua
-            el('path', { d: 'M233 36 Q244 44 255 36 L251 56 Q244 52 237 56 Z', fill: '#FFFFFF', opacity: 0.95 }, g);
-            [[204, 30], [290, 34], [244, 4]].forEach(([x, y]) => el('path', { d: 'M' + x + ' ' + (y - 6) + ' v12 M' + (x - 6) + ' ' + y + ' h12', stroke: '#FFFFFF', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.9 }));
-        }
-        // camino de 47 pasos que sube en zigzag
-        const camino = 'M20 206 C80 206 120 196 150 182 S120 164 160 154 S220 140 196 120 S180 100 214 90 S236 80 244 76';
-        const base = el('path', { d: camino, fill: 'none', stroke: '#F3E7D3', 'stroke-width': 7, 'stroke-linecap': 'round' });
-        const largo = base.getTotalLength ? base.getTotalLength() : 0;
-        el('path', { d: camino, fill: 'none', stroke: '#B48A5A', 'stroke-width': 1.5, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' });
-        if (largo && avance >= 0) {
-            const hecho = el('path', { d: camino, fill: 'none', stroke: '#6E3AA0', 'stroke-width': 4, 'stroke-linecap': 'round', class: 'cu-recorrido' });
-            const frac = Math.min(1, avance / 46);
-            hecho.style.strokeDasharray = largo;
-            hecho.style.strokeDashoffset = largo * (1 - frac);
-            // hitos de los domingos
-            [4, 11, 18, 25, 32, 39].forEach((i, n) => {
-                const p = base.getPointAtLength(largo * i / 46);
-                el('circle', { cx: p.x, cy: p.y, r: 3.4, fill: i <= avance ? (n === 3 ? '#C9608A' : '#6E3AA0') : '#FFFFFF', stroke: n === 3 ? '#B4456F' : '#6E3AA0', 'stroke-width': 1.4 });
-            });
-            if (!pascuaYa) {
-                const p = base.getPointAtLength(largo * frac);
+        // luz detrás de la cruz (siempre suave; en Pascua, sol radiante)
+        const luz = el('g', { class: pascuaYa ? 'cu-sol' : '' });
+        if (pascuaYa) for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8; el('path', { d: 'M244 40 L' + (244 + Math.cos(a - 0.07) * 190) + ' ' + (40 + Math.sin(a - 0.07) * 190) + ' L' + (244 + Math.cos(a + 0.07) * 190) + ' ' + (40 + Math.sin(a + 0.07) * 190) + 'Z', fill: '#FFF3C4', opacity: 0.45 }, luz); }
+        el('circle', { cx: 244, cy: 42, r: pascuaYa ? 80 : 46, fill: 'url(#cuLuz)', opacity: pascuaYa ? 1 : 0.55 }, luz);
+        // nubes suaves
+        [[60, 40, 1], [140, 24, 0.8], [318, 30, 0.9]].forEach(([x, y, k]) => { const g = el('g', { opacity: 0.75, transform: 'translate(' + x + ' ' + y + ') scale(' + k + ')' }); el('ellipse', { cx: 0, cy: 0, rx: 22, ry: 6, fill: '#FFFFFF' }, g); el('ellipse', { cx: -6, cy: -4, rx: 10, ry: 6, fill: '#FFFFFF' }, g); el('ellipse', { cx: 6, cy: -5, rx: 8, ry: 6, fill: '#FFFFFF' }, g); });
+        // montañas lejanas y cerros intermedios
+        el('path', { d: 'M0 128 L40 104 L72 118 L112 92 L150 116 L190 100 L230 120 L300 96 L360 116 V220 H0Z', fill: 'url(#cuLejos)', opacity: 0.85 });
+        el('path', { d: 'M0 156 Q50 128 104 146 T214 142 T360 140 V220 H0Z', fill: 'url(#cuMedio)', opacity: 0.9 });
+        // el Calvario
+        el('path', { d: 'M0 220 L0 198 Q80 190 140 158 Q196 122 226 82 Q244 60 262 82 Q296 126 360 154 L360 220 Z', fill: 'url(#cuTierra)' });
+        el('path', { d: 'M226 82 Q244 60 262 82 Q250 74 244 72 Q236 74 226 82Z', fill: '#E2C08F', opacity: 0.6 });
+        // tres cruces
+        const cruz = (x, y, h, op) => { const g = el('g', { opacity: op }); el('rect', { x: x - h * 0.06, y: y - h, width: h * 0.12, height: h, rx: 1.2, fill: '#3B2620' }, g); el('rect', { x: x - h * 0.3, y: y - h * 0.78, width: h * 0.6, height: h * 0.11, rx: 1.2, fill: '#3B2620' }, g); return g; };
+        cruz(222, 88, 26, 0.75); cruz(266, 88, 26, 0.75);
+        const central = cruz(244, 70, 50, 1);
+        if (pascuaYa) el('path', { d: 'M236 36 Q244 42 252 36 L249 54 Q244 51 239 54 Z', fill: '#FFFFFF' }, central);
+        // camino de 47 piedras, una por día
+        const camino = 'M22 208 C70 208 112 200 140 188 S118 170 150 160 S206 150 186 132 S170 112 204 102 S232 92 240 74';
+        const guia = el('path', { d: camino, fill: 'none', stroke: '#EAD7B6', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.9 });
+        const largo = guia.getTotalLength ? guia.getTotalLength() : 0;
+        if (largo) {
+            const domingos = [4, 11, 18, 25, 32, 39];
+            for (let i = 0; i <= 46; i++) {
+                const p = guia.getPointAtLength(largo * i / 46);
+                const dom = domingos.includes(i), hecho = i <= avance;
+                const color = hecho ? (i === 25 ? '#C9608A' : (i >= 39 ? '#4A1F6E' : '#6E3AA0')) : '#FFFFFF';
+                el('circle', { cx: p.x, cy: p.y, r: dom ? 3.6 : 2.3, fill: color, stroke: hecho ? 'none' : (i === 25 ? '#C9608A' : '#9C7AB8'), 'stroke-width': 1 });
+            }
+            if (avance >= 0 && !pascuaYa) {
+                const p = guia.getPointAtLength(largo * avance / 46);
                 const yo = el('g', { class: 'cu-yo' });
-                el('circle', { cx: p.x, cy: p.y, r: 9, fill: '#FFFFFF', opacity: 0.85 }, yo);
+                el('circle', { cx: p.x, cy: p.y, r: 10, fill: '#FFE28A', opacity: 0.55 }, yo);
                 el('circle', { cx: p.x, cy: p.y, r: 6, fill: '#B8860B', stroke: '#FFFFFF', 'stroke-width': 2 }, yo);
             }
         }
-        // pequeñas piedras y arbustos del desierto
-        [[40, 196], [92, 176], [300, 170], [330, 186], [180, 186]].forEach(([x, y]) => el('ellipse', { cx: x, cy: y, rx: 6, ry: 3, fill: '#8B6B45', opacity: 0.5 }));
-        [[70, 188], [318, 160]].forEach(([x, y]) => {
-            el('path', { d: 'M' + x + ' ' + y + ' q-6 -12 0 -18 q6 6 0 18 M' + x + ' ' + (y - 6) + ' q-7 -3 -9 -9 M' + x + ' ' + (y - 9) + ' q7 -3 9 -9', stroke: '#6F7F3A', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' });
-        });
+        // olivos y piedras en primer plano
+        const olivo = (x, y, k) => { const g = el('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + k + ')' }); el('path', { d: 'M0 0 q-1 -8 1 -14 q1 6 3 2', stroke: '#5A4030', 'stroke-width': 2, fill: 'none' }, g); el('ellipse', { cx: 0, cy: -18, rx: 11, ry: 7, fill: 'url(#cuOlivo)' }, g); el('ellipse', { cx: -7, cy: -14, rx: 7, ry: 5, fill: 'url(#cuOlivo)' }, g); el('ellipse', { cx: 7, cy: -13, rx: 7, ry: 5, fill: '#6E8040' }, g); };
+        olivo(44, 196, 1.15); olivo(316, 178, 1); olivo(338, 192, 0.8);
+        [[96, 204], [200, 196], [290, 204], [70, 214]].forEach(([x, y]) => el('ellipse', { cx: x, cy: y, rx: 7, ry: 3, fill: '#7A5A38', opacity: 0.45 }));
     }
     const avance = modo === 'cuaresma' ? idxHoy : (modo === 'pascua' ? 46 : -1);
     dibujarMonte(avance);
