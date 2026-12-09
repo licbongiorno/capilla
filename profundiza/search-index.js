@@ -50,6 +50,7 @@ const SEARCH_INDEX = [
     { title: "Sabías que: Antiguo Testamento", desc: "Adán, el Arca, Moisés y los grandes profetas.", cat: "Sabías que", url: "sq-antiguo.html", icon: "fa-scroll" },
     { title: "Sabías que: Nuevo Testamento", desc: "La vida oculta de Jesús, sus apóstoles y los Evangelios.", cat: "Sabías que", url: "sq-nuevo.html", icon: "fa-book-bible" },
     { title: "Sabías que: Misterios de la Misa", desc: "El significado de los colores, gestos y el altar.", cat: "Sabías que", url: "sq-misa.html", icon: "fa-church" },
+    { title: "Oraciones y Santo Rosario", desc: "Rosario guiado con los misterios del día, Padre Nuestro, Ave María, Credo, Salve, Ángelus, acto de contrición.", cat: "Oración", url: "oraciones.html", icon: "fa-hands-praying" },
     { title: "Sabías que: Sucesores de Pedro", desc: "Secretos del Vaticano, cónclaves y los Papas.", cat: "Sabías que", url: "sq-papas.html", icon: "fa-cross" },
     { title: "Sabías que: Ciencia y Fe", desc: "El Big Bang, curas científicos y la razón que abraza a Dios.", cat: "Sabías que", url: "sq-ciencia.html", icon: "fa-microscope" },
     { title: "Sabías que: La Virgen y los Santos", desc: "Historias de valentía y la patrona Santa Ana.", cat: "Sabías que", url: "sq-santos.html", icon: "fa-star" },
