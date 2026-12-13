@@ -15,6 +15,12 @@ BASE = 'https://www.capillasantaana.com.ar/'
 datos = json.loads(subprocess.check_output(
     ['node', '-e', "const fs=require('fs');eval(fs.readFileSync(process.argv[1],'utf8')+';process.stdout.write(JSON.stringify(glosarioTerminos))')",
      os.path.join(PROF, 'glosario-data.js')]))
+furman = {}
+_furman_path = os.path.join(PROF, 'glosario-furman.js')
+if os.path.exists(_furman_path):
+    furman = json.loads(subprocess.check_output(
+        ['node', '-e', "const fs=require('fs');eval(fs.readFileSync(process.argv[1],'utf8')+';process.stdout.write(JSON.stringify(glosarioFurman))')",
+         _furman_path]))
 datos.sort(key=lambda t: unicodedata.normalize('NFD', t['termino'].lower()))
 por_id = {t['id']: t for t in datos}
 
@@ -46,6 +52,12 @@ css_termino = '''
         .gl-nav { display: flex; justify-content: space-between; gap: 12px; max-width: 760px; margin: 30px auto 0; flex-wrap: wrap; }
         .gl-nav a { color: var(--primario); font-weight: 600; text-decoration: none; padding: 10px 4px; }
         .gl-nav a:hover { color: var(--acento); }
+        .gl-pregunta, .gl-vida { max-width: 760px; margin: 0 auto 18px; border-radius: 16px; padding: 22px clamp(20px, 4vw, 30px); text-align: left; }
+        .gl-pregunta { background: var(--blanco); border: 2px dashed var(--acento); }
+        .gl-vida { background: var(--tinte); border: 1px solid var(--linea); }
+        .gl-pregunta h3, .gl-vida h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--acento); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+        .gl-pregunta p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--primario); margin: 0; line-height: 1.6; }
+        .gl-vida p { font-size: 0.96rem; line-height: 1.7; margin: 0; }
 '''
 i = plantilla.index('        /* ===================== Oraciones y Rosario')
 j = plantilla.index('\n        footer { text-align: center;')
@@ -108,6 +120,20 @@ def pagina(t, n):
              f'<li><span aria-current="page">{e(nombre)}</span></li></ol></nav>')
     s = re.sub(r'<nav class="site-migas".*?</nav>', lambda m: migas, s, count=1, flags=re.S)
     wa = 'https://wa.me/?text=' + __import__('urllib.parse').parse.quote(f'¿Sabías qué significa «{nombre}»? {desc}\n\n{url}')
+    fp = furman.get(t['id'])
+    cajas_furman = ''
+    if fp and fp.get('preguntaIndagacion'):
+        cajas_furman += f'''    <div class="gl-pregunta">
+        <h3><i class="fas fa-circle-question" aria-hidden="true"></i> Para pensar</h3>
+        <p>{e(fp['preguntaIndagacion'])}</p>
+    </div>
+'''
+    if fp and fp.get('paraTuVida'):
+        cajas_furman += f'''    <div class="gl-vida">
+        <h3><i class="fas fa-heart-circle-check" aria-hidden="true"></i> Para tu vida</h3>
+        <p>{e(fp['paraTuVida'])}</p>
+    </div>
+'''
     cuerpo = f'''<main class="sc-wrap" id="contenido" style="padding-top:40px">
     <article class="gl-art">
         <p class="gl-cat">{e(cat)}</p>
@@ -119,7 +145,7 @@ def pagina(t, n):
             <a class="sc-btn" href="../glosario.html#{t['id']}"><i class="fas fa-book-open" aria-hidden="true"></i> Ver todo el glosario</a>
         </div>
     </article>
-''' + (f'''    <section class="gl-rel" aria-labelledby="relTit">
+''' + cajas_furman + (f'''    <section class="gl-rel" aria-labelledby="relTit">
         <h2 id="relTit">Otras palabras de {e(cat)}</h2>
         <ul>{''.join(f'<li><a href="{x["id"]}.html">{e(x["termino"])}</a></li>' for x in rel)}</ul>
     </section>
