@@ -12,7 +12,9 @@ const pensadores = [
         ideaClave: "Chesterton defendió el cristianismo con humor, lógica aplastante y un enorme sentido común, mostrando que la fe no es una huida de la razón sino la explicación que mejor da cuenta del mundo tal como realmente es, con todas sus maravillas y contradicciones. Su conversión fue, ante todo, el hallazgo de que la ortodoxia cristiana era más razonable y más emocionante que cualquier alternativa moderna.",
         frase: "El agradecimiento es la forma más alta del pensamiento, y la gratitud es la felicidad duplicada por el asombro.",
         fraseEsParafraseo: false,
-        obra: "Ortodoxia (1908)"
+        obra: "Ortodoxia (1908)",
+        preguntaIndagacion: "¿Cuántas cosas buenas de tu día de hoy diste por sentadas, como si no fueran un regalo sino algo que simplemente te corresponde?",
+        paraTuVida: "Dedicá un minuto, antes de dormir esta noche, a nombrar en voz alta tres cosas comunes de tu día -una comida, una charla, el hecho de poder caminar- como si las vieras por primera vez. Animate a decir 'gracias' por cada una, no porque te hayan salido bien, sino porque podrían no haber sido. Fijate si ese simple ejercicio te cambia el humor con el que cerrás el día."
     },
     {
         id: "cs-lewis",
@@ -25,7 +27,9 @@ const pensadores = [
         ideaClave: "Lewis, que fue ateo convencido antes de convertirse, usó su enorme claridad intelectual para mostrar que Jesucristo no deja lugar a la tibieza: o es quien dice ser, o es un mentiroso o un loco, pero nunca simplemente 'un gran maestro moral'. Su obra combina argumentos filosóficos sólidos con la imaginación (como en Narnia) para hacer que la fe se sienta tan razonable como hermosa.",
         frase: "O este hombre era, y es, el Hijo de Dios, o era un loco, o algo peor.",
         fraseEsParafraseo: false,
-        obra: "Mero cristianismo (1952), Cartas del diablo a su sobrino (1942)"
+        obra: "Mero cristianismo (1952), Cartas del diablo a su sobrino (1942)",
+        preguntaIndagacion: "Si tuvieras que elegir, sin medias tintas, entre pensar que Jesús fue un mentiroso, un loco o decía la verdad, ¿qué parte de vos prefiere dejarlo en la cómoda categoría de 'un buen maestro más' para no tener que decidir?",
+        paraTuVida: "La próxima vez que alguien diga que Jesús fue 'un gran tipo, un maestro ético más', preguntate en silencio: si de verdad dijo las cosas que dijo sobre sí mismo, ¿qué otra opción me queda además de creerle o pensar que estaba loco o mintiendo? No busques la respuesta cómoda del medio: quedate un rato incómodo con la pregunta."
     },
     {
         id: "viktor-frankl",
@@ -38,7 +42,9 @@ const pensadores = [
         ideaClave: "Frankl, que sobrevivió a varios campos de concentración nazis, descubrió que las personas podían resistir un sufrimiento extremo cuando encontraban un sentido a su dolor, y que esa búsqueda de sentido —no solo el placer o el poder— es la motivación más profunda del ser humano. Su logoterapia dialoga de manera natural con la visión cristiana del sufrimiento como algo que, ofrecido y comprendido, puede volverse fecundo.",
         frase: "Al ser humano se le puede arrebatar todo salvo una cosa: la última de las libertades humanas, la de elegir su actitud ante cualquier circunstancia, la de elegir su propio camino.",
         fraseEsParafraseo: false,
-        obra: "El hombre en busca de sentido (1946)"
+        obra: "El hombre en busca de sentido (1946)",
+        preguntaIndagacion: "Pensá en una situación difícil que estés atravesando ahora mismo, grande o chica: ¿qué margen de libertad tenés hoy para elegir la actitud con la que la enfrentás, aunque no puedas cambiar los hechos en sí?",
+        paraTuVida: "Elegí una dificultad que estés atravesando hoy -por chica que sea- y escribí dos líneas: qué parte no podés controlar, y qué parte de tu actitud frente a eso sí depende de vos. No se trata de minimizar lo que te duele, sino de encontrar ese pequeño margen de libertad que nadie, ni las peores circunstancias, te puede sacar."
     },
     {
         id: "jacques-maritain",
@@ -51,7 +57,9 @@ const pensadores = [
         ideaClave: "Maritain tomó la filosofía de Santo Tomás de Aquino, muchas veces vista como algo antiguo, y mostró que seguía siendo la clave para pensar el mundo moderno: la dignidad de cada persona humana, los derechos humanos y la convivencia democrática pueden fundarse con firmeza en una visión cristiana de la razón y la ley natural. Su pensamiento influyó incluso en la redacción de la Declaración Universal de los Derechos Humanos.",
         frase: "La persona humana tiene una dignidad que no depende del Estado ni de la sociedad, porque está ordenada directamente a Dios y a un destino que la trasciende.",
         fraseEsParafraseo: true,
-        obra: "Humanismo integral (1936), Los derechos del hombre y la ley natural (1942)"
+        obra: "Humanismo integral (1936), Los derechos del hombre y la ley natural (1942)",
+        preguntaIndagacion: "¿Alguna vez trataste a alguien -o te trataron a vos- como un medio para conseguir algo, en vez de como un fin en sí mismo? ¿Qué cambiaría si recordaras, en el momento, que esa persona tiene una dignidad que no depende de lo útil que te resulte?",
+        paraTuVida: "Pensá en una persona de tu entorno a la que, sin mala intención, tratás sobre todo por lo que te aporta -un compañero de trabajo, un vecino, incluso alguien de tu familia. Esta semana, buscá un gesto concreto hacia esa persona que no tenga ninguna utilidad para vos, solo para recordarte que su dignidad no depende de lo que te sirve."
     },
     {
         id: "karol-wojtyla",
@@ -64,7 +72,9 @@ const pensadores = [
         ideaClave: "Mucho antes de ser Papa, Wojtyła desarrolló como filósofo una visión llamada personalismo, según la cual la persona humana nunca puede ser usada como un simple medio u objeto, sino que merece siempre ser amada como un fin en sí misma, capaz de decidir libremente por amor. Esta 'norma personalista' se convirtió en el corazón de su reflexión posterior sobre el amor humano, la sexualidad y la dignidad de cada persona.",
         frase: "La persona es un bien tal que la única actitud adecuada hacia ella es amarla.",
         fraseEsParafraseo: true,
-        obra: "Persona y acto (1969), Amor y responsabilidad (1960)"
+        obra: "Persona y acto (1969), Amor y responsabilidad (1960)",
+        preguntaIndagacion: "En tus vínculos más cercanos -pareja, familia, trabajo- ¿hay alguna relación en la que, sin darte cuenta, estás usando a alguien como medio para tu comodidad o tus planes, en lugar de amarlo por lo que es?",
+        paraTuVida: "Mirá tu vínculo más cercano -pareja, hijo, amigo, padre o madre- y preguntate con honestidad si en algún momento de esta semana lo tratás como un medio para tu comodidad o tus planes. Elegí un gesto concreto, hoy, que exprese que lo amás por lo que es, no por lo que te da."
     },
     {
         id: "romano-guardini",
@@ -77,7 +87,9 @@ const pensadores = [
         ideaClave: "Guardini insistió en que el cristianismo no es una doctrina abstracta ni un sistema de reglas, sino el encuentro vivo con la persona concreta de Jesucristo, que transforma la manera de ver el mundo entero. Reflexionó con lucidez sobre cómo vivir esa fe en una época técnica y masificada, sin perder la libertad interior ni la capacidad de asombro.",
         frase: "El cristiano auténtico no escapa del mundo ni se disuelve en él: vive su fe asumiendo con libertad las tensiones y los contrastes de la existencia concreta.",
         fraseEsParafraseo: true,
-        obra: "El Señor (1937), El fin de los tiempos modernos (1950)"
+        obra: "El Señor (1937), El fin de los tiempos modernos (1950)",
+        preguntaIndagacion: "¿Tendés más a aislarte del mundo para 'proteger' tu fe, o a diluirte en lo que todos hacen para no sentirte raro? ¿Cómo sería, esta semana, sostener tu fe sin hacer ninguna de las dos cosas?",
+        paraTuVida: "Notá, durante esta semana, si tu fe se parece más a un refugio del que no salís, o a una corriente en la que te dejás arrastrar sin resistencia. Elegí una situación concreta -una conversación, una decisión, una salida- donde puedas sostener lo que creés sin aislarte ni disolverte, y animate a vivirla así."
     },
     {
         id: "josef-pieper",
@@ -90,7 +102,9 @@ const pensadores = [
         ideaClave: "Pieper, discípulo de Santo Tomás, salió a defender algo que el mundo moderno había olvidado: el valor del ocio contemplativo, ese tiempo de silencio, fiesta y asombro en el que el ser humano se abre a la verdad y a Dios, en lugar de reducirse a una máquina de producir. Para él, sin ese espacio contemplativo la vida interior y la propia fe terminan asfixiadas por el trabajo y el ruido.",
         frase: "El ocio verdadero no es pereza ni mero descanso del trabajo: es una actitud del alma, una forma de silencio que nos abre a contemplar la realidad y a celebrar la existencia.",
         fraseEsParafraseo: true,
-        obra: "El ocio y la vida intelectual (1948)"
+        obra: "El ocio y la vida intelectual (1948)",
+        preguntaIndagacion: "¿Cuándo fue la última vez que te quedaste en silencio sin hacer nada 'productivo', solo para contemplar algo bello o agradecer? ¿Te genera culpa parar así, como si estuvieras perdiendo el tiempo?",
+        paraTuVida: "Separá, esta semana, veinte minutos sin pantallas ni tareas pendientes, solo para mirar algo -un paisaje, una vela, el cielo- sin buscar producir nada. Si te surge culpa por 'estar perdiendo el tiempo', notala y preguntate de dónde viene esa idea de que solo lo útil tiene valor."
     },
     {
         id: "soren-kierkegaard",
@@ -103,7 +117,9 @@ const pensadores = [
         ideaClave: "Kierkegaard, considerado el padre del existencialismo, sostuvo que la fe no nace de un razonamiento frío ni de cumplir con las costumbres religiosas de la sociedad, sino de un 'salto' personal y apasionado hacia Dios que compromete toda la existencia, no solo el intelecto. Para él, ser cristiano no es algo que se hereda, sino una decisión que cada persona debe tomar una y otra vez con todo su ser.",
         frase: "La vida solo puede entenderse mirando hacia atrás, pero debe vivirse mirando hacia adelante.",
         fraseEsParafraseo: false,
-        obra: "Temor y temblor (1843), La enfermedad mortal (1849)"
+        obra: "Temor y temblor (1843), La enfermedad mortal (1849)",
+        preguntaIndagacion: "¿Tu fe es algo que heredaste de tu familia y repetís por costumbre, o podés nombrar un momento en el que vos, personalmente, decidiste creer? Si tuvieras que elegir hoy, por primera vez, ¿qué elegirías?",
+        paraTuVida: "Preguntate, con total honestidad, si tu fe es algo que simplemente heredaste y repetís por costumbre familiar o social. Elegí hoy, como si fuera la primera vez, si de verdad querés creer -no porque 'siempre se creyó en tu casa', sino porque vos lo decidís."
     },
     {
         id: "blaise-pascal",
@@ -116,7 +132,9 @@ const pensadores = [
         ideaClave: "Pascal, uno de los científicos y matemáticos más brillantes de su tiempo, mostró que la fe no contradice a la razón sino que la completa: hay verdades esenciales de la vida, como el amor y el sentido de la existencia, que la sola lógica no alcanza a tocar. Su célebre 'apuesta' invita a animarse a creer incluso antes de tener certezas absolutas, porque lo que está en juego es demasiado importante como para quedarse indiferente.",
         frase: "El corazón tiene razones que la razón no conoce.",
         fraseEsParafraseo: false,
-        obra: "Pensamientos (1670)"
+        obra: "Pensamientos (1670)",
+        preguntaIndagacion: "Si no podés probar ni descartar con certeza absoluta que Dios existe, ¿qué parte de tu vida actuaría distinto esta semana si apostaras en serio, con hechos concretos, a que sí existe?",
+        paraTuVida: "Elegí una sola acción concreta de esta semana -una llamada pendiente, un perdón que debés, un rato de oración- que harías distinto si estuvieras seguro de que Dios existe. Hacela igual, aunque todavía tengas dudas, y prestá atención a lo que se mueve adentro tuyo."
     },
     {
         id: "gabriel-marcel",
@@ -129,6 +147,128 @@ const pensadores = [
         ideaClave: "Marcel distinguió entre los 'problemas', que se resuelven desde afuera con la razón técnica, y los 'misterios' —como el amor, la muerte o la fe— en los que la persona está comprometida por entero y no puede mirar desde una distancia neutral. Para él, la esperanza y la fidelidad a los demás son caminos reales y concretos hacia Dios, incluso en medio de la incertidumbre.",
         frase: "La esperanza es para el alma lo que la respiración es para el cuerpo viviente.",
         fraseEsParafraseo: false,
-        obra: "Ser y tener (1935), Homo viator (1944)"
+        obra: "Ser y tener (1935), Homo viator (1944)",
+        preguntaIndagacion: "Pensá en algo que te está dando vueltas hoy: ¿lo estás tratando como un 'problema' que se resuelve desde afuera con una lista de pasos, o es en realidad un 'misterio' -como una relación, un duelo, la fe- en el que estás metido por entero y no podés mirar con distancia?",
+        paraTuVida: "Identificá algo que te está dando vueltas en la cabeza estos días y preguntate si es un 'problema' que podés resolver con una lista de pasos, o un 'misterio' -como una relación rota, un duelo, una decisión de fe- en el que estás metido con todo tu ser. Si es lo segundo, soltá por un momento la necesidad de resolverlo y probá simplemente sostenerlo con esperanza."
+    },
+    {
+        id: "peter-kreeft",
+        nombre: "Peter Kreeft",
+        campo: "Filósofo y apologista",
+        tradicion: "Católico",
+        anios: "1937–",
+        icono: "fa-comments",
+        tags: ["apologetica", "fe y razon", "dialogo socratico"],
+        ideaClave: "Kreeft enseña filosofía como quien conversa en una plaza: con preguntas, humor y mucho respeto por el que piensa distinto, imaginando diálogos entre personajes de distintas épocas -desde Sócrates hasta C.S. Lewis- para mostrar que la fe cristiana resiste cualquier pregunta honesta. Su estilo busca que el lector piense por sí mismo, no que memorice respuestas prearmadas.",
+        frase: "Si Dios no existe, nada tiene un sentido último; pero el hecho de que busquemos ese sentido con toda el alma es en sí mismo una pista de que el sentido existe y nos espera.",
+        fraseEsParafraseo: true,
+        obra: "Socrates Meets Jesus (1987), Entre el cielo y el infierno: diálogo imaginario entre Lewis, Huxley y Kennedy (Between Heaven and Hell, 1982)",
+        preguntaIndagacion: "Si pudieras sentar a conversar, en una misma mesa, a la persona que más admirás y a la que más te cuesta entender, ¿qué pregunta incómoda te gustaría que se hicieran entre ellas sobre si Dios existe o no?",
+        paraTuVida: "La próxima vez que discutas sobre fe con alguien que piensa muy distinto a vos, en vez de buscar ganar la discusión, probá hacer solo preguntas durante cinco minutos, como haría Sócrates, antes de dar tu propia opinión. Fijate qué aprendés de la postura del otro cuando dejás de defenderte y empezás a preguntar de verdad."
+    },
+    {
+        id: "alasdair-macintyre",
+        nombre: "Alasdair MacIntyre",
+        campo: "Filósofo moral",
+        tradicion: "Católico (converso)",
+        anios: "1929–",
+        icono: "fa-compass",
+        tags: ["fe y razon", "etica de las virtudes"],
+        ideaClave: "MacIntyre, converso al catolicismo, mostró que la moral moderna quedó hecha pedazos: usamos palabras como 'bueno' o 'justo' heredadas de tradiciones antiguas, pero perdimos el contexto -la idea de para qué vivimos- que les daba sentido completo, y por eso discutimos sin poder ponernos de acuerdo. Su propuesta es recuperar, desde Aristóteles y Santo Tomás, una ética de las virtudes enraizada en una vida con propósito y en comunidad.",
+        frase: "Vivimos con fragmentos de una moral antigua, sin el contexto que les daba sentido, discutiendo sin poder ponernos de acuerdo porque perdimos la idea compartida de para qué vivimos y qué es una vida buena.",
+        fraseEsParafraseo: true,
+        obra: "Tras la virtud (After Virtue, 1981)",
+        preguntaIndagacion: "Cuando discutís fuerte con alguien sobre qué está bien o mal, ¿alguna vez sentiste que en el fondo ni siquiera comparten la misma idea de para qué vivimos? ¿De dónde sacás vos esa idea de 'para qué vivimos'?",
+        paraTuVida: "Elegí una virtud que te gustaría practicar esta semana -paciencia, honestidad, generosidad- y no te quedes solo en la intención: pensá una acción concreta y chiquita para hoy en la que puedas ejercitarla, como quien entrena un músculo. Al final del día, repasá si la practicaste o no, sin culpa, solo para notarlo."
+    },
+    {
+        id: "charles-taylor",
+        nombre: "Charles Taylor",
+        campo: "Filósofo",
+        tradicion: "Católico",
+        anios: "1931–",
+        icono: "fa-mountain-sun",
+        tags: ["fe y razon", "secularizacion"],
+        ideaClave: "Taylor explica que hace pocos siglos, en Occidente, no creer en Dios era casi impensable; hoy, en cambio, hasta el creyente más firme vive en un mundo donde la fe es una opción entre muchas, lo que él llama una 'era secular'. Su análisis no juzga esta época sino que ayuda a entenderla, para poder vivir la fe con lucidez en medio de tantas alternativas.",
+        frase: "Hace apenas unos siglos, en Occidente era casi imposible no creer en Dios; hoy, hasta el creyente más convencido vive sintiendo la presión de otras opciones posibles, porque la fe pasó de ser un dato incuestionable a una elección entre muchas.",
+        fraseEsParafraseo: true,
+        obra: "La era secular (A Secular Age, 2007)",
+        preguntaIndagacion: "¿Sentís que tu fe es algo que elegís activamente, sabiendo que hay mil otras opciones a tu alrededor, o la vivís como si fuera 'lo normal' sin pensarlo?",
+        paraTuVida: "Fijate, en una conversación de esta semana con alguien que no cree o cree distinto a vos, si podés nombrar con honestidad qué es lo que a vos te atrae de la fe, sin dar por sentado que 'es lo obvio'. Practicá explicar tu fe como una elección consciente, no como el único camino posible que nadie cuestiona."
+    },
+    {
+        id: "jean-luc-marion",
+        nombre: "Jean-Luc Marion",
+        campo: "Filósofo fenomenólogo",
+        tradicion: "Católico",
+        anios: "1946–",
+        icono: "fa-infinity",
+        tags: ["fe y razon", "metafisica"],
+        ideaClave: "Marion advierte que muchas veces, al pensar en Dios, en realidad fabricamos un 'ídolo' a la medida de nuestra razón, un concepto que podemos abarcar del todo y por eso dejamos de buscar más allá. Para él, el verdadero encuentro con Dios ocurre cuando aceptamos que siempre nos excede, como un don que no podemos controlar ni reducir a una idea.",
+        frase: "Cuando reducimos a Dios a un concepto que la razón puede abarcar por completo, en realidad estamos pensando en un ídolo hecho a nuestra medida, no en el Dios vivo que siempre excede cualquier idea que tengamos de él.",
+        fraseEsParafraseo: true,
+        obra: "Dios sin el ser (Dieu sans l'être, 1982)",
+        preguntaIndagacion: "¿La imagen de Dios que tenés en la cabeza es tan 'manejable' que casi podés predecir todo lo que va a hacer o pensar? ¿Qué pasaría si aceptaras que el Dios real siempre te va a sorprender y exceder cualquier idea que te hiciste de él?",
+        paraTuVida: "La próxima vez que reces o pienses en Dios, probá hacerlo sin usar ninguna de tus imágenes habituales -ni 'papá', ni 'juez', ni 'amigo'- y quedate un minuto en silencio, dejando que sea un misterio más grande que cualquier palabra. Notá si te incomoda no poder 'controlar' con una idea a quién le estás hablando."
+    },
+    {
+        id: "henri-nouwen",
+        nombre: "Henri Nouwen",
+        campo: "Sacerdote y psicólogo",
+        tradicion: "Católico",
+        anios: "1932–1996",
+        icono: "fa-dove",
+        tags: ["psicologia y espiritualidad", "sentido del sufrimiento"],
+        ideaClave: "Nouwen dejó una carrera académica brillante en Harvard y Yale para vivir en una comunidad con personas con discapacidad intelectual, donde descubrió que su propia fragilidad -no su currículum- era el lugar desde donde mejor podía acompañar y ser acompañado. Su idea del 'sanador herido' propone que reconocer las propias heridas, en vez de esconderlas, es lo que permite cuidar de verdad al que sufre.",
+        frase: "El sanador herido no es el que esconde sus propias heridas, sino el que las conoce tan bien que puede convertirlas en una fuente de cuidado y compañía para el dolor del otro.",
+        fraseEsParafraseo: true,
+        obra: "El sanador herido (1972), El regreso del hijo pródigo (1992)",
+        preguntaIndagacion: "¿Qué herida o fragilidad tuya escondés por miedo a que te hagan sentir menos capaz o menos digno de ser amado? ¿Alguna vez esa misma herida, compartida con alguien, terminó ayudando más que cualquier consejo perfecto que le hayas dado?",
+        paraTuVida: "Pensá en una debilidad tuya que normalmente ocultás -una ansiedad, un fracaso, algo de lo que te cuesta hablar- y animate a compartirla esta semana con una sola persona de confianza, no para pedir ayuda sino simplemente para que te conozca de verdad. Notá si esa fragilidad compartida, en vez de alejar, achica la distancia entre vos y el otro."
+    },
+    {
+        id: "paul-vitz",
+        nombre: "Paul C. Vitz",
+        campo: "Psicólogo",
+        tradicion: "Católico (converso)",
+        anios: "1935–",
+        icono: "fa-brain",
+        tags: ["psicologia y espiritualidad", "critica cultural"],
+        ideaClave: "Vitz, psicólogo converso, se animó a criticar desde adentro a su propia profesión: mostró cómo buena parte de la psicología popular convirtió la autoestima y el amor propio en una especie de religión del yo, que termina reemplazando a Dios y al prójimo. También investigó cómo la ausencia o el daño de la figura paterna influye, muchas veces sin que la persona lo note, en su manera de relacionarse -o no- con la fe.",
+        frase: "Buena parte de la psicología popular convirtió la autoestima en una especie de religión del yo, donde amarse a uno mismo pasó a ser el mandamiento más importante, desplazando el amor a Dios y al prójimo.",
+        fraseEsParafraseo: true,
+        obra: "Psychology as Religion: The Cult of Self-Worship (1977), Faith of the Fatherless (1999)",
+        preguntaIndagacion: "¿Cuántas veces escuchaste frases como 'lo primero sos vos' o 'amate a vos mismo por sobre todo' como si fueran la verdad más importante de la vida? ¿Qué lugar le queda a Dios y a los demás cuando el amor propio se vuelve el centro de todo?",
+        paraTuVida: "Pensá en tu propia imagen de Dios Padre y preguntate con honestidad cuánto se parece -para bien o para mal- a la relación que tuviste con tu propio papá o con alguna figura paterna. Si notás que proyectás heridas de esa relación sobre tu idea de Dios, animate a nombrarlo, aunque sea solo para vos, como un primer paso para mirarlo distinto."
+    },
+    {
+        id: "scott-hahn",
+        nombre: "Scott Hahn",
+        campo: "Teólogo bíblico",
+        tradicion: "Católico (converso)",
+        anios: "1957–",
+        icono: "fa-bible",
+        tags: ["apologetica", "fe y razon", "liturgia"],
+        ideaClave: "Hahn era pastor presbiteriano y, junto a su esposa Kimberly, se convirtió al catolicismo al descubrir que la Misa no es un simple rito conmemorativo sino la actualización real del sacrificio de la cruz, con profundas raíces en el templo judío, el cordero pascual y la Alianza. Su manera de explicar la liturgia ayuda a redescubrir la Misa como el centro de la vida cristiana, no como una obligación semanal más.",
+        frase: "Cuando entendí que la Misa católica es, en el fondo, la Última Cena y el sacrificio de la Cruz hechos presentes, con todas las raíces del templo judío y del cordero pascual, no pude seguir viéndola como un simple rito: era el cielo tocando la tierra.",
+        fraseEsParafraseo: true,
+        obra: "El Cordero de Dios (The Lamb's Supper, 1999), Rome Sweet Home (1993, junto a Kimberly Hahn)",
+        preguntaIndagacion: "Si fueras a Misa pensando que en ese momento se hace presente, de verdad, el sacrificio de Jesús en la cruz -y no solo un recuerdo o una costumbre familiar- ¿cambiaría en algo tu manera de prestar atención o de prepararte antes de ir?",
+        paraTuVida: "La próxima vez que vayas a Misa, elegí un solo momento de la celebración -el Cordero de Dios, la consagración, la comunión- e investigá durante la semana su raíz en el Antiguo Testamento o en la tradición judía. Notá si conocer esa raíz te ayuda a vivir ese momento con menos rutina y más atención."
+    },
+    {
+        id: "simone-weil",
+        nombre: "Simone Weil",
+        campo: "Filósofa mística",
+        tradicion: "Cercana al cristianismo, nunca bautizada",
+        anios: "1909–1943",
+        icono: "fa-weight-hanging",
+        tags: ["existencialismo cristiano", "sentido del sufrimiento", "mistica"],
+        ideaClave: "Weil, de origen judío, vivió intensas experiencias místicas de encuentro con Cristo, pero decidió no bautizarse para quedarse, por solidaridad, junto a todos los que permanecen fuera de la Iglesia visible. Sus escritos, publicados después de su muerte, insisten en que prestar atención real al que sufre -sin apuro, sin buscar nada a cambio- es una de las formas más altas de amor y una puerta hacia Dios.",
+        frase: "La atención es la forma más rara y más pura de la generosidad.",
+        fraseEsParafraseo: true,
+        obra: "La gravedad y la gracia (La pesanteur et la grâce, 1947, póstumo), A la espera de Dios (Attente de Dieu, 1950, póstumo)",
+        preguntaIndagacion: "Simone Weil decía que prestar atención de verdad a otra persona que sufre es una de las formas más puras de generosidad que existen. ¿A quién de tu entorno le prestaste atención real esta semana -sin mirar el celular, sin pensar en qué vas a responder- y a quién le debés todavía esa atención?",
+        paraTuVida: "Elegí una conversación de esta semana, con alguien que la esté pasando mal, y proponete no interrumpir, no dar consejos ni pensar en tu respuesta mientras habla: solo prestarle una atención completa, como si fuera lo único que importa en ese momento. Animate también a sostener tu propia fe aunque sientas que no encajás del todo en ningún grupo o institución, como le pasó a ella."
     }
 ];

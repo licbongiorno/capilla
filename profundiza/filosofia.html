@@ -363,17 +363,22 @@
             });
         }
 
+        function sinTildes(texto) {
+            return String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        }
+
         function filtrarPensadores() {
             const input = document.getElementById('searchInput');
             if (!input) return;
-            const busqueda = input.value.toLowerCase().trim();
+            const busqueda = sinTildes(input.value.trim());
 
             const resultados = pensadores.filter(p => {
-                const coincideTexto = p.nombre.toLowerCase().includes(busqueda) ||
-                    p.campo.toLowerCase().includes(busqueda) ||
-                    p.ideaClave.toLowerCase().includes(busqueda) ||
-                    (p.preguntaIndagacion || '').toLowerCase().includes(busqueda) ||
-                    p.tags.some(tag => tag.includes(busqueda));
+                const coincideTexto = sinTildes(p.nombre).includes(busqueda) ||
+                    sinTildes(p.campo).includes(busqueda) ||
+                    sinTildes(p.ideaClave).includes(busqueda) ||
+                    sinTildes(p.preguntaIndagacion || '').includes(busqueda) ||
+                    sinTildes(p.paraTuVida || '').includes(busqueda) ||
+                    p.tags.some(tag => sinTildes(tag).includes(busqueda));
                 const coincideFiltro = filtroActual === '' || p.tags.includes(filtroActual);
                 return coincideTexto && coincideFiltro;
             });
