@@ -338,6 +338,16 @@
         body.dark-mode .aviso-adviento { border-color: #C9A6EE; }
         body.dark-mode .aviso-adviento .aa-icono { background: #C9A6EE; color: #1A1A1A; }
         body.dark-mode .aviso-adviento .aa-flecha { color: #C9A6EE; }
+
+        #avisos[hidden] { display: none; }
+        .avisos-lista { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .aviso-card { background: var(--blanco); border-radius: 18px; padding: 26px 30px; box-shadow: var(--sombra); border-left: 5px solid var(--acento); text-align: left; }
+        .aviso-card .ac-fecha { text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem; font-weight: 700; color: var(--acento); }
+        .aviso-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin: 6px 0 10px; color: var(--primario); line-height: 1.2; }
+        .aviso-card p { margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--texto); }
+        .aviso-card .ac-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--acento); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+        .aviso-card .ac-link:hover { text-decoration: underline; }
+
         #versiculo-diario { max-width: 800px; margin: 0 auto; background: var(--blanco); padding: 50px; border-radius: 20px; box-shadow: var(--sombra-fuerte); text-align: center; border-top: 5px solid var(--acento); position: relative; transition: transform 0.3s; }
         #versiculo-diario:hover { transform: translateY(-5px); }
         #versiculo-diario i.fa-quote-left { font-size: 3rem; color: var(--gold-light); position: absolute; top: 30px; left: 30px; }
@@ -493,6 +503,7 @@
 
         <nav class="mini-nav" aria-label="Navegación rápida de secciones">
             <div class="mini-nav-scroll">
+                <a href="#avisos" id="miniNavAvisos" hidden><i class="fas fa-bullhorn"></i> Avisos</a>
                 <a href="#espiritual"><i class="fas fa-dove"></i> Espiritual</a>
                 <a href="#comunidad"><i class="fas fa-users"></i> Comunidad</a>
                 <a href="#horarios"><i class="fas fa-church"></i> Horarios</a>
@@ -500,6 +511,16 @@
                 <a href="#contacto"><i class="fas fa-map-marker-alt"></i> Contacto</a>
             </div>
         </nav>
+
+        <section id="avisos" hidden>
+            <div class="section-header fade-up">
+                <p style="text-transform:uppercase; letter-spacing:2px; font-size:0.9rem; color:var(--acento); font-weight: 700;">Lo último de la Capilla</p>
+                <h2>Avisos y Novedades</h2>
+                <div class="divider"></div>
+                <p class="subtitle">Enterate de los cambios de horario, eventos puntuales y novedades de la semana.</p>
+            </div>
+            <div class="avisos-lista fade-up" id="avisosLista"></div>
+        </section>
 
         <section id="espiritual">
             <div class="section-header fade-up">
@@ -1069,6 +1090,35 @@
     </script>
     <script src="/sw-register.js" defer></script>
     <script src="donacion-config.js"></script>
+    <script src="avisos.js"></script>
+<script>
+// Avisos y Novedades: se arma sola con lo que haya vigente en avisos.js.
+// La sección y el acceso rápido del mini-nav quedan ocultos si no hay nada para mostrar.
+(function () {
+    if (typeof AVISOS === 'undefined' || !Array.isArray(AVISOS)) return;
+    var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Cordoba' }).format(new Date());
+    var vigentes = AVISOS.filter(function (a) { return !a.expira || a.expira >= hoy; })
+        .sort(function (a, b) { return b.fecha.localeCompare(a.fecha); })
+        .slice(0, 5);
+    if (!vigentes.length) return;
+
+    var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    function fechaLegible(f) {
+        var p = f.split('-').map(Number);
+        return p[2] + ' de ' + MESES[p[1] - 1];
+    }
+
+    var lista = document.getElementById('avisosLista');
+    lista.innerHTML = vigentes.map(function (a) {
+        var enlace = a.link ? '<a class="ac-link" href="' + a.link + '" target="_blank" rel="noopener">' + (a.textoLink || 'Más información') + ' <i class="fas fa-arrow-right" aria-hidden="true"></i></a>' : '';
+        return '<article class="aviso-card"><p class="ac-fecha">' + fechaLegible(a.fecha) + '</p><h3>' + a.titulo + '</h3><p>' + a.texto + '</p>' + enlace + '</article>';
+    }).join('');
+
+    document.getElementById('avisos').hidden = false;
+    var miniNav = document.getElementById('miniNavAvisos');
+    if (miniNav) miniNav.hidden = false;
+})();
+</script>
 <script>
 // Próxima misa: 2º y 4º domingo de cada mes a las 18:30 (hora de Córdoba, UTC-3, sin horario de verano).
 (function () {
