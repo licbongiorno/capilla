@@ -386,7 +386,7 @@
             localStorage.setItem('ahorcado_racha_mejor', rachaMejor);
             actualizarRachaUI();
             banner.className = 'resultado-banner ganaste show';
-            banner.innerHTML = '¡Muy bien! Adivinaste <strong>' + palabraElegida + '</strong>. <button class="btn-juego" style="margin-top:12px;" onclick="nuevaPalabra()">Jugar otra vez <i class="fa-solid fa-arrow-rotate-right"></i></button>';
+            banner.innerHTML = '¡Muy bien! Adivinaste <strong>' + palabraElegida + '</strong>. <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;"><button class="btn-juego" onclick="nuevaPalabra()">Jugar otra vez <i class="fa-solid fa-arrow-rotate-right"></i></button><button class="btn-juego whatsapp" onclick="compartirResultado()">Compartir <i class="fa-brands fa-whatsapp"></i></button></div>';
             document.querySelectorAll('.tecla').forEach(b => b.disabled = true);
         } else if (vidasRestantes <= 0) {
             juegoTerminado = true;
@@ -397,6 +397,12 @@
             banner.innerHTML = 'La palabra era <strong>' + palabraElegida + '</strong>. ¡No te desanimes! <button class="btn-juego" style="margin-top:12px;" onclick="nuevaPalabra()">Intentar de nuevo <i class="fa-solid fa-arrow-rotate-right"></i></button>';
             document.querySelectorAll('.tecla').forEach(b => b.disabled = true);
         }
+    }
+
+    function compartirResultado() {
+        const url = window.location.origin + window.location.pathname;
+        const texto = `¡Llevo una racha de ${racha} ${racha === 1 ? 'acierto' : 'aciertos'} en el Ahorcado católico de la Capilla Santa Ana! ¿Te animás a superarla?\n\n${url}`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
     }
 
     function nuevaPalabra() {

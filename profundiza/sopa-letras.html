@@ -448,7 +448,13 @@
     function mostrarVictoria() {
         const banner = document.getElementById('resultadoBanner');
         banner.className = 'resultado-banner ganaste show';
-        banner.innerHTML = '¡Encontraste todas las palabras! <i class="fa-solid fa-check"></i>';
+        banner.innerHTML = '¡Encontraste todas las palabras! <i class="fa-solid fa-check"></i> <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;"><button class="btn-juego" onclick="nuevaSopa()">Jugar otra vez <i class="fa-solid fa-arrow-rotate-right"></i></button><button class="btn-juego whatsapp" onclick="compartirResultado()">Compartir <i class="fa-brands fa-whatsapp"></i></button></div>';
+    }
+
+    function compartirResultado() {
+        const url = window.location.origin + window.location.pathname;
+        const texto = `¡Encontré todas las palabras en la Sopa de Letras católica de la Capilla Santa Ana! Jugá vos también:\n\n${url}`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
     }
 
     function configurarEventos() {

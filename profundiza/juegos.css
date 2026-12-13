@@ -51,6 +51,8 @@ body.dark-mode .resultado-banner.perdiste { background: rgba(192,57,43,0.18); co
 .btn-juego { background: var(--acento); color: #fff; border: none; padding: 14px 30px; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.25s; display: inline-flex; align-items: center; gap: 8px; }
 .btn-juego:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(150,111,63,0.3); }
 .btn-juego.outline { background: transparent; color: var(--acento); border: 2px solid var(--acento); }
+.btn-juego.whatsapp { background: #25D366; }
+.btn-juego.whatsapp:hover { box-shadow: 0 10px 25px rgba(37,211,102,0.35); }
 
 .racha-box { font-size: 0.85rem; opacity: 0.7; margin-top: 15px; }
 

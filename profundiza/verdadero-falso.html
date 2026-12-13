@@ -375,7 +375,13 @@
         else if (ratio >= 0.4) mensaje = "Nada mal, seguí aprendiendo.";
         else mensaje = "Che, dale una vuelta por el Glosario y el Santoral, ¡seguro te copa!";
         banner.className = 'resultado-banner ganaste show';
-        banner.innerHTML = `Terminaste con <strong>${puntaje} de ${preguntas.length}</strong> aciertos. ${mensaje} <button class="btn-juego" style="margin-top:12px;" onclick="nuevaRonda()">Jugar otra ronda <i class="fa-solid fa-arrow-rotate-right"></i></button>`;
+        banner.innerHTML = `Terminaste con <strong>${puntaje} de ${preguntas.length}</strong> aciertos. ${mensaje} <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;"><button class="btn-juego" onclick="nuevaRonda()">Jugar otra ronda <i class="fa-solid fa-arrow-rotate-right"></i></button><button class="btn-juego whatsapp" onclick="compartirResultado()">Compartir <i class="fa-brands fa-whatsapp"></i></button></div>`;
+    }
+
+    function compartirResultado() {
+        const url = window.location.origin + window.location.pathname;
+        const texto = `Saqué ${puntaje} de ${preguntas.length} en el Verdadero o Falso católico de la Capilla Santa Ana. ¿Me superás?\n\n${url}`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
     }
 
     pintarCategorias();
