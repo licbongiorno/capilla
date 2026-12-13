@@ -1,6 +1,9 @@
 // Índice de búsqueda sitewide para la sección "Profundizá"
 const SEARCH_INDEX = [
     // Hub principal
+    { title: "Horarios de Misa", desc: "Próxima misa, días y horarios en la Capilla Santa Ana. Agendala en tu calendario.", cat: "Capilla", url: "../index.html#horarios", icon: "fa-church" },
+    { title: "Contacto y cómo llegar", desc: "WhatsApp, canal de difusión, redes sociales y mapa de la Capilla.", cat: "Capilla", url: "../index.html#contacto", icon: "fa-map-marker-alt" },
+    { title: "Ayudanos", desc: "Ropero comunitario, Cáritas, donaciones y formas de colaborar con la Capilla.", cat: "Capilla", url: "../ayudanos/", icon: "fa-hands-helping" },
     { title: "Profundizá tu Fe", desc: "Portal con todas las herramientas interactivas para aprender, jugar y reflexionar.", cat: "Portal", url: "index.html", icon: "fa-book-open" },
 
     // Catequesis y conocimiento
@@ -8,6 +11,7 @@ const SEARCH_INDEX = [
     { title: "Calendario Litúrgico", desc: "Tiempos, colores litúrgicos y fiestas importantes del año.", cat: "Catequesis", url: "calendario.html", icon: "fa-calendar-alt" },
     { title: "Glosario de la Fe", desc: "Diccionario simple y amigable de términos de la Iglesia.", cat: "Catequesis", url: "glosario.html", icon: "fa-book" },
     { title: "La Santa Misa", desc: "El misterio, los símbolos y el silencio de la Liturgia.", cat: "Catequesis", url: "misas.html", icon: "fa-church" },
+    { title: "Sacramentos: requisitos y cómo empezar", desc: "Bautizar, casarse, confesarse, Comunión, Confirmación y Unción: qué se necesita, padrinos, partidas y consultas por WhatsApp.", cat: "Catequesis", url: "sacramentos.html", icon: "fa-list-check" },
     { title: "Vivir la Liturgia", desc: "Un recorrido por los 7 Sacramentos.", cat: "Catequesis", url: "vivirliturgia.html", icon: "fa-ring" },
     { title: "Vidas que Inspiran", desc: "Encuentros con los Santos y personas que dejaron huella.", cat: "Catequesis", url: "vidas.html", icon: "fa-dove" },
 
@@ -25,6 +29,18 @@ const SEARCH_INDEX = [
     { title: "Sopa de Letras Católica", desc: "Encontrá las palabras católicas escondidas en la grilla.", cat: "Dinámicas", url: "sopa-letras.html", icon: "fa-magnifying-glass" },
     { title: "Verdadero o Falso Relámpago", desc: "Rondas rápidas de preguntas sobre santos, Biblia y más.", cat: "Dinámicas", url: "verdadero-falso.html", icon: "fa-bolt" },
     { title: "Crucigrama Católico", desc: "Crucigramas por tema: Santos, Sacramentos, Biblia y Navidad.", cat: "Dinámicas", url: "crucigrama.html", icon: "fa-table-cells" },
+    { title: "Camino de Adviento", desc: "Calendario de Adviento: Palabra, gesto y oración para cada día de diciembre, corona de Adviento y antífonas «Oh».", cat: "Oración", url: "adviento.html", icon: "fa-fire" },
+    { title: "Agenda de la Capilla", desc: "Horarios de Misa, Cenas Solidarias, ropero, talleres, grupos juveniles y fechas especiales: Semana Santa, fiesta patronal, Navidad.", cat: "Comunidad", url: "agenda.html", icon: "fa-calendar-days" },
+    { title: "Pedir una intención para la Misa", desc: "Enviá tu intención por salud, un difunto, acción de gracias, familia o trabajo para la próxima Misa.", cat: "Comunidad", url: "../index.html#intenciones", icon: "fa-hands-praying" },
+    { title: "Santa Ana", desc: "Historia de Santa Ana, madre de la Virgen María y abuela de Jesús, patrona de la Capilla. Fiesta del 26 de julio, Día de los Abuelos y oraciones.", cat: "Oración", url: "santa-ana.html", icon: "fa-people-roof" },
+    { title: "Novenas", desc: "Novena a Santa Ana, novena a la Virgen de Luján y novena de Navidad, día por día.", cat: "Oración", url: "novenas.html", icon: "fa-calendar-check" },
+    { title: "Novena a la Virgen de Luján", desc: "Nueve días con la patrona de la Argentina, del 29 de abril al 7 de mayo.", cat: "Oración", url: "novenas.html#lujan", icon: "fa-crown" },
+    { title: "Cuando muere un ser querido", desc: "Qué hacer, responso, Misa por un difunto, cremación, oraciones por los difuntos y textos de consuelo para el duelo.", cat: "Oración", url: "difuntos.html", icon: "fa-dove" },
+    { title: "Examen de conciencia", desc: "Preguntas para preparar una buena confesión: para chicos, adolescentes y adultos según los mandamientos. Cómo confesarse paso a paso y acto de contrición.", cat: "Oración", url: "examen.html", icon: "fa-magnifying-glass" },
+    { title: "Cómo confesarse", desc: "Los pasos de la confesión, qué decir al sacerdote y el acto de contrición.", cat: "Oración", url: "examen.html#como-confesarse", icon: "fa-dove" },
+    { title: "Camino de Cuaresma", desc: "Cuaresma día por día: Palabra, gesto de oración, ayuno o caridad y oración desde el Miércoles de Ceniza hasta la Pascua. Vía Crucis y fechas de Semana Santa.", cat: "Oración", url: "cuaresma.html", icon: "fa-cross" },
+    { title: "Vía Crucis", desc: "Las catorce estaciones del Vía Crucis para rezar los viernes de Cuaresma.", cat: "Oración", url: "cuaresma.html#via-crucis", icon: "fa-cross" },
+    { title: "Caminos de Interioridad: Ejercicios Espirituales", desc: "Recomendador personal y 21 maestros de oración (Ignacio, Teresa, Lectio Divina...) con práctica guiada.", cat: "Oración", url: "ejercicios.html", icon: "fa-dove" },
 
     // Filosofía y psicología de la fe
     { title: "Filosofía y Psicología de la Fe", desc: "Chesterton, C.S. Lewis, Viktor Frankl, Pascal y otros pensadores que iluminan el catolicismo.", cat: "Filosofía", url: "filosofia.html", icon: "fa-brain" },
@@ -47,6 +63,7 @@ const SEARCH_INDEX = [
     { title: "Sabías que: Antiguo Testamento", desc: "Adán, el Arca, Moisés y los grandes profetas.", cat: "Sabías que", url: "sq-antiguo.html", icon: "fa-scroll" },
     { title: "Sabías que: Nuevo Testamento", desc: "La vida oculta de Jesús, sus apóstoles y los Evangelios.", cat: "Sabías que", url: "sq-nuevo.html", icon: "fa-book-bible" },
     { title: "Sabías que: Misterios de la Misa", desc: "El significado de los colores, gestos y el altar.", cat: "Sabías que", url: "sq-misa.html", icon: "fa-church" },
+    { title: "Oraciones y Santo Rosario", desc: "Rosario guiado con los misterios del día, Padre Nuestro, Ave María, Credo, Salve, Ángelus, acto de contrición.", cat: "Oración", url: "oraciones.html", icon: "fa-hands-praying" },
     { title: "Sabías que: Sucesores de Pedro", desc: "Secretos del Vaticano, cónclaves y los Papas.", cat: "Sabías que", url: "sq-papas.html", icon: "fa-cross" },
     { title: "Sabías que: Ciencia y Fe", desc: "El Big Bang, curas científicos y la razón que abraza a Dios.", cat: "Sabías que", url: "sq-ciencia.html", icon: "fa-microscope" },
     { title: "Sabías que: La Virgen y los Santos", desc: "Historias de valentía y la patrona Santa Ana.", cat: "Sabías que", url: "sq-santos.html", icon: "fa-star" },

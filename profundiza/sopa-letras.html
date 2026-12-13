@@ -2,6 +2,7 @@
 <html lang="es-AR">
 <head>
     <meta charset="UTF-8">
+    <meta name="author" content="Nicolás Bongiorno">
     <link rel="icon" type="image/svg+xml" href="../icono.svg">
     <link rel="icon" type="image/png" href="../icono.png">
     <link rel="manifest" href="../manifest.json">
@@ -14,7 +15,70 @@
     <meta property="og:description" content="Encontrá palabras católicas escondidas en la grilla: santos, sacramentos, Biblia y más.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.capillasantaana.com.ar/profundiza/sopa-letras.html">
-    <meta property="og:image" content="https://www.capillasantaana.com.ar/1.webp">
+    <meta property="og:image" content="https://www.capillasantaana.com.ar/og/sopa-letras.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sopa de Letras Católica · Capilla Santa Ana">
+    <meta property="og:site_name" content="Capilla Santa Ana">
+    <meta property="og:locale" content="es_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sopa de Letras Católica | Capilla Santa Ana">
+    <meta name="twitter:description" content="Encontrá palabras católicas escondidas en la grilla: santos, sacramentos, Biblia y más. Jugá desde el celular o la compu.">
+    <meta name="twitter:image" content="https://www.capillasantaana.com.ar/og/sopa-letras.jpg">
+    <script type="application/ld+json" id="ld-pagina">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://www.capillasantaana.com.ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Profundizá",
+     "item": "https://www.capillasantaana.com.ar/profundiza"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Sopa de Letras Católica",
+     "item": "https://www.capillasantaana.com.ar/profundiza/sopa-letras.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.capillasantaana.com.ar/profundiza/sopa-letras.html",
+   "url": "https://www.capillasantaana.com.ar/profundiza/sopa-letras.html",
+   "name": "Sopa de Letras Católica | Capilla Santa Ana",
+   "description": "Encontrá palabras católicas escondidas en la grilla: santos, sacramentos, Biblia y más. Jugá desde el celular o la compu.",
+   "inLanguage": "es-AR",
+   "image": "https://www.capillasantaana.com.ar/og/sopa-letras.jpg",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Capilla Santa Ana",
+    "url": "https://www.capillasantaana.com.ar/"
+   },
+   "publisher": {
+    "@type": "Church",
+    "name": "Capilla Santa Ana",
+    "url": "https://www.capillasantaana.com.ar/",
+    "logo": "https://www.capillasantaana.com.ar/icono.png"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Nicolás Bongiorno"
+   }
+  }
+ ]
+}
+    </script>
 
     <link rel="stylesheet" href="../assets/fonts/fonts.css">
     <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
@@ -57,7 +121,7 @@
             .nav-links { flex-direction: column; text-align: center; gap: 30px; }
             .nav-links a { font-size: 1.2rem; }
         }
-        .breadcrumb { max-width: 900px; margin: 18px auto 0; padding: 0 20px; font-size: 0.85rem; opacity: 0.75; }
+        .breadcrumb { max-width: 900px; margin: 18px auto 0; padding: 0 20px; font-size: 0.85rem; opacity: 1; }
         .breadcrumb a { color: var(--acento); text-decoration: none; }
         .breadcrumb a:hover { text-decoration: underline; }
         footer { text-align: center; padding: 40px; color: var(--primario); font-size: 0.85rem; }
@@ -78,23 +142,25 @@
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }
     </style>
+    <link rel="stylesheet" href="../assets/sitio.css">
 </head>
 <body>
 
 <nav class="navbar">
-    <a href="../index.html" class="nav-brand"><i class="fa-solid fa-cross"></i> Capilla Santa Ana</a>
+    <a href="../index.html" class="nav-brand" aria-label="Capilla Santa Ana, ir al inicio"><img src="../icono.png" alt="" class="site-logo" width="1024" height="559"> Capilla Santa Ana</a>
     <div class="nav-menu">
         <ul class="nav-links">
             <li><a href="../index.html">Inicio</a></li>
-            <li><a href="juegos.html">Juegos</a></li>
-            <li><a href="index.html">Profundizá</a></li>
+            <li><a href="index.html" class="active">Profundizá</a></li>
+            <li><a href="sacramentos.html">Sacramentos</a></li>
+            <li><a href="agenda.html">Agenda</a></li>
             <li><a href="../ayudanos">Ayudanos</a></li>
-            <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late"></i> Donaciones</a></li>
+            <li><a href="#" onclick="abrirModalDonar(); return false;"><i class="fas fa-heart corazon-late" aria-hidden="true"></i> Donar</a></li>
         </ul>
-        <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
+    </div>
+    <button class="icon-btn theme-toggle" onclick="toggleDarkMode()" title="Modo Día / Noche" aria-label="Cambiar modo día/noche">
             <i class="fa-solid fa-moon"></i>
         </button>
-    </div>
     <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
 </nav>
@@ -123,12 +189,18 @@
 
 <footer>
     &copy; 2026 Capilla Santa Ana | Que la Palabra ilumine tu vida.
-    <div class="site-credit">
-        <span class="site-credit-text">Sitio diseñado y desarrollado por <strong>Nicolás Bongiorno</strong></span>
-        <a href="https://wa.me/5493516575261?text=Hola%20Nico!%20Vi%20el%20sitio%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20consultarte." target="_blank" rel="noopener" class="site-credit-wa" aria-label="Escribir a Nicolás Bongiorno por WhatsApp">
-            <i class="fab fa-whatsapp"></i> Hablemos
-        </a>
-    </div>
+    <div class="credito-dev">
+            <div class="cd-avatar" aria-hidden="true">NB</div>
+            <div class="cd-info">
+                <span class="cd-label">Diseño y desarrollo web</span>
+                <strong class="cd-nombre">Nicolás Bongiorno</strong>
+                <span class="cd-sub">¿Te gustó esta web? Podés agradecer o pedir una para tu parroquia, emprendimiento o proyecto.</span>
+            </div>
+            <div class="cd-acciones">
+                <a class="cd-btn cd-gracias" href="https://wa.me/5493516575261?text=%C2%A1Hola%20Nico%21%20Entr%C3%A9%20a%20la%20web%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20agradecerte%20por%20el%20trabajo.%20%C2%A1Qued%C3%B3%20hermosa%21%20%F0%9F%99%8F" target="_blank" rel="noopener" aria-label="Agradecer a Nicolás Bongiorno por WhatsApp"><i class="fas fa-heart" aria-hidden="true"></i> Agradecer</a>
+                <a class="cd-btn cd-pedir" href="https://wa.me/5493516575261?text=%C2%A1Hola%20Nico%21%20Vi%20la%20web%20que%20hiciste%20para%20la%20Capilla%20Santa%20Ana%20y%20me%20gustar%C3%ADa%20una%20web%20as%C3%AD%20para%20mi%20proyecto.%20%C2%BFPodemos%20hablar%3F" target="_blank" rel="noopener" aria-label="Pedirle una web a Nicolás Bongiorno por WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero una web así</a>
+            </div>
+        </div>
 </footer>
 
 <div class="float-container">
@@ -426,5 +498,6 @@
 <script src="search-widget.js"></script>
 <script src="/sw-register.js" defer></script>
 <script src="../donacion-config.js"></script>
+<script src="../assets/sitio.js"></script>
 </body>
 </html>

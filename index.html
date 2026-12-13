@@ -24,18 +24,33 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css">
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <title>Capilla Santa Ana | Tu Familia y Refugio en Córdoba</title>
-        
-    <meta property="og:locale" content="es_AR">
-    <meta property="og:title" content="Capilla Santa Ana | Vení a celebrar en familia">
+    <meta property="og:title" content="Capilla Santa Ana | Tu Familia y Refugio en Córdoba">
     <meta property="og:description" content="Horarios de misa, vida sacramental, ayuda social y un espacio de paz para vos en Villa Parque Santa Ana.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.capillasantaana.com.ar/">
-    <meta property="og:image" content="https://www.capillasantaana.com.ar/1.webp">
-
+    <meta property="og:image" content="https://www.capillasantaana.com.ar/og/inicio.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Capilla Santa Ana | Tu Familia y Refugio en Córdoba · Capilla Santa Ana">
+    <meta property="og:site_name" content="Capilla Santa Ana">
+    <meta property="og:locale" content="es_AR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Capilla Santa Ana | Vení a celebrar en familia">
-    <meta name="twitter:description" content="Horarios de misa, vida sacramental, ayuda social y un espacio de paz para vos en Villa Parque Santa Ana.">
-    <meta name="twitter:image" content="https://www.capillasantaana.com.ar/1.webp">
+    <meta name="twitter:title" content="Capilla Santa Ana | Tu Familia y Refugio en Córdoba">
+    <meta name="twitter:description" content="Bienvenido a tu casa. Sumate a la Capilla Santa Ana en Villa Parque Santa Ana. Horarios de misa, Cáritas, ropero comunitario, sacramentos, casamientos, bautismos y vida comunitaria.">
+    <meta name="twitter:image" content="https://www.capillasantaana.com.ar/og/inicio.jpg">
+    <script type="application/ld+json" id="ld-pagina">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "Capilla Santa Ana",
+   "url": "https://www.capillasantaana.com.ar/",
+   "inLanguage": "es-AR"
+  }
+ ]
+}
+    </script>
 
     <script type="application/ld+json">
     {
@@ -105,17 +120,9 @@
     }
     </script>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-
     <style>
         :root {
-            --primario: #5D4037; --acento: #966F3F; --fondo: #F5F5F0; --blanco: #FFFFFF;
+            --primario: #5D4037; --acento: #7F5C33; --fondo: #F5F5F0; --blanco: #FFFFFF;
             --texto: #2D2D2D; --verde-wa: #25D366; --google-maps: #4285F4;
             --gold-light: rgba(193, 154, 107, 0.2); --sombra: 0 10px 30px rgba(0,0,0,0.08);
             --sombra-fuerte: 0 15px 40px rgba(93, 64, 55, 0.15);
@@ -136,7 +143,7 @@
              color: var(--texto);
              line-height: 1.8;
              transition: background 0.3s;
-             padding-bottom: calc(120px + env(safe-area-inset-bottom));
+             padding-bottom: 0;
          }
         body.no-scroll { overflow: hidden; }
                 
@@ -276,6 +283,27 @@
         .next-mass-banner { background: var(--acento); color: white; padding: 15px 35px; border-radius: 50px; margin-bottom: 30px; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: var(--sombra-fuerte); display: inline-block; animation: flotar 3s ease-in-out infinite; }
                 
         .quick-links { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+        a.next-mass-banner { text-decoration: none; }
+        a.next-mass-banner:hover { filter: brightness(1.08); }
+        body.dark-mode .next-mass-banner { color: #1A1A1A; }
+        @media (max-width: 600px) { .next-mass-banner { padding: 12px 22px; font-size: 0.85rem; letter-spacing: 0.8px; } }
+
+        /* Próxima misa (sección Horarios) */
+        .proxima-misa { margin-top: 22px; padding: 24px 22px; border-radius: 16px; background: var(--blanco); border: 1px solid var(--gold-light); text-align: center; }
+        .pm-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; color: var(--acento); margin: 0; }
+        .pm-fecha { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; color: var(--primario); margin: 8px 0 4px; line-height: 1.25; }
+        .pm-falta { font-weight: 700; color: var(--texto); margin: 0; }
+        .pm-hoy { display: inline-block; background: #0F7A3F; color: #fff; padding: 4px 14px; border-radius: 50px; font-size: 0.85rem; }
+        .pm-siguiente { font-size: 0.9rem; color: var(--texto); margin: 10px 0 0; }
+        .pm-agendar { font-size: 0.85rem; font-weight: 700; color: var(--primario); margin: 18px 0 0; }
+        .pm-acciones { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
+        .pm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 50px; font-family: inherit; font-size: 0.9rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 2px solid var(--primario); background: transparent; color: var(--primario); }
+        .pm-btn:hover { background: var(--primario); color: var(--blanco); }
+        .pm-btn-principal { background: var(--primario); color: var(--blanco); }
+        .pm-btn-principal:hover { filter: brightness(1.15); }
+        .pm-nota { font-size: 0.82rem; color: var(--texto); margin: 14px 0 0; }
+        .pm-nota a { color: var(--primario); font-weight: 700; }
+        @media (max-width: 600px) { .pm-btn { flex: 1 1 100%; } .proxima-misa { padding: 20px 14px; } .pm-fecha { font-size: 1.3rem; } }
         .quick-btn { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 10px; transition: all 0.3s; cursor: pointer; }
         .quick-btn:hover { background: white; color: var(--primario); transform: translateY(-3px) scale(1.05); }
 
@@ -299,6 +327,17 @@
         .btn-primary:hover::before { left: 150%; }
         .btn-primary:hover { background: #ab855a; transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 25px rgba(193, 154, 107, 0.4); }
 
+        .aviso-adviento { max-width: 800px; margin: 30px auto 0; display: flex; align-items: center; gap: 18px; padding: 20px 26px; border-radius: 18px; background: var(--blanco); border: 2px solid #5B2A86; color: var(--texto); text-decoration: none; box-shadow: var(--sombra-fuerte); transition: transform 0.3s; }
+        .aviso-adviento[hidden] { display: none; }
+        .aviso-adviento:hover { transform: translateY(-3px); }
+        .aviso-adviento .aa-icono { flex: 0 0 52px; height: 52px; border-radius: 50%; background: #5B2A86; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .aviso-adviento strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.2; margin-bottom: 4px; color: var(--primario); }
+        .aviso-adviento span { line-height: 1.5; }
+        .aviso-adviento span { font-size: 0.95rem; }
+        .aviso-adviento .aa-flecha { margin-left: auto; color: #5B2A86; font-size: 1.2rem; }
+        body.dark-mode .aviso-adviento { border-color: #C9A6EE; }
+        body.dark-mode .aviso-adviento .aa-icono { background: #C9A6EE; color: #1A1A1A; }
+        body.dark-mode .aviso-adviento .aa-flecha { color: #C9A6EE; }
         #versiculo-diario { max-width: 800px; margin: 0 auto; background: var(--blanco); padding: 50px; border-radius: 20px; box-shadow: var(--sombra-fuerte); text-align: center; border-top: 5px solid var(--acento); position: relative; transition: transform 0.3s; }
         #versiculo-diario:hover { transform: translateY(-5px); }
         #versiculo-diario i.fa-quote-left { font-size: 3rem; color: var(--gold-light); position: absolute; top: 30px; left: 30px; }
@@ -308,6 +347,25 @@
         .form-box { max-width: 600px; margin: 0 auto; background: var(--fondo); padding: 50px; border-radius: 20px; box-shadow: var(--sombra-fuerte); }
         .form-box input, .form-box textarea { width: 100%; padding: 20px; margin-bottom: 25px; border-radius: 12px; border: 1px solid #ddd; font-family: inherit; background: var(--blanco); color: var(--texto); font-size: 1.05rem; transition: border 0.3s, box-shadow 0.3s; }
         .form-box input:focus, .form-box textarea:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 10px rgba(193, 154, 107, 0.2); }
+
+
+        /* Buzón de intenciones */
+        .int-label { display: block; font-weight: 700; color: var(--primario); font-size: .95rem; margin: 0 0 10px; }
+        .int-tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+        .int-tipos button { font-family: inherit; font-size: .85rem; font-weight: 600; color: var(--primario); background: var(--blanco); border: 1.5px solid rgba(0,0,0,.12); border-radius: 12px; padding: 10px 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; }
+        .int-tipos button i { color: var(--acento); }
+        .int-tipos button[aria-checked="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+        .int-tipos button[aria-checked="true"] i { color: #fff; }
+        body.dark-mode .int-tipos button { border-color: rgba(255,255,255,.15); }
+        body.dark-mode .int-tipos button[aria-checked="true"], body.dark-mode .int-tipos button[aria-checked="true"] i { color: #1A1A1A; }
+        .int-misa { display: flex; gap: 10px; align-items: center; font-size: .92rem; background: var(--blanco); border-radius: 12px; padding: 12px 16px; margin: -5px 0 18px; }
+        .int-misa i { color: var(--acento); }
+        .int-error { color: #B3261E; font-weight: 600; font-size: .9rem; margin: -6px 0 12px; }
+        .int-error:empty { display: none; }
+        body.dark-mode .int-error { color: #FF8A80; }
+        .int-nota { font-size: .85rem; text-align: center; margin: 16px 0 0; line-height: 1.6; }
+        .int-nota a { color: var(--primario); font-weight: 700; }
+        @media (max-width: 520px) { .int-tipos { grid-template-columns: repeat(2, 1fr); } .form-box { padding: 30px 22px; } }
 
         /* Ajuste clave para el texto del ALIAS en celulares */
         .alias-box { font-size: clamp(16px, 4vw, 24px); white-space: nowrap; overflow-x: auto; text-align: center; letter-spacing: 1px; padding: 15px; background-color: var(--fondo); border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; color: var(--primario); font-weight: 700; font-family: monospace; }
@@ -332,15 +390,15 @@
         .modal-close { position: absolute; top: 25px; right: 25px; background: none; border: none; font-size: 2.5rem; cursor: pointer; color: var(--texto); transition: 0.3s; }
         .modal-close:hover { color: var(--acento); transform: rotate(90deg); }
                 
-        footer { background: #111; color: #888; padding: 80px 5% 40px; text-align: center; }
+        footer { background: #111; color: #888; padding: 80px 5% calc(110px + env(safe-area-inset-bottom)); text-align: center; }
         .social-links { display: flex; justify-content: center; gap: 30px; margin: 35px 0; }
         .social-links a { color: #888; font-size: 2.2rem; transition: 0.3s; }
         .social-links a:hover { color: white; transform: translateY(-8px) scale(1.1); }
 
         .site-credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; text-align: center; margin-top: 18px; }
-        .site-credit-text { font-size: 0.78rem; opacity: 0.7; }
+        .site-credit-text { font-size: 0.78rem; opacity: 1; }
         .site-credit-text strong { opacity: 1; font-weight: 700; color: #ccc; }
-        .site-credit-wa { display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #fff; padding: 6px 14px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.75rem; transition: transform 0.2s ease, opacity 0.2s ease; white-space: nowrap; }
+        .site-credit-wa { display: inline-flex; align-items: center; gap: 6px; background: #0F7A3F; color: #fff; padding: 6px 14px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.75rem; transition: transform 0.2s ease, opacity 0.2s ease; white-space: nowrap; }
         .site-credit-wa:hover { transform: translateY(-2px); opacity: 0.9; }
 
         /* Foco de teclado visible (accesibilidad) */
@@ -362,6 +420,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="profundiza/search-widget.css">
+    <link rel="stylesheet" href="assets/sitio.css">
 </head>
 <body>
     <div id="preloader" role="status" aria-live="polite">
@@ -383,22 +443,24 @@
     <div class="progress-container"><div class="progress-bar" id="myBar"></div></div>
         
     <nav>
-        <a href="index.html" class="logo-container">
-            <img src="icono.png" alt="Cruz de la Capilla" class="nav-logo-img" width="1024" height="559">
+        <a href="index.html" class="logo-container" aria-label="Capilla Santa Ana, ir al inicio">
+            <img src="icono.png" alt="" class="nav-logo-img" width="1024" height="559">
             <span class="logo-texto">Capilla Santa Ana</span>
         </a>
                 
         <div class="nav-right">
             <ul class="nav-links" id="navLinks">
-                <li><a href="#horarios" onclick="closeMenu()"><i class="fas fa-church"></i> Misas</a></li>
-                <li><a href="#comunidad" onclick="closeMenu()"><i class="fas fa-users"></i> Comunidad</a></li>
-                <li><a href="#contacto" onclick="closeMenu()"><i class="fas fa-map-marker-alt"></i> Contacto</a></li>
-                <li><a href="https://www.capillasantaana.com.ar/profundiza" onclick="closeMenu()"><i class="fas fa-book-open"></i> Profundiza</a></li>
-                <li><a href="/ayudanos" onclick="closeMenu()"><i class="fas fa-hands-helping"></i> Ayudanos</a></li>
-                <li><a onclick="abrirModalDonar(); closeMenu()"><i class="fas fa-heart corazon-late"></i> Sumá tu corazón</a></li>
+                <li><a href="#horarios" onclick="closeMenu()"><i class="fas fa-church" aria-hidden="true"></i> Misas</a></li>
+                <li><a href="profundiza/" onclick="closeMenu()"><i class="fas fa-book-open" aria-hidden="true"></i> Profundizá</a></li>
+                <li><a href="profundiza/sacramentos.html" onclick="closeMenu()"><i class="fas fa-list-check" aria-hidden="true"></i> Sacramentos</a></li>
+                <li><a href="profundiza/agenda.html" onclick="closeMenu()"><i class="far fa-calendar-days" aria-hidden="true"></i> Agenda</a></li>
+                <li><a href="ayudanos/" onclick="closeMenu()"><i class="fas fa-hands-helping" aria-hidden="true"></i> Ayudanos</a></li>
+                <li><a href="#contacto" onclick="closeMenu()"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Contacto</a></li>
+                <li><a href="#" onclick="abrirModalDonar(); closeMenu(); return false;"><i class="fas fa-heart corazon-late" aria-hidden="true"></i> Donar</a></li>
             </ul>
             <div class="nav-actions">
                 <button class="icon-btn" aria-label="Cambiar modo oscuro" onclick="toggleDarkMode()"><i class="fas fa-moon" id="darkIcon"></i></button>
+                <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar en el sitio" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
                 <button class="menu-toggle" aria-label="Abrir menú" onclick="toggleMenu()">
                     <span></span>
                     <span></span>
@@ -416,7 +478,7 @@
             </picture>
                         
             <div class="hero-content">
-                <div class="next-mass-banner fade-up"><i class="fas fa-hands-helping"></i> Un hogar de puertas abiertas</div>
+                <a href="#horarios" class="next-mass-banner fade-up" id="pmBanner"><i class="fas fa-church" aria-hidden="true"></i> <span id="pmBannerTexto">Un hogar de puertas abiertas</span></a>
                 <h1 class="fade-up">Bienvenido a Casa</h1>
                 <h2 class="fade-up">Tu refugio espiritual está aquí. Un espacio de encuentro, paz y vida en comunidad en el corazón de Villa Parque Santa Ana.</h2>
                                 
@@ -454,6 +516,47 @@
                     <i class="fas fa-sync-alt"></i> Leer otro pasaje
                 </button>
             </div>
+            <a href="profundiza/adviento.html" class="aviso-adviento" id="avisoAdviento" hidden>
+                <span class="aa-icono" aria-hidden="true"><i class="fas fa-fire"></i></span>
+                <span><strong id="aaTitulo">Camino de Adviento</strong><span id="aaTexto">Un paso cada día hacia la Navidad.</span></span>
+                <i class="fas fa-arrow-right aa-flecha" aria-hidden="true"></i>
+            </a>
+            <script>
+            (function () {
+                var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Cordoba', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+                var y = +p[0], hoy = Date.UTC(y, +p[1] - 1, +p[2]);
+                var dow = new Date(Date.UTC(y, 11, 25)).getUTCDay();
+                var inicio = Date.UTC(y, 11, 25 - (dow === 0 ? 7 : dow) - 21), fin = Date.UTC(y, 11, 31);
+                var el = document.getElementById('avisoAdviento');
+                // Cuaresma: del Miércoles de Ceniza al Domingo de Pascua
+                var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+                var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+                var pascua = Date.UTC(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1), ceniza = pascua - 46 * 864e5;
+                var mes = +p[1], dd = +p[2];
+                if (mes === 7 && dd >= 17 && dd <= 26) {
+                    el.href = 'profundiza/' + (dd === 26 ? 'santa-ana.html' : 'novenas.html#santa-ana'); el.hidden = false;
+                    el.querySelector('.aa-icono i').className = 'fas fa-people-roof';
+                    document.getElementById('aaTitulo').textContent = dd === 26 ? '¡Feliz día de Santa Ana!' : 'Novena a Santa Ana';
+                    document.getElementById('aaTexto').textContent = dd === 26 ? 'Hoy celebramos a nuestra patrona, la abuela de Jesús.' : 'Hoy rezamos el día ' + (dd - 16) + ' de la novena a nuestra patrona.';
+                    return;
+                }
+                if (hoy >= ceniza && hoy <= pascua) {
+                    var falta = Math.round((pascua - hoy) / 864e5), n = 47 - falta;
+                    el.href = 'profundiza/cuaresma.html'; el.classList.add('aviso-cuaresma'); el.hidden = false;
+                    el.querySelector('.aa-icono i').className = falta === 0 ? 'fas fa-sun' : 'fas fa-cross';
+                    document.getElementById('aaTitulo').textContent = falta === 0 ? '¡Felices Pascuas!' : 'Camino de Cuaresma';
+                    document.getElementById('aaTexto').textContent = falta === 0 ? 'Cristo resucitó. ¡Aleluya!' : (n === 1 ? 'Hoy es Miércoles de Ceniza: empezá el camino hacia la Pascua.' : 'Día ' + n + ' de 47 · faltan ' + falta + (falta === 1 ? ' día' : ' días') + ' para la Pascua.');
+                    return;
+                }
+                if (hoy < inicio || hoy > fin) return;
+                el.hidden = false;
+                var d = +p[2], dic = +p[1] === 12;
+                if (dic && d === 24) { document.getElementById('aaTitulo').textContent = 'Nochebuena'; document.getElementById('aaTexto').textContent = 'Abrí la última puerta del Camino de Adviento.'; }
+                else if (dic && d >= 25) { document.getElementById('aaTitulo').textContent = '¡Feliz Navidad!'; document.getElementById('aaTexto').textContent = 'Recorré de nuevo el Camino de Adviento.'; }
+                else if (dic) { document.getElementById('aaTexto').textContent = 'Hoy se abre la puerta ' + d + ' · faltan ' + (25 - d) + ' días para Navidad.'; }
+                else { document.getElementById('aaTexto').textContent = 'Comenzó el Adviento: encendé la primera vela con nosotros.'; }
+            })();
+            </script>
         </section>
 
         <section id="comunidad" class="bg-white">
@@ -469,6 +572,7 @@
                     <i class="fas fa-cross" style="font-size: 3.5rem; color: var(--acento); margin-bottom: 20px;"></i>
                     <h3 style="font-size: 1.8rem; margin-bottom: 15px;">Vida Sacramental</h3>
                     <p>Acompañamos cada etapa de tu vida cristiana: <strong>Bautismos, Primera Comunión, Confirmación, Casamientos, Confesiones y Unción de los enfermos.</strong></p>
+                    <a href="profundiza/sacramentos.html" class="btn btn-outline" style="margin-top: 20px; align-self: center; color: var(--primario); border-color: var(--primario); background: transparent; padding: 10px 25px; font-size: 0.85rem;"><i class="fas fa-list-check"></i> Ver requisitos</a>
                 </div>
 
                 <div class="card fade-up">
@@ -592,6 +696,21 @@
                     <div style="background: var(--fondo); padding: 15px; border-radius: 12px; font-size: 0.95rem; text-align: left; border-left: 4px solid var(--acento);">
                         <i class="fas fa-pray" style="color:var(--acento); margin-right:8px;"></i> <strong>Confesiones:</strong> Antes de cada misa.
                     </div>
+
+                    <div class="proxima-misa" id="proximaMisa" hidden>
+                        <p class="pm-label">Próxima misa</p>
+                        <p class="pm-fecha" id="pmFecha"></p>
+                        <p class="pm-falta" id="pmFalta"></p>
+                        <p class="pm-siguiente" id="pmSiguiente"></p>
+                        <p class="pm-agendar" id="pmAgendarTitulo">Guardala en tu calendario:</p>
+                        <div class="pm-acciones" role="group" aria-labelledby="pmAgendarTitulo">
+                            <a class="pm-btn pm-btn-principal" id="pmGoogle" href="#" target="_blank" rel="noopener"><i class="fab fa-google" aria-hidden="true"></i> Google Calendar</a>
+                            <button type="button" class="pm-btn" id="pmIcs"><i class="fas fa-calendar-plus" aria-hidden="true"></i> iPhone / Outlook</button>
+                            <a class="pm-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-31.6826622,-64.4578168" target="_blank" rel="noopener"><i class="fas fa-route" aria-hidden="true"></i> Cómo llegar</a>
+                        </div>
+                        <p class="pm-nota" style="margin-bottom:8px"><a href="profundiza/agenda.html" style="color:var(--acento); font-weight:700">Ver la agenda completa de la Capilla →</a></p>
+                        <p class="pm-nota">Al agendar se guardan todas las misas (2º y 4º domingo) con un recordatorio. Si hay cambios, avisamos por el <a href="#contacto">canal de difusión</a>.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -604,13 +723,27 @@
                 <p class="subtitle">Escribí tu pedido por salud, trabajo, una acción de gracias o por un ser querido que partió. Lo llevaremos directamente al Altar en la próxima Misa.</p>
             </div>
             <div class="form-box fade-up">
-                <label for="nombreIntencion" class="sr-only">Tu nombre (opcional)</label>
-                <input type="text" id="nombreIntencion" placeholder="Tu nombre (Opcional, para saber quién pide)">
-                <label for="textoIntencion" class="sr-only">Tu intención de oración</label>
-                <textarea id="textoIntencion" rows="5" placeholder="Escribí aquí tu intención. Ejemplo: 'Pido por la salud de mi madre...' o 'Acción de gracias por el trabajo...'"></textarea>
-                <button onclick="enviarIntencion()" class="btn btn-primary" style="width: 100%;">
-                    <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i> Enviar Intención
+                <p class="int-label" id="intTipoLabel">¿Por qué querés pedir?</p>
+                <div class="int-tipos" role="radiogroup" aria-labelledby="intTipoLabel" id="intTipos">
+                    <button type="button" role="radio" aria-checked="true" data-t="salud"><i class="fas fa-heart-pulse" aria-hidden="true"></i> Salud</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="gracias"><i class="fas fa-hands-praying" aria-hidden="true"></i> Acción de gracias</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="difunto"><i class="fas fa-dove" aria-hidden="true"></i> Un difunto</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="familia"><i class="fas fa-people-roof" aria-hidden="true"></i> Familia</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="trabajo"><i class="fas fa-briefcase" aria-hidden="true"></i> Trabajo</button>
+                    <button type="button" role="radio" aria-checked="false" data-t="otra"><i class="fas fa-ellipsis" aria-hidden="true"></i> Otra</button>
+                </div>
+                <label for="porQuienIntencion" class="int-label" id="intPorQuienLabel">¿Por quién?</label>
+                <input type="text" id="porQuienIntencion" placeholder="Nombre de la persona (opcional)" maxlength="80">
+                <label for="textoIntencion" class="int-label">Tu intención</label>
+                <textarea id="textoIntencion" rows="4" placeholder="Ejemplo: «Por la pronta recuperación de mi mamá»" maxlength="500"></textarea>
+                <label for="nombreIntencion" class="int-label">Tu nombre <span style="font-weight:500">(opcional)</span></label>
+                <input type="text" id="nombreIntencion" placeholder="Para saber quién pide" maxlength="60">
+                <p class="int-misa" id="intMisa"><i class="fas fa-church" aria-hidden="true"></i> <span>Se llevará al altar en la próxima Misa.</span></p>
+                <p class="int-error" id="intError" role="alert"></p>
+                <button type="button" onclick="enviarIntencion()" class="btn btn-primary" style="width: 100%;">
+                    <i class="fab fa-whatsapp" style="font-size: 1.4rem;" aria-hidden="true"></i> Enviar intención por WhatsApp
                 </button>
+                <p class="int-nota">Se abre WhatsApp con tu mensaje listo para enviar a la secretaría. ¿Querés rezar ahora? <a href="profundiza/oraciones.html">Oraciones</a> · <a href="profundiza/difuntos.html">Por los difuntos</a></p>
             </div>
         </section>
 
@@ -671,6 +804,7 @@
     <footer class="fade-up">
         <h3 style="color: white; margin-bottom: 10px; font-size: 2rem;">Capilla Santa Ana</h3>
         <p style="font-size: 1.1rem;">Dependiente de la Arquidiócesis de Córdoba.</p>
+        <p style="font-size: 1rem; margin-top: 8px;">Nuestra patrona: <a href="profundiza/santa-ana.html" style="color: #E8C56A; font-weight: 700;">Santa Ana, madre de la Virgen María</a> · Fiesta el 26 de julio</p>
         
         <div class="social-links">
             <a href="https://www.facebook.com/share/1eNqdVNbnw/" target="_blank" rel="noopener" aria-label="Seguinos en Facebook"><i class="fab fa-facebook"></i></a>
@@ -681,11 +815,17 @@
         <p style="font-size: 0.9rem; border-top: 1px solid #333; padding-top: 30px; margin-top: 20px;">
             © 2026 Todos los derechos reservados.
         </p>
-        <div class="site-credit">
-            <span class="site-credit-text">Sitio diseñado y desarrollado por <strong>Nicolás Bongiorno</strong></span>
-            <a href="https://wa.me/5493516575261?text=Hola%20Nico!%20Vi%20el%20sitio%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20consultarte." target="_blank" rel="noopener" class="site-credit-wa" aria-label="Escribir a Nicolás Bongiorno por WhatsApp">
-                <i class="fab fa-whatsapp"></i> Hablemos
-            </a>
+        <div class="credito-dev">
+            <div class="cd-avatar" aria-hidden="true">NB</div>
+            <div class="cd-info">
+                <span class="cd-label">Diseño y desarrollo web</span>
+                <strong class="cd-nombre">Nicolás Bongiorno</strong>
+                <span class="cd-sub">¿Te gustó esta web? Podés agradecer o pedir una para tu parroquia, emprendimiento o proyecto.</span>
+            </div>
+            <div class="cd-acciones">
+                <a class="cd-btn cd-gracias" href="https://wa.me/5493516575261?text=%C2%A1Hola%20Nico%21%20Entr%C3%A9%20a%20la%20web%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20agradecerte%20por%20el%20trabajo.%20%C2%A1Qued%C3%B3%20hermosa%21%20%F0%9F%99%8F" target="_blank" rel="noopener" aria-label="Agradecer a Nicolás Bongiorno por WhatsApp"><i class="fas fa-heart" aria-hidden="true"></i> Agradecer</a>
+                <a class="cd-btn cd-pedir" href="https://wa.me/5493516575261?text=%C2%A1Hola%20Nico%21%20Vi%20la%20web%20que%20hiciste%20para%20la%20Capilla%20Santa%20Ana%20y%20me%20gustar%C3%ADa%20una%20web%20as%C3%AD%20para%20mi%20proyecto.%20%C2%BFPodemos%20hablar%3F" target="_blank" rel="noopener" aria-label="Pedirle una web a Nicolás Bongiorno por WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero una web así</a>
+            </div>
         </div>
     </footer>
 
@@ -861,17 +1001,42 @@
         localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
     }
 
+    const INT_TIPOS = {
+        salud: { quien: '¿Por quién pedís salud?', frase: 'por la salud de' },
+        gracias: { quien: '¿Por quién o por qué das gracias?', frase: 'en acción de gracias por' },
+        difunto: { quien: 'Nombre de la persona fallecida', frase: 'por el eterno descanso de' },
+        familia: { quien: '¿Por qué familia o persona?', frase: 'por' },
+        trabajo: { quien: '¿Por quién pedís? (podés ser vos)', frase: 'por el trabajo de' },
+        otra: { quien: '¿Por quién? (opcional)', frase: 'por' }
+    };
+    let intTipo = 'salud';
+    document.querySelectorAll('#intTipos button').forEach((b, i, todos) => {
+        b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1;
+        const elegir = () => {
+            intTipo = b.dataset.t;
+            todos.forEach((x) => { const s = x === b; x.setAttribute('aria-checked', s); x.tabIndex = s ? 0 : -1; });
+            document.getElementById('intPorQuienLabel').textContent = INT_TIPOS[intTipo].quien;
+        };
+        b.addEventListener('click', elegir);
+        b.addEventListener('keydown', (e) => {
+            const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+            if (!d) return; e.preventDefault();
+            const n = todos[(i + d + todos.length) % todos.length]; n.click(); n.focus();
+        });
+    });
     function enviarIntencion() {
         const nombre = document.getElementById('nombreIntencion').value.trim();
+        const porQuien = document.getElementById('porQuienIntencion').value.trim();
         const texto = document.getElementById('textoIntencion').value.trim();
-        if(!texto) { alert("Por favor escribí la intención que llevaremos al altar."); return; }
-        
+        const err = document.getElementById('intError');
+        if (!texto && !porQuien) { err.textContent = 'Escribí tu intención o el nombre de la persona por la que pedís.'; document.getElementById('textoIntencion').focus(); return; }
+        err.textContent = '';
         const hora = new Date().getHours();
-        const saludo = hora < 12 ? "Buenos días" : hora < 20 ? "Buenas tardes" : "Buenas noches";
-        const emisor = nombre ? nombre : "un miembro de la comunidad";
-        
-        const msg = encodeURIComponent(`${saludo} Padre/Secretaría. Soy ${emisor}. Quisiera acercar la siguiente intención para la Misa: "${texto}". ¡Muchas gracias y bendiciones!`);
-        window.open(`https://wa.me/5493517023789?text=${msg}`, '_blank');
+        const saludo = hora < 12 ? 'Buenos días' : hora < 20 ? 'Buenas tardes' : 'Buenas noches';
+        const misa = document.getElementById('intMisa').dataset.misa;
+        const linea = porQuien ? `Pido ${INT_TIPOS[intTipo].frase} ${porQuien}.` : '';
+        const msg = `${saludo}. Soy ${nombre || 'un miembro de la comunidad'}. Quisiera acercar esta intención para la Misa${misa ? ' del ' + misa : ''}:\n${linea}${linea && texto ? '\n' : ''}${texto ? '«' + texto + '»' : ''}\n¡Muchas gracias y bendiciones!`;
+        window.open('https://wa.me/5493517023789?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }
 
     // Funciones del Modal Donar (Añadida animación smooth al abrir/cerrar)
@@ -903,5 +1068,92 @@
     </script>
     <script src="/sw-register.js" defer></script>
     <script src="donacion-config.js"></script>
+<script>
+// Próxima misa: 2º y 4º domingo de cada mes a las 18:30 (hora de Córdoba, UTC-3, sin horario de verano).
+(function () {
+    const HORA = 18, MIN = 30, DURACION_MIN = 60, OFFSET_AR = -3;
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    // Instante UTC de una misa en una fecha argentina dada
+    const instante = (a, m, d) => Date.UTC(a, m, d, HORA - OFFSET_AR, MIN);
+    function misasDelMes(a, m) {
+        const dow = new Date(Date.UTC(a, m, 1)).getUTCDay();
+        const primerDomingo = 1 + ((7 - dow) % 7);
+        return [primerDomingo + 7, primerDomingo + 21].map((d) => ({ a, m, d, t: instante(a, m, d) }));
+    }
+    function proximas(n) {
+        const ahora = Date.now();
+        const ar = new Date(ahora + OFFSET_AR * 3600e3);
+        let a = ar.getUTCFullYear(), m = ar.getUTCMonth();
+        const lista = [];
+        while (lista.length < n) {
+            misasDelMes(a, m).forEach((x) => { if (x.t + DURACION_MIN * 60e3 > ahora && lista.length < n) lista.push(x); });
+            if (++m > 11) { m = 0; a++; }
+        }
+        return lista;
+    }
+    const [p1, p2] = proximas(2);
+    const ahora = Date.now();
+    const hoyAR = new Date(ahora + OFFSET_AR * 3600e3);
+    const esHoy = p1.a === hoyAR.getUTCFullYear() && p1.m === hoyAR.getUTCMonth() && p1.d === hoyAR.getUTCDate();
+    const enCurso = ahora >= p1.t;
+    const dias = Math.round((Date.UTC(p1.a, p1.m, p1.d) - Date.UTC(hoyAR.getUTCFullYear(), hoyAR.getUTCMonth(), hoyAR.getUTCDate())) / 86400e3);
+    const fechaLarga = (x) => `domingo ${x.d} de ${MESES[x.m]}`;
+    const hora = `${HORA}:${String(MIN).padStart(2, '0')} hs`;
+
+    const banner = document.getElementById('pmBannerTexto');
+    const horaCorta = `${HORA}:${String(MIN).padStart(2, '0')}`;
+    if (banner) banner.textContent = enCurso ? 'Misa en curso'
+        : esHoy ? 'Hoy hay misa · ' + horaCorta
+        : `Próxima misa: dom ${p1.d}/${p1.m + 1} · ${horaCorta}`;
+
+    const caja = document.getElementById('proximaMisa');
+    if (!caja) return;
+    document.getElementById('pmFecha').textContent = `${fechaLarga(p1).replace(/^d/, 'D')} · ${hora}`;
+    document.getElementById('pmFalta').innerHTML = enCurso ? '<span class="pm-hoy">Está sucediendo ahora</span>'
+        : esHoy ? '<span class="pm-hoy">¡Es hoy!</span>'
+        : dias === 1 ? 'Es mañana' : `Faltan ${dias} días`;
+    document.getElementById('pmSiguiente').textContent = `La siguiente: ${fechaLarga(p2)}.`;
+    const intMisa = document.getElementById('intMisa');
+    if (intMisa) { intMisa.dataset.misa = fechaLarga(enCurso ? p2 : p1); intMisa.querySelector('span').textContent = 'Se llevará al altar en la Misa del ' + fechaLarga(enCurso ? p2 : p1) + ', a las ' + hora + '.'; }
+    caja.hidden = false;
+
+    // Agendar: evento recurrente (2º y 4º domingo) con recordatorio 2 horas antes
+    const z = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const RRULE = 'RRULE:FREQ=MONTHLY;BYDAY=2SU,4SU';
+    const TITULO = 'Misa en la Capilla Santa Ana';
+    const LUGAR = 'Capilla Santa Ana, Villa Parque Santa Ana, Córdoba, Argentina';
+    const DETALLE = 'Misa del 2º y 4º domingo. Confesiones antes de cada misa. www.capillasantaana.com.ar';
+    const inicio = z(p1.t), fin = z(p1.t + DURACION_MIN * 60e3);
+    document.getElementById('pmGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+        + '&text=' + encodeURIComponent(TITULO) + '&dates=' + inicio + '/' + fin
+        + '&recur=' + encodeURIComponent(RRULE) + '&location=' + encodeURIComponent(LUGAR)
+        + '&details=' + encodeURIComponent(DETALLE) + '&ctz=America/Argentina/Cordoba';
+    document.getElementById('pmIcs').addEventListener('click', () => {
+        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Capilla Santa Ana//Misas//ES', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+            'UID:misas-2-4-domingo@capillasantaana.com.ar', 'DTSTAMP:' + z(Date.now()), 'DTSTART:' + inicio, 'DTEND:' + fin, RRULE,
+            'SUMMARY:' + TITULO, 'LOCATION:' + LUGAR.replace(/,/g, '\\,'), 'DESCRIPTION:' + DETALLE.replace(/,/g, '\\,'),
+            'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + TITULO, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = 'misas-capilla-santa-ana.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+})();
+</script>
+
+<div class="site-search-overlay" id="siteSearchOverlay">
+    <div class="site-search-box" onclick="event.stopPropagation()">
+        <div class="site-search-input-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="siteSearchInput" placeholder="Buscar en el sitio: misas, sacramentos, oraciones…" autocomplete="off" aria-label="Buscar en el sitio">
+            <button class="site-search-close-btn" onclick="cerrarBusqueda()" aria-label="Cerrar búsqueda"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="site-search-results" id="siteSearchResults"></div>
+    </div>
+</div>
+<script src="profundiza/search-index.js"></script>
+<script src="profundiza/search-widget.js"></script>
+<script src="assets/sitio.js"></script>
 </body>
 </html>

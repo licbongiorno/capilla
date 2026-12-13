@@ -20,22 +20,72 @@
     <link rel="stylesheet" href="../assets/fonts/fonts.css">
     <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
     <title>Ayudanos | Capilla Santa Ana</title>
-    
-    <meta property="og:locale" content="es_AR">
     <meta property="og:title" content="Ayudanos | Capilla Santa Ana">
     <meta property="og:description" content="Nuestra casa se sostiene gracias al amor de la comunidad. Necesitamos voluntarios, talentos y donaciones. Sumate.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.capillasantaana.com.ar/ayudanos">
-    <meta property="og:image" content="https://www.capillasantaana.com.ar/1.webp">
-
+    <meta property="og:image" content="https://www.capillasantaana.com.ar/og/ayudanos.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ayudanos · Capilla Santa Ana">
+    <meta property="og:site_name" content="Capilla Santa Ana">
+    <meta property="og:locale" content="es_AR">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ayudanos | Capilla Santa Ana">
-    <meta name="twitter:description" content="Nuestra casa se sostiene gracias al amor de la comunidad. Necesitamos voluntarios, talentos y donaciones. Sumate.">
-    <meta name="twitter:image" content="https://www.capillasantaana.com.ar/1.webp">
+    <meta name="twitter:description" content="Ayudanos a sostener la Capilla Santa Ana. Necesitamos voluntarios para limpieza, talentos artísticos y donaciones. Sumá tu granito de arena.">
+    <meta name="twitter:image" content="https://www.capillasantaana.com.ar/og/ayudanos.jpg">
+    <script type="application/ld+json" id="ld-pagina">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://www.capillasantaana.com.ar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Ayudanos",
+     "item": "https://www.capillasantaana.com.ar/ayudanos"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.capillasantaana.com.ar/ayudanos",
+   "url": "https://www.capillasantaana.com.ar/ayudanos",
+   "name": "Ayudanos | Capilla Santa Ana",
+   "description": "Ayudanos a sostener la Capilla Santa Ana. Necesitamos voluntarios para limpieza, talentos artísticos y donaciones. Sumá tu granito de arena.",
+   "inLanguage": "es-AR",
+   "image": "https://www.capillasantaana.com.ar/og/ayudanos.jpg",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Capilla Santa Ana",
+    "url": "https://www.capillasantaana.com.ar/"
+   },
+   "publisher": {
+    "@type": "Church",
+    "name": "Capilla Santa Ana",
+    "url": "https://www.capillasantaana.com.ar/",
+    "logo": "https://www.capillasantaana.com.ar/icono.png"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Nicolás Bongiorno"
+   }
+  }
+ ]
+}
+    </script>
 
     <style>
         :root {
-            --primario: #5D4037; --acento: #966F3F; --fondo: #F5F5F0; --blanco: #FFFFFF;
+            --primario: #5D4037; --acento: #7F5C33; --fondo: #F5F5F0; --blanco: #FFFFFF;
             --texto: #2D2D2D; --verde-wa: #25D366; --google-maps: #4285F4; --urgente: #e74c3c;
             --gold-light: rgba(193, 154, 107, 0.2); --sombra: 0 10px 30px rgba(0,0,0,0.08);
             --sombra-fuerte: 0 15px 40px rgba(93, 64, 55, 0.15);
@@ -56,7 +106,7 @@
             color: var(--texto); 
             line-height: 1.8; 
             transition: background 0.3s; 
-            padding-bottom: calc(120px + env(safe-area-inset-bottom)); 
+            padding-bottom: 0;
         }
         body.no-scroll { overflow: hidden; }
         
@@ -189,15 +239,15 @@
         .modal-close { position: absolute; top: 25px; right: 25px; background: none; border: none; font-size: 2.5rem; cursor: pointer; color: var(--texto); transition: 0.3s; }
         .modal-close:hover { color: var(--acento); transform: rotate(90deg); }
         
-        footer { background: #111; color: #888; padding: 80px 5% 40px; text-align: center; }
+        footer { background: #111; color: #888; padding: 80px 5% calc(110px + env(safe-area-inset-bottom)); text-align: center; }
         .social-links { display: flex; justify-content: center; gap: 30px; margin: 35px 0; }
         .social-links a { color: #888; font-size: 2.2rem; transition: 0.3s; }
         .social-links a:hover { color: white; transform: translateY(-8px) scale(1.1); }
 
         .site-credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; text-align: center; margin-top: 18px; }
-        .site-credit-text { font-size: 0.78rem; opacity: 0.7; }
+        .site-credit-text { font-size: 0.78rem; opacity: 1; }
         .site-credit-text strong { opacity: 1; font-weight: 700; color: #ccc; }
-        .site-credit-wa { display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #fff; padding: 6px 14px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.75rem; transition: transform 0.2s ease, opacity 0.2s ease; white-space: nowrap; }
+        .site-credit-wa { display: inline-flex; align-items: center; gap: 6px; background: #0F7A3F; color: #fff; padding: 6px 14px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.75rem; transition: transform 0.2s ease, opacity 0.2s ease; white-space: nowrap; }
         .site-credit-wa:hover { transform: translateY(-2px); opacity: 0.9; }
 
         /* Foco de teclado visible (accesibilidad) */
@@ -216,6 +266,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../profundiza/search-widget.css">
+    <link rel="stylesheet" href="../assets/sitio.css">
 </head>
 <body>
     <div id="preloader">
@@ -234,22 +286,24 @@
     <div class="progress-container"><div class="progress-bar" id="myBar"></div></div>
     
     <nav>
-        <a href="index.html" class="logo-container">
-            <img src="../icono.png" alt="Cruz de la Capilla" class="nav-logo-img" width="1024" height="559">
+        <a href="../index.html" class="logo-container" aria-label="Capilla Santa Ana, ir al inicio">
+            <img src="../icono.png" alt="" class="nav-logo-img" width="1024" height="559">
             <span class="logo-texto">Capilla Santa Ana</span>
         </a>
         
         <div class="nav-right">
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html#horarios" onclick="closeMenu()"><i class="fas fa-church"></i> Misas</a></li>
-                <li><a href="index.html#comunidad" onclick="closeMenu()"><i class="fas fa-users"></i> Comunidad</a></li>
-                <li><a href="index.html#contacto" onclick="closeMenu()"><i class="fas fa-map-marker-alt"></i> Contacto</a></li>
-                <li><a href="https://www.capillasantaana.com.ar/profundiza" onclick="closeMenu()"><i class="fas fa-book-open"></i> Profundiza</a></li>
-                <li><a href="#" onclick="closeMenu()"><i class="fas fa-hands-helping"></i> Ayudanos</a></li>
-                <li><a onclick="abrirModalDonar(); closeMenu()"><i class="fas fa-heart corazon-late"></i> Sumá tu corazón</a></li>
+                <li><a href="../index.html#horarios" onclick="closeMenu()"><i class="fas fa-church" aria-hidden="true"></i> Misas</a></li>
+                <li><a href="../profundiza/" onclick="closeMenu()"><i class="fas fa-book-open" aria-hidden="true"></i> Profundizá</a></li>
+                <li><a href="../profundiza/sacramentos.html" onclick="closeMenu()"><i class="fas fa-list-check" aria-hidden="true"></i> Sacramentos</a></li>
+                <li><a href="../profundiza/agenda.html" onclick="closeMenu()"><i class="far fa-calendar-days" aria-hidden="true"></i> Agenda</a></li>
+                <li><a href="#" class="active" aria-current="page" onclick="closeMenu()"><i class="fas fa-hands-helping" aria-hidden="true"></i> Ayudanos</a></li>
+                <li><a href="../index.html#contacto" onclick="closeMenu()"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Contacto</a></li>
+                <li><a href="#" onclick="abrirModalDonar(); closeMenu(); return false;"><i class="fas fa-heart corazon-late" aria-hidden="true"></i> Donar</a></li>
             </ul>
             <div class="nav-actions">
                 <button class="icon-btn" aria-label="Cambiar modo oscuro" onclick="toggleDarkMode()"><i class="fas fa-moon" id="darkIcon"></i></button>
+                <button class="site-search-toggle" onclick="abrirBusqueda()" aria-label="Buscar en el sitio" title="Buscar"><i class="fas fa-magnifying-glass"></i></button>
                 <button class="menu-toggle" aria-label="Abrir menú" onclick="toggleMenu()">
                     <span></span>
                     <span></span>
@@ -393,11 +447,17 @@
         <p style="font-size: 0.9rem; border-top: 1px solid #333; padding-top: 30px; margin-top: 20px;">
             © 2026 Todos los derechos reservados.
         </p>
-        <div class="site-credit">
-            <span class="site-credit-text">Sitio diseñado y desarrollado por <strong>Nicolás Bongiorno</strong></span>
-            <a href="https://wa.me/5493516575261?text=Hola%20Nico!%20Vi%20el%20sitio%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20consultarte." target="_blank" rel="noopener" class="site-credit-wa" aria-label="Escribir a Nicolás Bongiorno por WhatsApp">
-                <i class="fab fa-whatsapp"></i> Hablemos
-            </a>
+        <div class="credito-dev">
+            <div class="cd-avatar" aria-hidden="true">NB</div>
+            <div class="cd-info">
+                <span class="cd-label">Diseño y desarrollo web</span>
+                <strong class="cd-nombre">Nicolás Bongiorno</strong>
+                <span class="cd-sub">¿Te gustó esta web? Podés agradecer o pedir una para tu parroquia, emprendimiento o proyecto.</span>
+            </div>
+            <div class="cd-acciones">
+                <a class="cd-btn cd-gracias" href="https://wa.me/5493516575261?text=%C2%A1Hola%20Nico%21%20Entr%C3%A9%20a%20la%20web%20de%20la%20Capilla%20Santa%20Ana%20y%20quer%C3%ADa%20agradecerte%20por%20el%20trabajo.%20%C2%A1Qued%C3%B3%20hermosa%21%20%F0%9F%99%8F" target="_blank" rel="noopener" aria-label="Agradecer a Nicolás Bongiorno por WhatsApp"><i class="fas fa-heart" aria-hidden="true"></i> Agradecer</a>
+                <a class="cd-btn cd-pedir" href="https://wa.me/5493516575261?text=%C2%A1Hola%20Nico%21%20Vi%20la%20web%20que%20hiciste%20para%20la%20Capilla%20Santa%20Ana%20y%20me%20gustar%C3%ADa%20una%20web%20as%C3%AD%20para%20mi%20proyecto.%20%C2%BFPodemos%20hablar%3F" target="_blank" rel="noopener" aria-label="Pedirle una web a Nicolás Bongiorno por WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero una web así</a>
+            </div>
         </div>
     </footer>
 
@@ -556,5 +616,19 @@
     </script>
     <script src="/sw-register.js" defer></script>
     <script src="../donacion-config.js"></script>
+
+<div class="site-search-overlay" id="siteSearchOverlay">
+    <div class="site-search-box" onclick="event.stopPropagation()">
+        <div class="site-search-input-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="siteSearchInput" placeholder="Buscar en el sitio: misas, sacramentos, oraciones…" autocomplete="off" aria-label="Buscar en el sitio">
+            <button class="site-search-close-btn" onclick="cerrarBusqueda()" aria-label="Cerrar búsqueda"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="site-search-results" id="siteSearchResults"></div>
+    </div>
+</div>
+<script src="../profundiza/search-index.js"></script>
+<script src="../profundiza/search-widget.js"></script>
+<script src="../assets/sitio.js"></script>
 </body>
 </html>
