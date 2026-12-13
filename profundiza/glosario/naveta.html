@@ -169,6 +169,12 @@
         .gl-nav { display: flex; justify-content: space-between; gap: 12px; max-width: 760px; margin: 30px auto 0; flex-wrap: wrap; }
         .gl-nav a { color: var(--primario); font-weight: 600; text-decoration: none; padding: 10px 4px; }
         .gl-nav a:hover { color: var(--acento); }
+        .gl-pregunta, .gl-vida { max-width: 760px; margin: 0 auto 18px; border-radius: 16px; padding: 22px clamp(20px, 4vw, 30px); text-align: left; }
+        .gl-pregunta { background: var(--blanco); border: 2px dashed var(--acento); }
+        .gl-vida { background: var(--tinte); border: 1px solid var(--linea); }
+        .gl-pregunta h3, .gl-vida h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--acento); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+        .gl-pregunta p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--primario); margin: 0; line-height: 1.6; }
+        .gl-vida p { font-size: 0.96rem; line-height: 1.7; margin: 0; }
         footer { text-align: center; padding: 40px 20px; color: var(--texto); font-size: 0.85rem; border-top: 1px solid var(--linea); }
         @media (max-width: 600px) { .sc-acciones .sc-btn { flex: 1 1 100%; } .sc-sac-cab { gap: 14px; } .sc-ico { flex-basis: 48px; height: 48px; font-size: 1.25rem; } }
 
@@ -226,6 +232,14 @@
             <a class="sc-btn" href="../glosario.html#naveta"><i class="fas fa-book-open" aria-hidden="true"></i> Ver todo el glosario</a>
         </div>
     </article>
+    <div class="gl-pregunta">
+        <h3><i class="fas fa-circle-question" aria-hidden="true"></i> Para pensar</h3>
+        <p>¿Alguna vez te fijaste en ese recipiente chiquito con forma de barquito que usa el sacerdote antes de incensar? ¿Qué te imaginás que representa guardar algo precioso en algo tan simple?</p>
+    </div>
+    <div class="gl-vida">
+        <h3><i class="fas fa-heart-circle-check" aria-hidden="true"></i> Para tu vida</h3>
+        <p>La próxima vez que haya incienso en una Misa, prestale atención a la naveta y al gesto de poner el incienso sobre los carbones: es un detalle pequeño que prepara algo mucho más grande.</p>
+    </div>
     <section class="gl-rel" aria-labelledby="relTit">
         <h2 id="relTit">Otras palabras de Liturgia y Sacramentos</h2>
         <ul><li><a href="matrimonio.html">Matrimonio</a></li><li><a href="misa.html">Misa</a></li><li><a href="mitra.html">Mitra</a></li><li><a href="monaguillo.html">Monaguillo</a></li><li><a href="navidad.html">Navidad</a></li><li><a href="orden-sagrado.html">Orden Sagrado</a></li><li><a href="ornamentos.html">Ornamentos Litúrgicos</a></li><li><a href="padrinos.html">Padrinos</a></li></ul>

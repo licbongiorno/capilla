@@ -169,6 +169,12 @@
         .gl-nav { display: flex; justify-content: space-between; gap: 12px; max-width: 760px; margin: 30px auto 0; flex-wrap: wrap; }
         .gl-nav a { color: var(--primario); font-weight: 600; text-decoration: none; padding: 10px 4px; }
         .gl-nav a:hover { color: var(--acento); }
+        .gl-pregunta, .gl-vida { max-width: 760px; margin: 0 auto 18px; border-radius: 16px; padding: 22px clamp(20px, 4vw, 30px); text-align: left; }
+        .gl-pregunta { background: var(--blanco); border: 2px dashed var(--acento); }
+        .gl-vida { background: var(--tinte); border: 1px solid var(--linea); }
+        .gl-pregunta h3, .gl-vida h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--acento); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+        .gl-pregunta p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--primario); margin: 0; line-height: 1.6; }
+        .gl-vida p { font-size: 0.96rem; line-height: 1.7; margin: 0; }
         footer { text-align: center; padding: 40px 20px; color: var(--texto); font-size: 0.85rem; border-top: 1px solid var(--linea); }
         @media (max-width: 600px) { .sc-acciones .sc-btn { flex: 1 1 100%; } .sc-sac-cab { gap: 14px; } .sc-ico { flex-basis: 48px; height: 48px; font-size: 1.25rem; } }
 
@@ -226,6 +232,14 @@
             <a class="sc-btn" href="../glosario.html#virgen-maria"><i class="fas fa-book-open" aria-hidden="true"></i> Ver todo el glosario</a>
         </div>
     </article>
+    <div class="gl-pregunta">
+        <h3><i class="fas fa-circle-question" aria-hidden="true"></i> Para pensar</h3>
+        <p>¿Qué características de una buena madre reconocés en cómo te imaginás a María, y cuál de ellas te gustaría imitar vos?</p>
+    </div>
+    <div class="gl-vida">
+        <h3><i class="fas fa-heart-circle-check" aria-hidden="true"></i> Para tu vida</h3>
+        <p>Hoy, en algún momento difícil del día, probá hablarle a María como le hablarías a tu propia mamá, pidiéndole que te acompañe en eso.</p>
+    </div>
     <section class="gl-rel" aria-labelledby="relTit">
         <h2 id="relTit">Otras palabras de Doctrina y Fe</h2>
         <ul><li><a href="santo.html">Santo / Santa</a></li><li><a href="tradicion.html">Tradición</a></li><li><a href="veneracion.html">Veneración</a></li><li><a href="vida-eterna.html">Vida Eterna</a></li></ul>
