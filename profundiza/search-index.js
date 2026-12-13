@@ -26,6 +26,9 @@ const SEARCH_INDEX = [
     { title: "Verdadero o Falso Relámpago", desc: "Rondas rápidas de preguntas sobre santos, Biblia y más.", cat: "Dinámicas", url: "verdadero-falso.html", icon: "fa-bolt" },
     { title: "Crucigrama Católico", desc: "Crucigramas por tema: Santos, Sacramentos, Biblia y Navidad.", cat: "Dinámicas", url: "crucigrama.html", icon: "fa-table-cells" },
 
+    // Filosofía y psicología de la fe
+    { title: "Filosofía y Psicología de la Fe", desc: "Chesterton, C.S. Lewis, Viktor Frankl, Pascal y otros pensadores que iluminan el catolicismo.", cat: "Filosofía", url: "filosofia.html", icon: "fa-brain" },
+
     // 12 mazos
     { title: "Mazo: Niños (4 a 6)", desc: "Semillitas de amor para hablar de Jesús con los más chicos.", cat: "Mazo de cartas", url: "nenes4-6.html", icon: "fa-child-reaching" },
     { title: "Mazo: Creciendo (6 a 8)", desc: "Preguntas y juegos para descubrir el camino de la fe.", cat: "Mazo de cartas", url: "creciendo.html", icon: "fa-seedling" },
