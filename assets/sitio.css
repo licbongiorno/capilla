@@ -239,3 +239,109 @@ body.dark-mode {
 }
 /* Tarjetas que giran ("Sabías que", mazos): caras con el mismo redondeo que la tarjeta */
 .card-face, .card-face-back, .card-display { border-radius: var(--r-xl) !important; }
+
+/* =====================================================================
+   Barra de navegación inferior (solo celulares). La arma assets/sitio.js.
+   Reemplaza al menú hamburguesa y al botón flotante de donar en pantallas
+   chicas: todo sale del botón central "Menú".
+   ===================================================================== */
+.bnav, .bsheet { display: none; }
+@media (max-width: 768px) {
+    .bnav {
+        display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 9600;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        background: rgba(253, 252, 240, 0.97);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(93, 64, 55, 0.14);
+        box-shadow: 0 -6px 24px rgba(60, 40, 30, 0.10);
+        font-family: 'Montserrat', sans-serif;
+    }
+    .bnav > a, .bnav > button {
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px;
+        min-height: 52px; padding: 4px 2px; border: 0; background: none; cursor: pointer;
+        color: #6d5a4e; text-decoration: none; font: inherit; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2px;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .bnav > a i, .bnav > button > i { font-size: 1.25rem; line-height: 1; }
+    .bnav > a.activo { color: #7F5C33; }
+    .bnav > a.activo span { font-weight: 800; }
+    .bnav > a:active, .bnav > button:active { transform: scale(0.94); }
+    .bnav .bnav-donar i { color: #C0392B; }
+    .bnav .bnav-menu { color: #5D4037; font-weight: 800; }
+    .bnav .bnav-circulo {
+        display: flex; align-items: center; justify-content: center;
+        width: 58px; height: 58px; margin-top: -30px; border-radius: 50%;
+        background: linear-gradient(145deg, #7F5C33, #5D4037); color: #fff; font-size: 1.4rem;
+        border: 4px solid #FDFCF0; box-shadow: 0 6px 18px rgba(93, 64, 55, 0.35);
+        transition: transform 0.25s ease;
+    }
+    .bnav .bnav-menu[aria-expanded="true"] .bnav-circulo { transform: rotate(90deg); }
+    .bnav a:focus-visible, .bnav button:focus-visible { outline: 3px solid #7F5C33; outline-offset: 2px; border-radius: 12px; }
+
+    /* Espacio para que la barra no tape el final de la página */
+    body.con-bnav { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+    /* Con la barra, sobran el hamburguesa y el corazón flotante */
+    body.con-bnav .hamburger, body.con-bnav .menu-toggle { display: none !important; }
+    body.con-bnav .float-container .f-btn.f-donar { display: none !important; }
+    body.con-bnav .float-container { bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+    body.con-bnav #toast, body.con-bnav .ad-toast { bottom: calc(90px + env(safe-area-inset-bottom)) !important; }
+    body.bsheet-on { overflow: hidden; }
+
+    /* Hoja que sube con todo el menú */
+    .bsheet { display: block; position: fixed; inset: 0; z-index: 9500; }
+    .bsheet[hidden] { display: none; }
+    .bsheet-fondo { position: absolute; inset: 0; background: rgba(30, 20, 15, 0.45); opacity: 0; transition: opacity 0.25s ease; }
+    .bsheet-panel {
+        position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow-y: auto; overscroll-behavior: contain;
+        background: #FDFCF0; color: #2D2D2D; border-radius: 22px 22px 0 0;
+        padding: 8px 16px calc(90px + env(safe-area-inset-bottom));
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+        transform: translateY(100%); transition: transform 0.28s cubic-bezier(.2,.8,.2,1);
+        font-family: 'Montserrat', sans-serif;
+    }
+    .bsheet.abierta .bsheet-fondo { opacity: 1; }
+    .bsheet.abierta .bsheet-panel { transform: translateY(0); }
+    .bsheet-asa { width: 42px; height: 5px; border-radius: 5px; background: rgba(93, 64, 55, 0.25); margin: 4px auto 8px; }
+    .bsheet-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .bsheet-cab strong { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: #5D4037; }
+    .bsheet-x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(93, 64, 55, 0.08); color: #5D4037; font-size: 1.2rem; cursor: pointer; }
+    .bsheet-acciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .bsheet-acciones button {
+        display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 6px;
+        border: 1px solid rgba(93, 64, 55, 0.18); border-radius: 12px; background: #fff; color: #5D4037;
+        font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .bsheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; }
+    .bsheet-item {
+        display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+        text-decoration: none; color: #3e2f27; font-size: 0.72rem; font-weight: 600; line-height: 1.2;
+    }
+    .bsheet-ico {
+        display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 16px;
+        background: #fff; border: 1px solid rgba(127, 92, 51, 0.18); color: #7F5C33; font-size: 1.35rem;
+        box-shadow: 0 3px 10px rgba(93, 64, 55, 0.08);
+    }
+    .bsheet-item:active .bsheet-ico { transform: scale(0.94); }
+    .bsheet-item .fa-whatsapp { color: #1fa855; }
+    .bsheet-item .fa-instagram { color: #c13584; }
+    .bsheet-item .fa-facebook-f { color: #1877F2; }
+    .bsheet-donar {
+        display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 18px; min-height: 50px;
+        border: 0; border-radius: 14px; background: #C0392B; color: #fff; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* Modo oscuro */
+    body.dark-mode .bnav { background: rgba(26, 26, 26, 0.97); border-top-color: #333; }
+    body.dark-mode .bnav > a, body.dark-mode .bnav > button { color: #bdb2a6; }
+    body.dark-mode .bnav > a.activo, body.dark-mode .bnav .bnav-menu { color: #E0C097; }
+    body.dark-mode .bnav .bnav-circulo { border-color: #1a1a1a; }
+    body.dark-mode .bsheet-panel { background: #1E1E1E; color: #E0E0E0; }
+    body.dark-mode .bsheet-cab strong { color: #E0C097; }
+    body.dark-mode .bsheet-x { background: #2b2b2b; color: #E0C097; }
+    body.dark-mode .bsheet-acciones button, body.dark-mode .bsheet-ico { background: #262626; border-color: #3a3a3a; color: #E0C097; }
+    body.dark-mode .bsheet-item { color: #E0E0E0; }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .bsheet-panel, .bsheet-fondo, .bnav .bnav-circulo { transition: none !important; }
+}
