@@ -139,10 +139,17 @@
         .modal-anios { font-size: 0.8rem; color: var(--acento); font-weight: 600; letter-spacing: 1px; }
 
         .idea-box { background: var(--fondo); padding: 22px; border-radius: 12px; margin-bottom: 18px; text-align: left; border-left: 4px solid var(--acento); font-size: 0.98rem; line-height: 1.7; color: var(--texto); transition: background 0.3s; }
-        .idea-box h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--acento); margin-bottom: 8px; }
+        .idea-box h4, .pregunta-box h4, .vida-box h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--acento); margin-bottom: 8px; }
         .frase-box { font-style: italic; padding: 20px; margin-bottom: 18px; text-align: left; font-size: 1.05rem; line-height: 1.6; color: var(--primario); border-top: 1px solid var(--gold-light); border-bottom: 1px solid var(--gold-light); }
         .obra-linea { font-size: 0.85rem; opacity: 0.75; margin-bottom: 22px; text-align: left; }
         .obra-linea strong { color: var(--primario); opacity: 1; }
+
+        .pregunta-box { background: var(--blanco); border: 2px dashed var(--acento); padding: 22px; border-radius: 12px; margin-bottom: 18px; text-align: left; font-size: 1.02rem; line-height: 1.7; color: var(--texto); }
+        .pregunta-box h4 { display: flex; align-items: center; gap: 6px; }
+        .pregunta-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--primario); }
+        .vida-box { background: var(--gold-light); padding: 22px; border-radius: 12px; margin-bottom: 18px; text-align: left; font-size: 0.95rem; line-height: 1.7; color: var(--texto); }
+
+        .metodo-nota { max-width: 700px; margin: -10px auto 30px; padding: 0 20px; text-align: center; font-size: 0.82rem; opacity: 0.75; line-height: 1.5; }
 
         .btn-share { background: var(--verde-wa); color: white; border: none; padding: 15px 25px; border-radius: 50px; font-weight: 700; cursor: pointer; width: 100%; font-size: 1rem; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); transition: transform 0.3s, background 0.3s; }
         .btn-share:hover { background: #20BA56; transform: translateY(-2px); }
@@ -217,6 +224,8 @@
         <h1>Filosofía y Psicología de la Fe</h1>
         <p>Pensadores que iluminan el catolicismo desde la razón y la psicología humana: cómo dialogan la fe, la filosofía y la mente.</p>
     </header>
+
+    <p class="metodo-nota"><i class="fas fa-seedling" aria-hidden="true"></i> Cada pensador no es solo una idea para recordar: te dejamos también una pregunta para pensar con calma y una invitación concreta para tu vida. No se trata de memorizar, sino de hacerte preguntas.</p>
 
     <div class="search-container">
         <div class="search-box">
@@ -363,6 +372,7 @@
                 const coincideTexto = p.nombre.toLowerCase().includes(busqueda) ||
                     p.campo.toLowerCase().includes(busqueda) ||
                     p.ideaClave.toLowerCase().includes(busqueda) ||
+                    (p.preguntaIndagacion || '').toLowerCase().includes(busqueda) ||
                     p.tags.some(tag => tag.includes(busqueda));
                 const coincideFiltro = filtroActual === '' || p.tags.includes(filtroActual);
                 return coincideTexto && coincideFiltro;
@@ -406,7 +416,17 @@
                     <h4>Su aporte a la fe</h4>
                     ${p.ideaClave}
                 </div>
+                ${p.preguntaIndagacion ? `
+                <div class="pregunta-box">
+                    <h4><i class="fas fa-circle-question" aria-hidden="true"></i> Para pensar</h4>
+                    <p>${p.preguntaIndagacion}</p>
+                </div>` : ''}
                 <div class="frase-box">"${p.frase}"${p.fraseEsParafraseo ? ' <span style="font-size:0.75rem; opacity:0.6; font-style:normal;">(idea resumida)</span>' : ''}</div>
+                ${p.paraTuVida ? `
+                <div class="vida-box">
+                    <h4><i class="fas fa-heart-circle-check" aria-hidden="true"></i> Para tu vida</h4>
+                    ${p.paraTuVida}
+                </div>` : ''}
                 <div class="obra-linea"><strong>Obra destacada:</strong> ${p.obra}</div>
                 <button class="btn-share" onclick="compartirPensador('${p.id}', '${p.nombre}')">
                     <i class="fas fa-share-nodes"></i> Compartir
