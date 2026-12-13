@@ -8,6 +8,12 @@
 /* --- Fondo común (las páginas infantiles de quiz usan su propio degradado) */
 :root { --fondo: #FDFCF0; --pergamino: #FDFCF0; --pargamino: #FDFCF0; }
 
+/* --- Enlace "Saltar al contenido" para quien navega con teclado o lector de pantalla.
+       Mismo estilo que ya usan sacramentos/glosario/cuaresma, centralizado acá
+       para las páginas que todavía no lo tenían. */
+.skip-link { position: absolute; left: -9999px; top: 10px; z-index: 5000; background: var(--blanco, #fff); color: var(--primario, #3a2f28); padding: 10px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip-link:focus { left: 10px; }
+
 /* --- Marca: el mismo logo y el mismo nombre en todas las páginas */
 .nav-brand, .logo-container { display: flex !important; align-items: center; gap: 10px !important; text-decoration: none; }
 .nav-brand, .logo-texto {
