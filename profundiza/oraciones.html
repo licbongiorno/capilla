@@ -292,6 +292,22 @@
         .ro-or:target { box-shadow: 0 0 0 3px var(--acento); }
         .ro-or h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--primario); margin: 0 0 8px; }
         .ro-or p { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.6; }
+        .ro-nota { margin: 12px 0 0 !important; font-family: 'Montserrat', sans-serif !important; font-size: 0.8rem !important; line-height: 1.55 !important; color: var(--suave); padding-top: 10px; border-top: 1px dashed var(--linea); }
+        .ro-nota i { color: var(--acento); margin-right: 4px; }
+        .ro-nota a { color: var(--acento); font-weight: 600; }
+        .ro-ancho { grid-column: 1 / -1; }
+        .ro-letanias > p:first-of-type { column-width: 280px; column-gap: 32px; }
+        .ro-fuente { font-size: 0.8rem !important; color: var(--suave); margin-top: 10px !important; }
+        .ro-label { font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--acento); font-weight: 700; margin: 16px 0 6px; }
+        .ro-oracion-final { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; line-height: 1.6; margin: 0; }
+        .sc-mas { margin-top: 22px; border: 1px solid var(--linea); border-radius: 16px; background: var(--fondo); text-align: left; }
+        .sc-mas > summary { cursor: pointer; list-style: none; padding: 16px 20px; min-height: 52px; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--primario); }
+        .sc-mas > summary::-webkit-details-marker { display: none; }
+        .sc-mas > summary i { color: var(--acento); }
+        .sc-mas > summary::after { content: '+'; margin-left: auto; font-size: 1.5rem; line-height: 1; color: var(--acento); transition: transform 0.3s; }
+        .sc-mas[open] > summary::after { transform: rotate(45deg); }
+        .sc-mas-cuerpo { padding: 0 20px 20px; }
+        #aprender { margin-bottom: 20px; }
         .ro-acc { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
         .ro-acc button, .ro-acc a { font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--primario); background: var(--fondo); border: 1px solid var(--linea); border-radius: 50px; padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
         @media (max-width: 700px) { .ro-sets { grid-template-columns: repeat(2, 1fr); } .ro-sets button { min-height: 54px; padding: 10px 6px; } }
@@ -345,7 +361,7 @@
 <header class="sc-header">
     <p class="sc-eyebrow">Oración</p>
     <h1>Oraciones católicas<span>y el Santo Rosario guiado</span></h1>
-    <p class="sc-intro">Rezá el Rosario paso a paso con los misterios que corresponden a cada día, o buscá la oración que necesitás: el Padre Nuestro, el Ave María, el Credo, la Salve, el acto de contrición y muchas más, con el texto completo.</p>
+    <p class="sc-intro">Rezá el Rosario paso a paso con los misterios que corresponden a cada día, o buscá la oración que necesitás: las oraciones básicas, las grandes oraciones de la tradición, oraciones a la Virgen, oraciones para la vida de todos los días y una guía para aprender a rezar. Cada una con su texto completo y su historia.</p>
 </header>
 
 <main class="sc-wrap" id="contenido">
@@ -355,6 +371,10 @@
         <li><a href="#misterios"><i class="fas fa-calendar-day" aria-hidden="true"></i> Misterios de cada día</a></li>
         <li><a href="#basicas"><i class="fas fa-hands-praying" aria-hidden="true"></i> Oraciones básicas</a></li>
         <li><a href="#otras"><i class="fas fa-dove" aria-hidden="true"></i> Para cada momento</a></li>
+        <li><a href="#virgen"><i class="fas fa-crown" aria-hidden="true"></i> A la Virgen María</a></li>
+        <li><a href="#tradicionales"><i class="fas fa-scroll" aria-hidden="true"></i> Grandes oraciones</a></li>
+        <li><a href="#situaciones"><i class="fas fa-heart" aria-hidden="true"></i> Para la vida diaria</a></li>
+        <li><a href="#aprender"><i class="fas fa-seedling" aria-hidden="true"></i> Aprender a rezar</a></li>
     </ul>
 
     <!-- ============ ROSARIO GUIADO ============ -->
@@ -389,6 +409,22 @@
             </div>
             <button type="button" class="ro-reiniciar" id="roReset"><i class="fas fa-rotate-left" aria-hidden="true"></i> Empezar de nuevo</button>
         </div>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre el Rosario</summary>
+            <div class="sc-mas-cuerpo">
+                <ul class="sc-lista">
+                    <li>La palabra viene del latín <em>rosarium</em>, «jardín de rosas»: cada Ave María es como una rosa ofrecida a la Virgen.</li>
+                    <li>Nació en la Edad Media como el «salterio de los pobres»: quienes no sabían leer los 150 salmos rezaban 150 Ave María. La tradición atribuye su difusión a <strong>Santo Domingo de Guzmán</strong> (siglo XIII).</li>
+                    <li>Después de la victoria de Lepanto (1571), atribuida al rezo del Rosario, San Pío V instituyó la fiesta que hoy es <strong>Nuestra Señora del Rosario</strong>, el 7 de octubre. Por eso octubre es el mes del Rosario.</li>
+                    <li>En 2002, <strong>San Juan Pablo II</strong> agregó los misterios Luminosos con la carta <em>Rosarium Virginis Mariae</em>, y lo llamó «compendio de todo el Evangelio».</li>
+                    <li>El rosario de cuentas tiene 59: 53 para las Ave María y 6 para los Padre Nuestro, además del crucifijo y la medalla.</li>
+                    <li>En Lourdes (1858) y en Fátima (1917) la Virgen pidió rezar el Rosario todos los días.</li>
+                </ul>
+                <p class="ro-label">Oración final (opcional, después de la Salve)</p>
+                <p class="ro-oracion-final">Oh Dios, cuyo Unigénito Hijo, con su vida, muerte y resurrección, nos alcanzó el premio de la vida eterna: concédenos que, meditando estos misterios del Santísimo Rosario de la Virgen María, imitemos lo que contienen y alcancemos lo que prometen. Por el mismo Jesucristo, nuestro Señor. Amén.</p>
+                <p class="ro-fuente">Muchas familias rezan también las <a href="#letanias" style="color:var(--acento); font-weight:600">Letanías de la Virgen</a> antes de la oración final.</p>
+            </div>
+        </details>
         <p class="sc-nota ro-tip">Consejo: también podés avanzar con la barra espaciadora o las flechas del teclado. Tu avance se guarda en este dispositivo hasta el final del día.</p>
     </section>
 
@@ -404,21 +440,35 @@
         <h2 class="sc-titulo" id="basTitulo">Oraciones básicas</h2>
         <div class="ro-oraciones">
             <article class="ro-or" id="senal-de-la-cruz"><h3>La señal de la cruz</h3>
-                <p data-or="cruz">Por la señal de la santa cruz, de nuestros enemigos líbranos, Señor, Dios nuestro. En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p></article>
+                <p data-or="cruz">Por la señal de la santa cruz, de nuestros enemigos líbranos, Señor, Dios nuestro. En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Los cristianos se santiguan desde los primeros siglos: Tertuliano (siglo II) cuenta que hacían la señal de la cruz al salir y al entrar, al vestirse, al comer y al acostarse.</p></article>
             <article class="ro-or" id="padre-nuestro"><h3>Padre Nuestro</h3>
-                <p data-or="padre">Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.</p></article>
+                <p data-or="padre">Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es la oración que Jesús mismo enseñó a sus discípulos (Mateo 6,9-13; Lucas 11,2-4). Tertuliano la llamó «resumen de todo el Evangelio».</p></article>
             <article class="ro-or" id="ave-maria"><h3>Ave María</h3>
-                <p data-or="ave">Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.</p></article>
+                <p data-or="ave">Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Une el saludo del ángel Gabriel (Lucas 1,28) y el de Isabel (Lucas 1,42). La segunda parte, «Santa María, Madre de Dios…», quedó fijada en el siglo XVI.</p></article>
             <article class="ro-or" id="gloria"><h3>Gloria</h3>
-                <p data-or="gloria">Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.</p></article>
+                <p data-or="gloria">Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es una «doxología», es decir, una alabanza a la Santísima Trinidad. Se reza desde los primeros siglos al final de los salmos.</p></article>
             <article class="ro-or" id="credo"><h3>Credo de los Apóstoles</h3>
-                <p data-or="credo">Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.</p></article>
+                <p data-or="credo">Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es el antiguo símbolo del Bautismo de la Iglesia de Roma. Resume en doce artículos la fe que profesamos (Catecismo 194).</p></article>
+            <article class="ro-or" id="credo-niceno"><h3>Credo Niceno-Constantinopolitano</h3>
+                <p>Creo en un solo Dios, Padre todopoderoso, Creador del cielo y de la tierra, de todo lo visible y lo invisible. Creo en un solo Señor, Jesucristo, Hijo único de Dios, nacido del Padre antes de todos los siglos: Dios de Dios, Luz de Luz, Dios verdadero de Dios verdadero, engendrado, no creado, de la misma naturaleza del Padre, por quien todo fue hecho; que por nosotros, los hombres, y por nuestra salvación bajó del cielo, y por obra del Espíritu Santo se encarnó de María, la Virgen, y se hizo hombre; y por nuestra causa fue crucificado en tiempos de Poncio Pilato; padeció y fue sepultado, y resucitó al tercer día, según las Escrituras, y subió al cielo, y está sentado a la derecha del Padre; y de nuevo vendrá con gloria para juzgar a vivos y muertos, y su reino no tendrá fin. Creo en el Espíritu Santo, Señor y dador de vida, que procede del Padre y del Hijo, que con el Padre y el Hijo recibe una misma adoración y gloria, y que habló por los profetas. Creo en la Iglesia, que es una, santa, católica y apostólica. Confieso que hay un solo bautismo para el perdón de los pecados. Espero la resurrección de los muertos y la vida del mundo futuro. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es el Credo que se reza en la Misa de los domingos. Lo redactaron los concilios de Nicea (325) y Constantinopla (381), y lo comparten casi todos los cristianos del mundo.</p></article>
             <article class="ro-or" id="salve"><h3>Salve</h3>
-                <p data-or="salve">Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María! Ruega por nosotros, santa Madre de Dios, para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.</p></article>
+                <p data-or="salve">Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María! Ruega por nosotros, santa Madre de Dios, para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Antífona del siglo XI, atribuida a Hermann Contracto, un monje alemán. Se canta al final del día en muchos monasterios.</p></article>
             <article class="ro-or" id="oh-jesus-mio"><h3>Oh Jesús mío (jaculatoria de Fátima)</h3>
-                <p data-or="fatima">Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.</p></article>
+                <p data-or="fatima">Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> La Virgen la enseñó a los pastorcitos de Fátima el 13 de julio de 1917, para rezarla al final de cada decena del Rosario.</p></article>
+            <article class="ro-or" id="yo-confieso"><h3>Yo confieso</h3>
+                <p>Yo confieso ante Dios todopoderoso y ante ustedes, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión. Por mi culpa, por mi culpa, por mi gran culpa. Por eso ruego a santa María, siempre Virgen, a los ángeles, a los santos y a ustedes, hermanos, que intercedan por mí ante Dios, nuestro Señor.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Se reza al comienzo de la Misa, en el acto penitencial, reconociendo que somos pecadores y pidiendo la oración de los hermanos.</p></article>
             <article class="ro-or" id="acto-de-contricion"><h3>Acto de contrición <a href="examen.html" style="font-size:.75rem; font-family:Montserrat,sans-serif; font-weight:600; color:var(--acento)">· Examen de conciencia</a></h3>
-                <p>Dios mío, me arrepiento de todo corazón de haberte ofendido, porque sos infinitamente bueno. Propongo firmemente, con la ayuda de tu gracia, no volver a pecar y evitar las ocasiones de pecado. Amén.</p></article>
+                <p>Dios mío, me arrepiento de todo corazón de haberte ofendido, porque sos infinitamente bueno. Propongo firmemente, con la ayuda de tu gracia, no volver a pecar y evitar las ocasiones de pecado. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Se reza en la confesión, después de decir los pecados, y es un hermoso modo de terminar cada día.</p></article>
         </div>
     </section>
 
@@ -427,23 +477,168 @@
         <h2 class="sc-titulo" id="otrTitulo">Oraciones para cada momento</h2>
         <div class="ro-oraciones">
             <article class="ro-or" id="santa-ana"><h3>Oración a Santa Ana, nuestra patrona <a href="santa-ana.html" style="font-size:.75rem; font-family:Montserrat,sans-serif; font-weight:600; color:var(--acento)">· Su historia</a></h3>
-                <p>Gloriosa Santa Ana, madre de la Virgen María y abuela de Jesús: vos que esperaste con fe y supiste educar en el amor de Dios a la Madre del Salvador, cuidá a nuestras familias. Te encomendamos a nuestros abuelos y a nuestros chicos, a los que están solos y a los que sufren. Enseñanos a rezar con paciencia y a confiar siempre en la bondad de Dios. Intercedé por nuestra Capilla y por todo nuestro barrio. Amén.</p></article>
+                <p>Gloriosa Santa Ana, madre de la Virgen María y abuela de Jesús: vos que esperaste con fe y supiste educar en el amor de Dios a la Madre del Salvador, cuidá a nuestras familias. Te encomendamos a nuestros abuelos y a nuestros chicos, a los que están solos y a los que sufren. Enseñanos a rezar con paciencia y a confiar siempre en la bondad de Dios. Intercedé por nuestra Capilla y por todo nuestro barrio. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Su fiesta, junto a San Joaquín, es el 26 de julio: la fiesta patronal de nuestra Capilla.</p></article>
             <article class="ro-or" id="angel-de-la-guarda"><h3>Ángel de la Guarda</h3>
-                <p>Ángel de la Guarda, dulce compañía, no me desampares ni de noche ni de día. No me dejes solo, que me perdería. Amén.</p></article>
+                <p>Ángel de la Guarda, dulce compañía, no me desampares ni de noche ni de día. No me dejes solo, que me perdería. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> «Cada fiel tiene a su lado un ángel como protector y pastor para conducirlo a la vida» (Catecismo 336). Su memoria se celebra el 2 de octubre.</p></article>
             <article class="ro-or" id="bendita-sea-tu-pureza"><h3>Bendita sea tu pureza</h3>
-                <p>Bendita sea tu pureza y eternamente lo sea, pues todo un Dios se recrea en tan graciosa belleza. A ti, celestial Princesa, Virgen sagrada María, te ofrezco en este día alma, vida y corazón. Mírame con compasión, no me dejes, Madre mía. Amén.</p></article>
+                <p>Bendita sea tu pureza y eternamente lo sea, pues todo un Dios se recrea en tan graciosa belleza. A ti, celestial Princesa, Virgen sagrada María, te ofrezco en este día alma, vida y corazón. Mírame con compasión, no me dejes, Madre mía. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Oración tradicional de origen español, rezada durante generaciones en las familias, sobre todo por la mañana.</p></article>
             <article class="ro-or" id="angelus"><h3>El Ángelus (al mediodía)</h3>
-                <p>— El ángel del Señor anunció a María.<br>— Y concibió por obra del Espíritu Santo. <em>Dios te salve, María…</em><br>— He aquí la esclava del Señor.<br>— Hágase en mí según tu palabra. <em>Dios te salve, María…</em><br>— Y el Verbo se hizo carne.<br>— Y habitó entre nosotros. <em>Dios te salve, María…</em><br>— Ruega por nosotros, santa Madre de Dios.<br>— Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo.<br>Oremos: Derrama, Señor, tu gracia en nuestros corazones, para que, habiendo conocido por el anuncio del ángel la encarnación de tu Hijo, lleguemos por su pasión y su cruz a la gloria de la resurrección. Por Jesucristo, nuestro Señor. Amén.</p></article>
+                <p>— El ángel del Señor anunció a María.<br>— Y concibió por obra del Espíritu Santo. <em>Dios te salve, María…</em><br>— He aquí la esclava del Señor.<br>— Hágase en mí según tu palabra. <em>Dios te salve, María…</em><br>— Y el Verbo se hizo carne.<br>— Y habitó entre nosotros. <em>Dios te salve, María…</em><br>— Ruega por nosotros, santa Madre de Dios.<br>— Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo.<br>Oremos: Derrama, Señor, tu gracia en nuestros corazones, para que, habiendo conocido por el anuncio del ángel la encarnación de tu Hijo, lleguemos por su pasión y su cruz a la gloria de la resurrección. Por Jesucristo, nuestro Señor. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Se reza a las 6, a las 12 y a las 18, cuando tocan las campanas. En el tiempo de Pascua se reemplaza por el Regina Coeli. El Papa lo reza cada domingo al mediodía con los fieles.</p></article>
             <article class="ro-or" id="ven-espiritu-santo"><h3>Ven, Espíritu Santo</h3>
-                <p>Ven, Espíritu Santo, llena los corazones de tus fieles y enciende en ellos el fuego de tu amor. Envía tu Espíritu y todo será creado, y renovarás la faz de la tierra. Amén.</p></article>
+                <p>Ven, Espíritu Santo, llena los corazones de tus fieles y enciende en ellos el fuego de tu amor. Envía tu Espíritu y todo será creado, y renovarás la faz de la tierra. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Antigua invocación tomada de la liturgia de Pentecostés y del Salmo 104,30. Ideal antes de estudiar, de leer la Biblia o de tomar una decisión.</p></article>
             <article class="ro-or" id="san-miguel"><h3>Oración a San Miguel Arcángel</h3>
-                <p>San Miguel Arcángel, defiéndenos en la lucha. Sé nuestro amparo contra la perversidad y las asechanzas del demonio. Reprímale Dios, pedimos suplicantes, y tú, Príncipe de la milicia celestial, arroja al infierno con el divino poder a Satanás y a los otros espíritus malignos que andan dispersos por el mundo para la perdición de las almas. Amén.</p></article>
+                <p>San Miguel Arcángel, defiéndenos en la lucha. Sé nuestro amparo contra la perversidad y las asechanzas del demonio. Reprímale Dios, pedimos suplicantes, y tú, Príncipe de la milicia celestial, arroja al infierno con el divino poder a Satanás y a los otros espíritus malignos que andan dispersos por el mundo para la perdición de las almas. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> La compuso el Papa León XIII y en 1886 mandó rezarla al final de cada Misa, costumbre que duró hasta 1964. Su fiesta es el 29 de septiembre.</p></article>
             <article class="ro-or" id="bendicion-de-la-mesa"><h3>Bendición de la mesa</h3>
-                <p>Bendice, Señor, estos alimentos que vamos a recibir, bendice a quienes los prepararon, y da pan a los que no tienen. Amén.</p></article>
+                <p>Bendice, Señor, estos alimentos que vamos a recibir, bendice a quienes los prepararon, y da pan a los que no tienen. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Jesús bendecía el pan antes de partirlo (Lucas 24,30). Bendecir la mesa nos recuerda que todo es regalo de Dios.</p></article>
             <article class="ro-or" id="por-los-difuntos"><h3>Por los difuntos <a href="difuntos.html" style="font-size:.75rem; font-family:Montserrat,sans-serif; font-weight:600; color:var(--acento)">· Más oraciones</a></h3>
-                <p>Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Que descansen en paz. Amén.</p></article>
+                <p>Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Que descansen en paz. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es el «Requiem aeternam» (descanso eterno), oración que la Iglesia reza por los difuntos desde la Edad Media.</p></article>
             <article class="ro-or" id="antes-de-dormir"><h3>Antes de dormir</h3>
-                <p>Gracias, Señor, por este día. Perdoná lo que hice mal y ayudame a empezar mañana con un corazón nuevo. Cuidá a mi familia y a todos los que quiero, y a los que hoy no tienen dónde dormir. En tus manos pongo mi descanso. Amén.</p></article>
+                <p>Gracias, Señor, por este día. Perdoná lo que hice mal y ayudame a empezar mañana con un corazón nuevo. Cuidá a mi familia y a todos los que quiero, y a los que hoy no tienen dónde dormir. En tus manos pongo mi descanso. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> San Ignacio de Loyola aconsejaba terminar el día con un breve examen: agradecer, pedir perdón y proponerse mejorar.</p></article>
+        </div>
+    </section>
+
+
+    <!-- ============ A LA VIRGEN ============ -->
+    <section id="virgen" aria-labelledby="virTitulo">
+        <h2 class="sc-titulo" id="virTitulo">Oraciones a la Virgen María</h2>
+        <div class="ro-oraciones">
+            <article class="ro-or" id="bajo-tu-amparo"><h3>Bajo tu amparo</h3>
+                <p>Bajo tu amparo nos acogemos, santa Madre de Dios; no deseches las súplicas que te dirigimos en nuestras necesidades, antes bien, líbranos de todo peligro, ¡oh Virgen gloriosa y bendita! Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es la oración a la Virgen más antigua que se conoce: se encontró escrita en un papiro egipcio del siglo III.</p></article>
+            <article class="ro-or" id="acordaos"><h3>Acordaos</h3>
+                <p>Acordaos, oh piadosísima Virgen María, que jamás se ha oído decir que ninguno de los que han acudido a vuestra protección, implorando vuestra asistencia y reclamando vuestro socorro, haya sido abandonado de vos. Animado con esta confianza, a vos también acudo, oh Madre, Virgen de las vírgenes, y aunque gimiendo bajo el peso de mis pecados, me atrevo a comparecer ante vuestra presencia soberana. No desechéis, oh Madre de Dios, mis humildes súplicas; antes bien, escuchadlas y acogedlas benignamente. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Se la conoce como «Memorare» y se atribuye a San Bernardo de Claraval (siglo XII). Ideal para los momentos de angustia.</p></article>
+            <article class="ro-or" id="regina-coeli"><h3>Regina Coeli (en tiempo de Pascua)</h3>
+                <p>— Reina del cielo, alégrate, aleluya.<br>— Porque el que mereciste llevar en tu seno, aleluya.<br>— Ha resucitado, según predijo, aleluya.<br>— Ruega por nosotros a Dios, aleluya.<br>— Gózate y alégrate, Virgen María, aleluya.<br>— Porque verdaderamente ha resucitado el Señor, aleluya.<br>Oremos: Oh Dios, que por la resurrección de tu Hijo, nuestro Señor Jesucristo, has llenado el mundo de alegría, concédenos, por intercesión de su Madre, la Virgen María, llegar a los gozos de la vida eterna. Por Jesucristo, nuestro Señor. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Reemplaza al Ángelus desde el Domingo de Pascua hasta Pentecostés. Celebra con María la alegría de la Resurrección.</p></article>
+            <article class="ro-or" id="magnificat"><h3>Magníficat (el canto de María)</h3>
+                <p>Proclama mi alma la grandeza del Señor, se alegra mi espíritu en Dios, mi salvador; porque ha mirado la humillación de su esclava. Desde ahora me felicitarán todas las generaciones, porque el Poderoso ha hecho obras grandes por mí: su nombre es santo, y su misericordia llega a sus fieles de generación en generación. Él hace proezas con su brazo: dispersa a los soberbios de corazón, derriba del trono a los poderosos y enaltece a los humildes, a los hambrientos los colma de bienes y a los ricos los despide vacíos. Auxilia a Israel, su siervo, acordándose de la misericordia —como lo había prometido a nuestros padres— en favor de Abrahán y su descendencia por siempre.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es la oración que María cantó al visitar a su prima Isabel (Lucas 1,46-55). La Iglesia la reza todos los días en las Vísperas.</p></article>
+            <article class="ro-or" id="oh-senora-mia"><h3>Consagración a la Virgen («Oh Señora mía»)</h3>
+                <p>¡Oh Señora mía! ¡Oh Madre mía! Yo me ofrezco del todo a vos, y en prueba de mi filial afecto os consagro en este día mis ojos, mis oídos, mi lengua, mi corazón; en una palabra, todo mi ser. Ya que soy todo vuestro, oh Madre de bondad, guardadme y defendedme como cosa y posesión vuestra. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Breve consagración tradicional para rezar cada mañana, poniendo el día en manos de María.</p></article>
+            <article class="ro-or ro-ancho ro-letanias" id="letanias"><h3>Letanías de la Virgen (lauretanas)</h3>
+                <p>Señor, ten piedad. <em>Señor, ten piedad.</em><br>Cristo, ten piedad. <em>Cristo, ten piedad.</em><br>Señor, ten piedad. <em>Señor, ten piedad.</em><br>Cristo, óyenos. <em>Cristo, óyenos.</em><br>Cristo, escúchanos. <em>Cristo, escúchanos.</em><br>Dios, Padre celestial, <em>ten piedad de nosotros.</em><br>Dios Hijo, Redentor del mundo, <em>ten piedad de nosotros.</em><br>Dios Espíritu Santo, <em>ten piedad de nosotros.</em><br>Santísima Trinidad, un solo Dios, <em>ten piedad de nosotros.</em><br><strong>A cada invocación se responde: ruega por nosotros.</strong><br>Santa María<br>Santa Madre de Dios<br>Santa Virgen de las vírgenes<br>Madre de Cristo<br>Madre de la Iglesia<br>Madre de la misericordia<br>Madre de la divina gracia<br>Madre de la esperanza<br>Madre purísima<br>Madre castísima<br>Madre siempre virgen<br>Madre inmaculada<br>Madre amable<br>Madre admirable<br>Madre del buen consejo<br>Madre del Creador<br>Madre del Salvador<br>Virgen prudentísima<br>Virgen digna de veneración<br>Virgen digna de alabanza<br>Virgen poderosa<br>Virgen clemente<br>Virgen fiel<br>Espejo de justicia<br>Trono de la sabiduría<br>Causa de nuestra alegría<br>Vaso espiritual<br>Vaso digno de honor<br>Vaso de insigne devoción<br>Rosa mística<br>Torre de David<br>Torre de marfil<br>Casa de oro<br>Arca de la alianza<br>Puerta del cielo<br>Estrella de la mañana<br>Salud de los enfermos<br>Refugio de los pecadores<br>Consuelo de los migrantes<br>Consuelo de los afligidos<br>Auxilio de los cristianos<br>Reina de los ángeles<br>Reina de los patriarcas<br>Reina de los profetas<br>Reina de los apóstoles<br>Reina de los mártires<br>Reina de los confesores<br>Reina de las vírgenes<br>Reina de todos los santos<br>Reina concebida sin pecado original<br>Reina asunta a los cielos<br>Reina del santísimo Rosario<br>Reina de la familia<br>Reina de la paz<br>Cordero de Dios, que quitas el pecado del mundo, <em>perdónanos, Señor.</em><br>Cordero de Dios, que quitas el pecado del mundo, <em>escúchanos, Señor.</em><br>Cordero de Dios, que quitas el pecado del mundo, <em>ten misericordia de nosotros.</em><br>— Ruega por nosotros, santa Madre de Dios.<br>— Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo.<br>Oremos: Te rogamos, Señor Dios, que nosotros, tus siervos, gocemos de continua salud de alma y cuerpo, y por la gloriosa intercesión de la bienaventurada siempre Virgen María, seamos librados de las tristezas presentes y gocemos de las alegrías eternas. Por Cristo, nuestro Señor. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Se llaman «lauretanas» porque se rezaban en el santuario de Loreto (Italia) desde el siglo XVI. Se suelen rezar al final del Rosario. En 2020 el Papa Francisco agregó «Madre de la misericordia», «Madre de la esperanza» y «Consuelo de los migrantes».</p></article>
+        </div>
+    </section>
+
+    <!-- ============ A JESÚS Y TRADICIONALES ============ -->
+    <section id="tradicionales" aria-labelledby="traTitulo">
+        <h2 class="sc-titulo" id="traTitulo">Grandes oraciones de la tradición</h2>
+        <div class="ro-oraciones">
+            <article class="ro-or" id="ofrecimiento"><h3>Ofrecimiento del día (al levantarse)</h3>
+                <p>Señor Jesús, te ofrezco en este día todo lo que piense, diga y haga, mis alegrías y mis trabajos, mis cansancios y mis sufrimientos, unido a tu Corazón que se entrega en la Eucaristía, por las intenciones del Papa y de toda la Iglesia. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Inspirada en el ofrecimiento de la Red Mundial de Oración del Papa (antes Apostolado de la Oración), que cada mes propone una intención del Papa.</p></article>
+            <article class="ro-or" id="alma-de-cristo"><h3>Alma de Cristo</h3>
+                <p>Alma de Cristo, santifícame. Cuerpo de Cristo, sálvame. Sangre de Cristo, embriágame. Agua del costado de Cristo, lávame. Pasión de Cristo, confórtame. ¡Oh buen Jesús, óyeme! Dentro de tus llagas, escóndeme. No permitas que me aparte de ti. Del maligno enemigo, defiéndeme. En la hora de mi muerte, llámame, y mándame ir a ti, para que con tus santos te alabe, por los siglos de los siglos. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Oración del siglo XIV que San Ignacio de Loyola puso al comienzo de sus Ejercicios Espirituales. Es ideal para rezar después de comulgar.</p></article>
+            <article class="ro-or" id="comunion-espiritual"><h3>Comunión espiritual</h3>
+                <p>Creo, Jesús mío, que estás realmente presente en el Santísimo Sacramento del altar. Te amo sobre todas las cosas y deseo recibirte en mi alma. Ya que ahora no puedo recibirte sacramentalmente, ven al menos espiritualmente a mi corazón. Como si ya te hubiese recibido, te abrazo y me uno todo a ti. No permitas, Señor, que jamás me separe de ti. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es de San Alfonso María de Ligorio. Se reza cuando no se puede comulgar: por enfermedad, por estar lejos de una iglesia o mientras uno se prepara para confesarse.</p></article>
+            <article class="ro-or" id="instrumento-de-paz"><h3>Hazme un instrumento de tu paz</h3>
+                <p>Señor, hazme un instrumento de tu paz: donde haya odio, ponga yo amor; donde haya ofensa, perdón; donde haya discordia, unión; donde haya error, verdad; donde haya duda, fe; donde haya desesperación, esperanza; donde haya tinieblas, luz; donde haya tristeza, alegría. Oh Maestro, que no busque yo tanto ser consolado como consolar; ser comprendido como comprender; ser amado como amar. Porque dando es como se recibe; perdonando es como se es perdonado; y muriendo es como se resucita a la vida eterna. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Se la conoce como «Oración de San Francisco» porque refleja su espíritu, aunque se publicó por primera vez en Francia en 1912.</p></article>
+            <article class="ro-or" id="tomad-senor"><h3>Tomad, Señor, y recibid</h3>
+                <p>Tomad, Señor, y recibid toda mi libertad, mi memoria, mi entendimiento y toda mi voluntad, todo mi haber y mi poseer. Vos me lo disteis; a Vos, Señor, lo torno. Todo es vuestro: disponed a toda vuestra voluntad. Dadme vuestro amor y gracia, que esta me basta.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es la oración de entrega de San Ignacio de Loyola, del final de sus Ejercicios Espirituales (n. 234).</p></article>
+            <article class="ro-or" id="abandono"><h3>Oración de abandono</h3>
+                <p>Padre mío, me abandono a ti. Haz de mí lo que quieras. Lo que hagas de mí te lo agradezco. Estoy dispuesto a todo, lo acepto todo, con tal que tu voluntad se haga en mí y en todas tus criaturas. No deseo nada más, Dios mío. Pongo mi vida en tus manos. Te la doy, Dios mío, con todo el amor de mi corazón, porque te amo, y porque para mí amarte es darme, entregarme en tus manos sin medida, con infinita confianza, porque tú eres mi Padre.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Es de San Carlos de Foucauld (1858-1916), ermitaño en el desierto del Sahara, canonizado en 2022.</p></article>
+            <article class="ro-or" id="por-la-patria"><h3>Oración por la Patria</h3>
+                <p>Jesucristo, Señor de la historia, te necesitamos. Nos sentimos heridos y agobiados. Precisamos tu alivio y fortaleza. Queremos ser nación, una nación cuya identidad sea la pasión por la verdad y el compromiso por el bien común. Danos la valentía de la libertad de los hijos de Dios para amar a todos sin excluir a nadie, privilegiando a los pobres y perdonando a los que nos ofenden, aborreciendo el odio y construyendo la paz. Concédenos la sabiduría del diálogo y la alegría de la esperanza que no defrauda. Tú nos convocas. Aquí estamos, Señor, cercanos a María, que desde Luján nos dice: ¡Argentina! ¡Canta y camina! Jesucristo, Señor de la historia, te necesitamos. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> La Conferencia Episcopal Argentina la propuso en 2001, en plena crisis del país. Se reza en muchas Misas y celebraciones patrias.</p></article>
+            <article class="ro-or" id="serenidad"><h3>Oración de la serenidad</h3>
+                <p>Señor, concédeme serenidad para aceptar las cosas que no puedo cambiar, valor para cambiar las que sí puedo, y sabiduría para reconocer la diferencia. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Se atribuye al teólogo Reinhold Niebuhr (siglo XX). La rezan cada día los grupos de ayuda para las adicciones en todo el mundo.</p></article>
+            <article class="ro-or" id="jaculatorias"><h3>Jaculatorias (oraciones breves)</h3>
+                <p>Jesús, en vos confío.<br>Señor mío y Dios mío (Juan 20,28).<br>Señor, aumentá nuestra fe (Lucas 17,5).<br>Jesús, Hijo de David, ten compasión de mí (Marcos 10,47).<br>Sagrado Corazón de Jesús, en vos confío.<br>Ven, Espíritu Santo.<br>Jesús, María y José, les doy el corazón y el alma mía.<br>Madre mía, ayudame.<br>Bendito sea Dios.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Son oraciones de una línea para repetir durante el día, en el colectivo, en el trabajo o ante una dificultad. Su nombre viene del latín «iaculum», dardo: son como flechas que llegan directo al cielo.</p></article>
+        </div>
+    </section>
+
+    <!-- ============ SITUACIONES ============ -->
+    <section id="situaciones" aria-labelledby="sitTitulo">
+        <h2 class="sc-titulo" id="sitTitulo">Para la vida de todos los días</h2>
+        <p class="sc-que ro-centro">Oraciones sencillas para momentos concretos. Podés usarlas tal cual o con tus propias palabras: Dios escucha el corazón.</p>
+        <div class="ro-oraciones">
+            <article class="ro-or" id="por-un-enfermo"><h3>Por un enfermo</h3>
+                <p>Señor Jesús, que pasaste haciendo el bien y curando a los enfermos: te presento a (nombre). Dale alivio en el dolor, fuerza en la debilidad y paz en el corazón. Bendecí a los médicos, enfermeros y a quienes lo cuidan. Si es tu voluntad, devolvele la salud; y en todo momento, que se sienta acompañado por tu amor. Amén.</p>
+                <p class="ro-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Si la enfermedad es grave, pedí también la <a href="sacramentos.html#uncion">Unción de los Enfermos</a>.</p></article>
+            <article class="ro-or" id="por-la-familia"><h3>Por la familia</h3>
+                <p>Señor, bendecí nuestra familia. Que en nuestra casa haya amor, paciencia y perdón. Cuidá a los que están lejos, a los abuelos y a los chicos. Que sepamos escucharnos, ayudarnos y rezar juntos. Jesús, María y José, hagan de nuestro hogar un lugar donde Dios se sienta en casa. Amén.</p></article>
+            <article class="ro-or" id="por-el-trabajo"><h3>Por el trabajo</h3>
+                <p>Señor, te ofrezco mi trabajo de cada día. Que lo haga con honestidad y alegría, y que sirva para el bien de mi familia y de los demás. Te pido por los que no tienen trabajo, por los que trabajan en condiciones injustas y por los que buscan su primer empleo. San José obrero y San Cayetano, rueguen por nosotros. Amén.</p></article>
+            <article class="ro-or" id="antes-de-estudiar"><h3>Antes de estudiar o de un examen</h3>
+                <p>Espíritu Santo, iluminá mi mente y ayudame a entender, a recordar y a expresar con claridad lo que aprendí. Dame calma, constancia y honestidad. Que use mis talentos para el bien de los demás. Santo Tomás de Aquino, patrono de los estudiantes, ruega por mí. Amén.</p></article>
+            <article class="ro-or" id="momento-dificil"><h3>En un momento difícil</h3>
+                <p>Señor, no sé qué hacer y tengo miedo. Vos conocés lo que estoy viviendo mejor que yo. No te pido que me quites la cruz, sino que me ayudes a llevarla. Dame tu paz y mostrame el próximo paso. Pongo todo en tus manos. Jesús, en vos confío. Amén.</p></article>
+            <article class="ro-or" id="de-agradecimiento"><h3>Para dar gracias</h3>
+                <p>Gracias, Señor, por la vida, por mi familia y mis amigos, por el pan de cada día y por todo lo bueno que me regalás, aun lo que no sé ver. Gracias por tu perdón y por tu amor que nunca se cansa. Que mi vida entera sea un «gracias» para vos. Amén.</p></article>
+        </div>
+    </section>
+
+    <!-- ============ APRENDER A REZAR ============ -->
+    <section class="sc-sac" id="aprender" aria-labelledby="aprTitulo">
+        <div class="sc-sac-cab">
+            <div class="sc-ico" aria-hidden="true"><i class="fas fa-seedling"></i></div>
+            <div><p class="sc-num">Para crecer en la oración</p><h2 id="aprTitulo">Aprender a rezar</h2></div>
+        </div>
+        <p class="sc-que">«La oración es la elevación del alma a Dios» (San Juan Damasceno). Santa Teresa de Jesús la definía como «tratar de amistad, estando muchas veces a solas con quien sabemos nos ama». No hace falta saber palabras difíciles: rezar es hablar con Dios como un hijo con su Padre.</p>
+        <div class="sc-grid">
+            <div class="sc-caja">
+                <h3><i class="fas fa-shapes" aria-hidden="true"></i> Cinco formas de rezar</h3>
+                <ul class="sc-lista">
+                    <li><strong>Bendición y adoración:</strong> reconocer que Dios es Dios y que todo viene de Él.</li>
+                    <li><strong>Petición:</strong> pedir lo que necesitamos, empezando por el perdón.</li>
+                    <li><strong>Intercesión:</strong> pedir por los demás, como lo hacía Jesús.</li>
+                    <li><strong>Acción de gracias:</strong> agradecer los regalos de cada día.</li>
+                    <li><strong>Alabanza:</strong> alegrarse en Dios simplemente porque es bueno.</li>
+                </ul>
+                <p class="ro-fuente">Catecismo de la Iglesia Católica, n. 2626-2643.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-stairs" aria-hidden="true"></i> Tres maneras de orar</h3>
+                <ul class="sc-lista">
+                    <li><strong>Oración vocal:</strong> con palabras, como el Padre Nuestro o el Rosario. Hasta los santos más grandes rezaban así.</li>
+                    <li><strong>Meditación:</strong> pensar con calma en un texto de la Biblia y preguntarse qué me dice Dios hoy.</li>
+                    <li><strong>Contemplación:</strong> quedarse en silencio ante Dios, mirándolo y dejándose mirar, como ante el Santísimo.</li>
+                </ul>
+                <p class="ro-fuente">Catecismo de la Iglesia Católica, n. 2700-2724.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-book-bible" aria-hidden="true"></i> Rezar con la Biblia</h3>
+                <p>La <a href="glosario/lectio-divina.html" style="color:var(--acento); font-weight:600">lectio divina</a> es una forma antigua de rezar con la Palabra en cuatro pasos:</p>
+                <ol class="sc-lista">
+                    <li><strong>Leer:</strong> ¿qué dice el texto?</li>
+                    <li><strong>Meditar:</strong> ¿qué me dice a mí?</li>
+                    <li><strong>Orar:</strong> ¿qué le respondo a Dios?</li>
+                    <li><strong>Contemplar:</strong> ¿cómo cambia mi vida?</li>
+                </ol>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-clock" aria-hidden="true"></i> Rezar a lo largo del día</h3>
+                <p>La Iglesia reza cada día la <strong>Liturgia de las Horas</strong>: los Laudes por la mañana, las Vísperas por la tarde y las Completas antes de dormir, con salmos y lecturas. Cualquier persona puede sumarse. También podés armar tu propio ritmo: el ofrecimiento al levantarte, el Ángelus al mediodía y el examen a la noche.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Para empezar</h3>
+                <ul class="sc-lista">
+                    <li>Empezá con poco: cinco minutos por día, siempre a la misma hora.</li>
+                    <li>Buscá un lugar tranquilo y dejá el celular lejos.</li>
+                    <li>Decile a Dios lo que te pasa, con tus palabras.</li>
+                    <li>Escuchá: leé un Evangelio corto y quedate en silencio.</li>
+                    <li>Si te distraés, no te preocupes: volvé a empezar con paz.</li>
+                </ul>
+            </div>
         </div>
     </section>
 
@@ -452,6 +647,10 @@
         <details><summary>¿Qué misterios del Rosario se rezan hoy?</summary><p>Los lunes y sábados se rezan los misterios Gozosos; los martes y viernes, los Dolorosos; los miércoles y domingos, los Gloriosos; y los jueves, los Luminosos. Al abrir esta página, el Rosario guiado elige solo los misterios del día.</p></details>
         <details><summary>¿Cómo se reza el Rosario?</summary><p>Se empieza con la señal de la cruz, el Credo, un Padre Nuestro, tres Ave María y un Gloria. Después se rezan cinco decenas: en cada una se anuncia un misterio, se reza un Padre Nuestro, diez Ave María, un Gloria y la jaculatoria «Oh Jesús mío». Se termina con la Salve y la señal de la cruz.</p></details>
         <details><summary>¿Cuánto se tarda en rezar el Rosario?</summary><p>Unos 20 minutos, rezando con calma. Si no tenés tanto tiempo, podés rezar una sola decena: también es una hermosa forma de rezar con María.</p></details>
+        <details><summary>¿Por qué los católicos rezamos a la Virgen y a los santos?</summary><p>No los adoramos: la adoración es solo para Dios. Les pedimos que recen por nosotros, como le pedimos a un amigo o a un familiar que rece por nuestras intenciones. Ellos ya están junto a Dios y forman parte de la misma familia, la «comunión de los santos» que profesamos en el Credo.</p></details>
+        <details><summary>¿Es mejor rezar con oraciones aprendidas o con mis palabras?</summary><p>Las dos formas son buenas y se complementan. Las oraciones de la Iglesia nos enseñan a rezar y nos unen a millones de personas; nuestras propias palabras expresan lo que llevamos en el corazón. Jesús mismo rezaba con los salmos y también hablaba con su Padre con palabras propias.</p></details>
+        <details><summary>¿Cuál es la diferencia entre los dos Credos?</summary><p>El Credo de los Apóstoles es el más breve y antiguo; nació como profesión de fe del Bautismo. El Credo Niceno-Constantinopolitano es más extenso, explica mejor quién es Jesús y el Espíritu Santo, y es el que se reza habitualmente en la Misa de los domingos. Los dos expresan la misma fe.</p></details>
+        <details><summary>No sé rezar, ¿por dónde empiezo?</summary><p>Por algo simple: unos minutos de silencio, la señal de la cruz y decirle a Dios cómo estás. Después, un Padre Nuestro rezado despacio. Mirá la sección <a href="#aprender" style="color:var(--acento); font-weight:600">Aprender a rezar</a>. Y si querés acompañamiento, escribinos: en la Capilla hay espacios de oración como Camino de Vida, los jueves.</p></details>
         <details><summary>¿Se puede rezar sin un rosario en la mano?</summary><p>Sí. El rosario de cuentas ayuda a llevar la cuenta, pero se puede rezar contando con los dedos o con la ayuda de esta página.</p></details>
     </section>
 
