@@ -46,7 +46,6 @@
 
         function ancla(h) { return enInicio ? '#' + h : u('index.html#' + h); }
         var items = [
-            ['fa-solid fa-house', 'Inicio', u('index.html')],
             ['fa-solid fa-church', 'Horarios de Misa', ancla('horarios')],
             ['fa-solid fa-book-open', 'Profundizá', u('profundiza/')],
             ['fa-solid fa-list-check', 'Sacramentos', u('profundiza/sacramentos.html')],
@@ -54,6 +53,7 @@
             ['fa-solid fa-hands-praying', 'Oraciones', u('profundiza/oraciones.html')],
             ['fa-solid fa-star', 'Santoral', u('profundiza/santoral.html')],
             ['fa-solid fa-fire-flame-curved', 'Novenas', u('profundiza/novenas.html')],
+            ['fa-solid fa-music', 'Cancionero', u('profundiza/cancionero.html')],
             ['fa-solid fa-puzzle-piece', 'Juegos', u('profundiza/juegos.html')],
             ['fa-solid fa-book', 'Glosario', u('profundiza/glosario.html')],
             ['fa-solid fa-dove', 'Intenciones', ancla('intenciones')],
