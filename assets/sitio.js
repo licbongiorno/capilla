@@ -98,9 +98,9 @@
         barra.setAttribute('aria-label', 'Navegación principal');
         barra.innerHTML =
             '<a href="' + u('index.html') + '"' + (enInicio ? ' class="activo" aria-current="page"' : '') + '><i class="fas fa-house" aria-hidden="true"></i><span>Inicio</span></a>' +
-            '<a href="' + ancla('horarios') + '"><i class="fas fa-church" aria-hidden="true"></i><span>Misas</span></a>' +
+            '<a href="' + u('profundiza/agenda.html') + '"' + (/\/agenda\.html$/.test(ruta) ? ' class="activo" aria-current="page"' : '') + '><i class="far fa-calendar-days" aria-hidden="true"></i><span>Agenda</span></a>' +
             '<button type="button" class="bnav-menu" aria-haspopup="dialog" aria-controls="bsheet" aria-expanded="false"><span class="bnav-circulo"><i class="fas fa-bars" aria-hidden="true"></i></span><span>Menú</span></button>' +
-            '<a href="' + u('profundiza/') + '"' + (/\/profundiza\//.test(ruta) ? ' class="activo"' : '') + '><i class="fas fa-book-open" aria-hidden="true"></i><span>Profundizá</span></a>' +
+            '<a href="' + u('profundiza/') + '"' + (/\/profundiza\//.test(ruta) && !/\/agenda\.html$/.test(ruta) ? ' class="activo"' : '') + '><i class="fas fa-book-open" aria-hidden="true"></i><span>Profundizá</span></a>' +
             '<button type="button" data-acc="donar" class="bnav-donar"><i class="fas fa-heart" aria-hidden="true"></i><span>Donar</span></button>';
 
         body.appendChild(hoja);
