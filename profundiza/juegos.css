@@ -223,3 +223,73 @@ body.dark-mode .ap-letra { color: #1A1A1A; }
 .pin-color { width: 42px; height: 42px; border-radius: 50%; border: 3px solid rgba(0,0,0,0.15); cursor: pointer; padding: 0; transition: transform 0.15s; }
 .pin-color.activo { transform: scale(1.2); border-color: var(--primario); box-shadow: 0 0 0 3px var(--fondo), 0 0 0 5px var(--acento); }
 .pin-color.goma { background: #fff; color: #888; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+
+/* ============================================
+   Más juegos para chicos: Armá el pesebre, La oveja perdida,
+   La pesca milagrosa, ¿Qué pasó primero?
+   ============================================ */
+/* Armá el pesebre */
+.pes-escena { position: relative; width: 100%; max-width: 520px; aspect-ratio: 4 / 3; margin: 6px auto 12px; border-radius: 18px; overflow: hidden; background: linear-gradient(#1d2b53 0%, #34477a 55%, #5b4a3a 55%); }
+.pes-cielo { position: absolute; inset: 0 0 45% 0; background-image: radial-gradient(1.5px 1.5px at 15% 20%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 35% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 30%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 10%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 55% 25%, #fff 50%, transparent 51%); }
+.pes-techo { position: absolute; left: 14%; right: 14%; top: 22%; height: 16%; background: #7a4a24; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.pes-establo { position: absolute; left: 20%; right: 20%; top: 37%; bottom: 18%; background: #a8713f; border-radius: 4px 4px 0 0; box-shadow: inset 0 0 0 6px #8b5a2b; }
+.pes-suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: #6f8f3a; }
+.pes-cuna { position: absolute; left: 50%; top: 76%; transform: translate(-50%, -50%); font-size: clamp(1.4rem, 6vw, 2.2rem); opacity: 0.8; }
+.pes-fig { position: absolute; transform: translate(-50%, -50%); font-size: clamp(1.9rem, 8.5vw, 3rem); line-height: 1; animation: pesLlega 0.7s cubic-bezier(.2,.8,.3,1.2) both; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.35)); }
+@keyframes pesLlega { from { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.6); } to { transform: translate(-50%, -50%) scale(1); } }
+.pes-escena.lista { box-shadow: 0 0 0 4px #f5c542, 0 0 34px #f5c54299; transition: box-shadow 0.6s; }
+.pes-ayuda { font-weight: 600; color: var(--acento); margin: 4px 0 8px; }
+.pes-figuras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 520px; margin: 0 auto; }
+.pes-boton { background: var(--fondo); border: 3px solid rgba(150,111,63,0.25); border-radius: 16px; padding: 8px 2px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--texto); font-family: 'Fredoka', 'Montserrat', sans-serif; }
+.pes-boton span { font-size: clamp(1.6rem, 7vw, 2.2rem); line-height: 1.1; }
+.pes-boton small { font-size: 0.68rem; line-height: 1.1; }
+.pes-boton:hover:not(:disabled) { border-color: var(--acento); transform: scale(1.05); }
+.pes-boton.usada { opacity: 0.25; cursor: default; }
+@media (max-width: 420px) { .pes-figuras { grid-template-columns: repeat(5, 1fr); gap: 5px; } .pes-boton small { font-size: 0.6rem; } }
+
+/* La oveja perdida */
+.ov-pista { font-size: clamp(1.1rem, 4.5vw, 1.35rem); font-weight: 700; color: var(--primario); min-height: 2.2em; margin: 6px 0 10px; border-radius: 14px; padding: 8px 12px; transition: background 0.3s; }
+.ov-pista.muy { background: #ffd2c2; color: #8a2a10; }
+.ov-pista.cal { background: #ffe8b8; color: #7a4a00; }
+.ov-pista.tib { background: #fff4d6; color: #6b5a20; }
+.ov-pista.fri { background: #d9ecff; color: #1d4f7a; }
+.ov-pista.bien { background: #d6f2d6; color: #1f6b25; }
+.ov-campo { display: grid; gap: 6px; max-width: 460px; margin: 0 auto 10px; background: #8bc34a33; padding: 10px; border-radius: 18px; }
+.ov-arbusto { aspect-ratio: 1; border: none; border-radius: 12px; background: #9ccc6555; font-size: clamp(1.4rem, 8vw, 2.4rem); cursor: pointer; padding: 0; transition: transform 0.15s; }
+.ov-arbusto:hover:not(:disabled) { transform: scale(1.08); }
+.ov-arbusto.vacio { opacity: 0.55; cursor: default; }
+.ov-arbusto.vacio[data-pista="muy"] { background: #ffd2c2; opacity: 1; }
+.ov-arbusto.vacio[data-pista="cal"] { background: #ffe8b8; opacity: 1; }
+.ov-arbusto.vacio[data-pista="tib"] { background: #fff4d6; opacity: 0.9; }
+.ov-arbusto.vacio[data-pista="fri"] { background: #d9ecff; }
+.ov-arbusto.oveja { background: #fff; box-shadow: 0 0 0 4px #4CAF50; animation: chSalto 0.6s ease 2; opacity: 1; }
+
+/* La pesca milagrosa */
+.pm-lago { position: relative; width: 100%; max-width: 560px; height: clamp(300px, 62vw, 380px); margin: 6px auto 10px; border-radius: 20px; overflow: hidden; background: linear-gradient(#bfe6ff 0%, #bfe6ff 16%, #3d8fd1 16%, #1d5f9e 100%); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pm-barca { position: absolute; top: 2%; left: 50%; transform: translateX(-50%); font-size: 2.6rem; }
+.pm-inicio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(255,255,255,0.82); padding: 20px; color: var(--primario); font-size: 1.1rem; z-index: 2; }
+.pm-inicio[hidden] { display: none; }
+.pm-inicio p { margin: 0; }
+.pm-pez { position: absolute; left: 0; border: none; background: none; padding: 6px; font-size: clamp(2.1rem, 9vw, 2.7rem); line-height: 1; cursor: pointer; animation-timing-function: linear; animation-fill-mode: forwards; }
+.pm-pez.izq { animation-name: pmIzq; transform: scaleX(-1); }
+.pm-pez.der { animation-name: pmDer; }
+@keyframes pmIzq { from { left: -14%; } to { left: 104%; } }
+@keyframes pmDer { from { left: 104%; } to { left: -14%; } }
+.pm-pez.atrapado { animation-play-state: paused; font-family: 'Fredoka', sans-serif; font-weight: 700; color: #fff; font-size: 1.6rem; text-shadow: 0 2px 4px rgba(0,0,0,0.4); transform: none; }
+.pm-pez.bota.atrapado { color: #ffb4a8; }
+.pm-ayuda { font-size: 0.95rem; opacity: 0.85; margin: 0 0 6px; }
+
+/* ¿Qué pasó primero? */
+.qp-ref { display: block; font-size: 0.8rem; font-weight: 500; opacity: 0.7; margin-top: 2px; }
+.qp-orden { list-style: none; padding: 0; margin: 14px auto 6px; max-width: 520px; display: grid; gap: 6px; }
+.qp-hueco { display: flex; align-items: center; gap: 10px; min-height: 46px; border: 2px dashed rgba(150,111,63,0.35); border-radius: 14px; padding: 6px 12px; text-align: left; font-size: 1rem; }
+.qp-hueco > span { flex: 0 0 28px; height: 28px; border-radius: 50%; background: rgba(150,111,63,0.18); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--acento); }
+.qp-hueco b { font-size: 1.5rem; }
+.qp-hueco.lleno { border-style: solid; border-color: #4CAF50; background: #4CAF5014; animation: chSalto 0.4s ease; }
+.qp-hueco.lleno > span { background: #4CAF50; color: #fff; }
+.qp-cartas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 520px; margin: 0 auto; }
+.qp-carta { background: var(--fondo); border: 3px solid rgba(150,111,63,0.25); border-radius: 18px; padding: 12px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'Fredoka', 'Montserrat', sans-serif; font-size: 0.98rem; color: var(--texto); line-height: 1.25; }
+.qp-carta .qp-emoji { font-size: clamp(2rem, 9vw, 2.6rem); }
+.qp-carta:hover:not(:disabled) { border-color: var(--acento); transform: scale(1.03); }
+.qp-carta.puesta { opacity: 0.25; cursor: default; }
+body.dark-mode .ov-pista.muy, body.dark-mode .ov-pista.cal, body.dark-mode .ov-pista.tib, body.dark-mode .ov-pista.fri, body.dark-mode .ov-pista.bien { filter: brightness(0.9); }
