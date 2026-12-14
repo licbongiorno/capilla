@@ -348,8 +348,16 @@
         .no-fila label { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--primario); cursor: pointer; min-height: 44px; margin-right: auto; }
         .no-fila input { width: 22px; height: 22px; accent-color: var(--acento); }
         .sc-btn[disabled] { opacity: .45; cursor: not-allowed; }
+        .sc-mas { margin: 0 0 22px; border: 1px solid var(--linea); border-radius: 16px; background: var(--fondo); }
+        .sc-mas > summary { cursor: pointer; list-style: none; padding: 14px 18px; min-height: 48px; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--primario); }
+        .sc-mas > summary::-webkit-details-marker { display: none; }
+        .sc-mas > summary i { color: var(--acento); }
+        .sc-mas > summary::after { content: '+'; margin-left: auto; font-size: 1.5rem; line-height: 1; color: var(--acento); transition: transform 0.3s; }
+        .sc-mas[open] > summary::after { transform: rotate(45deg); }
+        .no-mas { padding: 0 18px 14px 38px; }
+        #como-rezar { margin-top: 40px; }
         .no-cuenta { font-size: .85rem; color: var(--suave); margin: -6px 0 18px; min-height: 1em; }
-        @media (max-width: 760px) { .no-tabs { grid-template-columns: 1fr; } .no-dias { grid-template-columns: repeat(5, 1fr); } .no-fila .sc-btn { flex: 1 1 auto; } }
+        @media (max-width: 760px) { .no-tabs { grid-template-columns: repeat(2, 1fr); gap: 8px; } .no-tabs button { padding: 12px; font-size: .85rem; gap: 8px; } .no-tabs button i { font-size: 1.1rem; width: 20px; } .no-dias { grid-template-columns: repeat(5, 1fr); } .no-fila .sc-btn { flex: 1 1 auto; } }
 
     </style>
     <link rel="stylesheet" href="../assets/sitio.css">
@@ -380,7 +388,7 @@
 <header class="sc-header">
     <p class="sc-eyebrow">Oración</p>
     <h1>Novenas<span>nueve días de oración</span></h1>
-    <p class="sc-intro">Rezá día por día la novena a Santa Ana, nuestra patrona, a la Virgen de Luján y la de Navidad. Si hoy estamos en una novena, se abre sola en el día que corresponde.</p>
+    <p class="sc-intro">Rezá día por día nueve novenas a lo largo del año: a Santa Ana, nuestra patrona, a San José, a la Divina Misericordia, a la Virgen de Luján, al Espíritu Santo, al Sagrado Corazón, a San Cayetano, a la Inmaculada y la de Navidad. Si hoy estamos en una novena, se abre sola en el día que corresponde.</p>
 </header>
 
 <main class="sc-wrap" id="contenido">
@@ -395,6 +403,10 @@
         </div>
         <p class="no-fechas" id="noFechas"></p>
         <p class="sc-que" id="noIntro"></p>
+        <details class="sc-mas" id="noMasBox">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> <span id="noMasTitulo">Conocé más</span></summary>
+            <ul class="sc-lista no-mas" id="noMas"></ul>
+        </details>
 
         <p class="no-label">1 · Oración inicial (todos los días)</p>
         <p class="no-oracion" id="noApertura"></p>
@@ -419,6 +431,45 @@
             <button type="button" class="sc-btn" id="noAnt"><i class="fas fa-arrow-left" aria-hidden="true"></i> Día anterior</button>
             <button type="button" class="sc-btn" id="noSig">Día siguiente <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             <button type="button" class="sc-btn sc-btn-wa" id="noCompartir"><i class="fab fa-whatsapp" aria-hidden="true"></i> Invitar a rezarla</button>
+            <a class="sc-btn" id="noAgendar" href="#" target="_blank" rel="noopener"><i class="far fa-calendar-plus" aria-hidden="true"></i> Agendar los 9 días</a>
+        </div>
+    </section>
+
+    <section class="sc-sac" id="como-rezar" aria-labelledby="comoTitulo">
+        <div class="sc-sac-cab">
+            <div class="sc-ico" aria-hidden="true"><i class="fas fa-hands-praying"></i></div>
+            <div><p class="sc-num">Para rezar mejor</p><h2 id="comoTitulo">Cómo rezar una novena</h2></div>
+        </div>
+        <p class="sc-que">Una novena es un camino de nueve días de oración perseverante. Jesús nos enseñó a rezar con insistencia, como la viuda que no se cansaba de pedir (Lucas 18,1-8), y a confiar en que el Padre sabe darnos lo que necesitamos.</p>
+        <div class="sc-grid">
+            <div class="sc-caja">
+                <h3><i class="fas fa-shoe-prints" aria-hidden="true"></i> Paso a paso</h3>
+                <ol class="sc-lista">
+                    <li>Buscá un <strong>momento y un lugar tranquilos</strong>; si podés, siempre a la misma hora.</li>
+                    <li>Hacé la <strong>señal de la cruz</strong> y presentale a Dios tu intención.</li>
+                    <li>Rezá la <strong>oración inicial</strong>.</li>
+                    <li>Leé la <strong>meditación del día</strong> y quedate unos minutos en silencio.</li>
+                    <li>Hacé la <strong>petición</strong> y sumá tus intenciones personales.</li>
+                    <li>Terminá con la <strong>oración final</strong>.</li>
+                </ol>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Consejos</h3>
+                <ul class="sc-lista">
+                    <li>Escribí tu intención en un papel y dejalo junto a una imagen o una vela.</li>
+                    <li>Rezala en familia: cada día puede leer alguien distinto, incluso los chicos.</li>
+                    <li>Acompañala con un gesto concreto: una visita, una ayuda, una confesión.</li>
+                    <li>Si podés, terminá la novena participando de la Misa del día de la fiesta.</li>
+                </ul>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-circle-question" aria-hidden="true"></i> ¿Por qué nueve días?</h3>
+                <p>Nace de la oración de los Apóstoles, que esperaron unidos a María los días entre la Ascensión y Pentecostés (Hechos 1,14). También se la vincula con los nueve meses que Jesús estuvo en el seno de María. Ya en los primeros siglos, los cristianos rezaban nueve días por sus difuntos.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Lo que una novena no es</h3>
+                <p>No es una fórmula mágica ni una «cadena»: no hay que copiarla, enviarla a nadie ni temer castigos si se interrumpe. Dios no se deja comprar con rezos: escucha a sus hijos con amor de Padre y responde de la manera que más nos conviene.</p>
+            </div>
         </div>
     </section>
 
@@ -427,6 +478,9 @@
         <details><summary>¿Qué es una novena?</summary><p>Es una oración que se reza durante nueve días seguidos, por lo general para prepararse a una fiesta o para pedir una gracia especial. Recuerda los días que los apóstoles pasaron en oración con María, entre la Ascensión de Jesús y la venida del Espíritu Santo en Pentecostés (Hechos 1, 14).</p></details>
         <details><summary>¿Qué pasa si me salteo un día?</summary><p>No pasa nada: no es una fórmula mágica sino un camino de oración. Rezá el día que te faltó y seguí adelante. Lo importante es la constancia y la confianza en Dios.</p></details>
         <details><summary>¿Se puede rezar una novena en cualquier momento del año?</summary><p>Sí. Las fechas indicadas preparan la fiesta de cada una, pero podés rezarlas cuando quieras, por ejemplo para pedir por un enfermo, por tu familia o para agradecer.</p></details>
+        <details><summary>¿Qué pasa si no se cumple lo que pedí?</summary><p>La oración no cambia a Dios: nos cambia a nosotros. A veces Dios responde de una manera distinta de la que esperábamos, o en otro momento. Como Jesús en el huerto, podemos pedir con confianza y decir también: «que no se haga mi voluntad, sino la tuya» (Lucas 22,42).</p></details>
+        <details><summary>¿Puedo rezar una novena por un difunto?</summary><p>Sí. Es una tradición muy antigua rezar durante nueve días por un ser querido que falleció: es el «novenario». Muchas familias lo rezan después del velorio, con el Rosario. <a href="difuntos.html" style="color:var(--acento); font-weight:600">Ver oraciones por los difuntos →</a></p></details>
+        <details><summary>¿Puedo rezar dos novenas al mismo tiempo?</summary><p>Sí. Algunas novenas se superponen en el calendario, como la de la Virgen de Luján y la del Espíritu Santo en algunos años. Podés rezar las dos, o elegir la que más te ayude.</p></details>
         <details><summary>¿Se puede rezar en grupo?</summary><p>¡Claro! Es muy lindo rezarla en familia, con amigos o en la Capilla. Usá el botón «Invitar a rezarla» para compartir el día por WhatsApp.</p></details>
     </section>
     <p class="sc-nota">Las casillas «Recé este día» se guardan solo en este dispositivo. <a href="santa-ana.html" style="color:var(--acento); font-weight:600">Conocé más sobre Santa Ana, nuestra patrona →</a></p>
@@ -536,8 +590,8 @@
     </div>
 </div>
 
-<script src="data-novenas.js"></script>
-<script src="novenas.js"></script>
+<script src="data-novenas.js?v=2"></script>
+<script src="novenas.js?v=2"></script>
 <script src="search-index.js"></script>
 <script src="search-widget.js"></script>
 <script src="/sw-register.js" defer></script>

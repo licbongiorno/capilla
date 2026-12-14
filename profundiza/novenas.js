@@ -9,11 +9,20 @@
     const rango = (x) => { const a = new Date(x.ini), b = new Date(x.ini + 8 * DIA); return (a.getUTCMonth() === b.getUTCMonth() ? 'Del ' + a.getUTCDate() : 'Del ' + fTxt(x.ini)) + ' al ' + fTxt(x.ini + 8 * DIA); };
     const fTxt = (t) => { const d = new Date(t); return d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()]; };
 
+    function pascua(y) {
+        const a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4;
+        const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30;
+        const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+        return Date.UTC(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+    }
+    // Fecha fija [mes, día] o móvil 'pascua+N'
+    const fecha = (f, y) => typeof f === 'string' ? pascua(y) + (+/^pascua([+-]\d+)$/.exec(f)[1]) * DIA : Date.UTC(y, f[0] - 1, f[1]);
+
     // Próxima ventana (este año o el siguiente) de cada novena
     function ventana(n) {
-        let y = anio, ini = Date.UTC(y, n.inicio[0] - 1, n.inicio[1]);
-        if (hoy > ini + 8 * DIA) { y++; ini = Date.UTC(y, n.inicio[0] - 1, n.inicio[1]); }
-        return { y, ini, fiesta: Date.UTC(y, n.fecha[0] - 1, n.fecha[1]) };
+        let y = anio, ini = fecha(n.inicio, y);
+        if (hoy > ini + 8 * DIA) { y++; ini = fecha(n.inicio, y); }
+        return { y, ini, fiesta: fecha(n.fecha, y) };
     }
     const info = NOVENAS.map((n) => Object.assign({ n }, ventana(n)));
     info.forEach((x) => { x.dia = hoy >= x.ini && hoy <= x.ini + 8 * DIA ? Math.round((hoy - x.ini) / DIA) : null; x.falta = Math.round((x.ini - hoy) / DIA); });
@@ -24,9 +33,10 @@
     const guardar = (x, v) => { try { localStorage.setItem(claveHechos(x), JSON.stringify(v)); } catch (e) {} };
 
     // Aviso de la novena en curso o la próxima
-    const enCurso = info.find((x) => x.dia !== null);
+    const enCursoTodas = info.filter((x) => x.dia !== null);
+    const enCurso = enCursoTodas[0];
     const proxima = info.filter((x) => x.dia === null).sort((a, b) => a.falta - b.falta)[0];
-    $('noAviso').innerHTML = enCurso ? '<i class="fas fa-bell" aria-hidden="true"></i> <span>Hoy rezamos el <strong>día ' + (enCurso.dia + 1) + ' de la ' + enCurso.n.nombre + '</strong>.</span>' :
+    $('noAviso').innerHTML = enCurso ? '<i class="fas fa-bell" aria-hidden="true"></i> <span>Hoy rezamos ' + enCursoTodas.map((x) => 'el <strong>día ' + (x.dia + 1) + ' de la ' + x.n.nombre + '</strong>').join(' y ') + '.</span>' :
         '<i class="fas fa-calendar" aria-hidden="true"></i> <span>Próxima: <strong>' + proxima.n.nombre + '</strong>, empieza el ' + fTxt(proxima.ini) + (proxima.falta <= 30 ? ' (faltan ' + proxima.falta + ' días)' : '') + '.</span>';
 
     // Pestañas
@@ -34,7 +44,7 @@
     info.forEach((x, i) => {
         const b = document.createElement('button');
         b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tab-' + x.n.id; b.setAttribute('aria-controls', 'noPanel');
-        b.innerHTML = '<i class="fas ' + x.n.icono + '" aria-hidden="true"></i><span>' + x.n.nombre.replace(/^Novena (a la |a |de )/, '').replace(/^./, (c) => c.toUpperCase()) + '<small>' + rango(x) + '</small></span>';
+        b.innerHTML = '<i class="fas ' + x.n.icono + '" aria-hidden="true"></i><span>' + x.n.nombre.replace(/^Novena (a la |al |a |de )/, '').replace(/^./, (c) => c.toUpperCase()) + '<small>' + rango(x) + '</small></span>';
         b.addEventListener('click', () => { elegir(i, null); history.replaceState(null, '', '#' + x.n.id); });
         b.addEventListener('keydown', (ev) => {
             let j = null;
@@ -55,6 +65,12 @@
         $('noFechas').textContent = (x.dia !== null ? 'En curso · ' : '') + rango(x) + ' de ' + x.y + ' · Fiesta: ' + fTxt(x.fiesta);
         $('noApertura').textContent = n.apertura;
         $('noCierre').textContent = n.cierre;
+        $('noMasTitulo').textContent = 'Conocé más: ' + n.nombre.replace(/^Novena (a la |al |a |de )/, '');
+        $('noMas').innerHTML = (n.mas || []).map((t) => '<li>' + t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '</li>').join('');
+        $('noMasBox').hidden = !(n.mas && n.mas.length);
+        const ymd = (t) => new Date(t).toISOString().slice(0, 10).replace(/-/g, '');
+        $('noAgendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(n.nombre) + '&dates=' + ymd(x.ini) + '/' + ymd(x.ini + 9 * DIA) +
+            '&details=' + encodeURIComponent('Nueve días de oración, preparando: ' + n.fiesta + '. Rezala día por día en https://www.capillasantaana.com.ar/profundiza/novenas.html#' + n.id);
         diaSel = dia !== null ? dia : (x.dia !== null ? x.dia : 0);
         pintarDias(); mostrarDia();
     }
