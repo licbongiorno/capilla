@@ -248,6 +248,18 @@
         .sc-btn-wa { background: #0F7A3F; border-color: #0F7A3F; color: #fff; }
         .sc-btn-wa:hover { background: #0B5E30; }
 
+        .sc-mas { margin-top: 22px; border: 1px solid var(--linea); border-radius: 16px; background: var(--fondo); }
+        .sc-mas > summary { cursor: pointer; list-style: none; padding: 16px 20px; min-height: 52px; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--primario); }
+        .sc-mas > summary::-webkit-details-marker { display: none; }
+        .sc-mas > summary i { color: var(--acento); }
+        .sc-mas > summary::after { content: '+'; margin-left: auto; font-size: 1.5rem; line-height: 1; color: var(--acento); transition: transform 0.3s; }
+        .sc-mas[open] > summary::after { transform: rotate(45deg); }
+        .sc-mas > summary:hover { background: var(--tinte); border-radius: 16px; }
+        .sc-mas-cuerpo { padding: 4px 20px 20px; }
+        .sc-mas .sc-caja { background: var(--blanco); }
+        .sc-cita { margin: 0 0 20px; padding: 4px 0 4px 16px; border-left: 3px solid var(--acento); font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; line-height: 1.5; color: var(--primario); }
+        .sc-cita cite { display: block; margin-top: 6px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-style: normal; color: var(--suave); }
+        .sc-fuente { margin: 16px 0 0; font-size: 0.82rem; color: var(--suave); }
         .sc-faq { max-width: 800px; margin: 60px auto 30px; }
         .sc-faq details { background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; margin-bottom: 12px; padding: 0 22px; }
         .sc-faq summary { cursor: pointer; padding: 18px 0; font-weight: 600; color: var(--primario); list-style-position: outside; }
@@ -310,6 +322,7 @@
     <section aria-labelledby="queTitulo">
         <h2 class="sc-titulo" id="queTitulo">¿Qué estás buscando?</h2>
         <ul class="sc-elegir">
+            <li><a href="#que-es"><i class="fas fa-dove" aria-hidden="true"></i><span>¿Qué es un sacramento?</span></a></li>
             <li><a href="#bautismo"><i class="fas fa-water" aria-hidden="true"></i><span>Bautizar a mi hijo (o bautizarme)</span></a></li>
             <li><a href="#comunion"><i class="fas fa-bread-slice" aria-hidden="true"></i><span>Primera Comunión</span></a></li>
             <li><a href="#confirmacion"><i class="fas fa-fire" aria-hidden="true"></i><span>Confirmarme</span></a></li>
@@ -317,6 +330,59 @@
             <li><a href="#confesion"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>Confesarme</span></a></li>
             <li><a href="#uncion" class="sc-urgente"><i class="fas fa-hand-holding-medical" aria-hidden="true"></i><span>Un enfermo necesita un sacerdote</span></a></li>
         </ul>
+    </section>
+
+    <!-- QUÉ ES UN SACRAMENTO -->
+    <section class="sc-sac" id="que-es" aria-labelledby="t-que-es">
+        <div class="sc-sac-cab"><span class="sc-ico" aria-hidden="true"><i class="fas fa-dove"></i></span><div><p class="sc-num">Para entender</p><h2 id="t-que-es">¿Qué es un sacramento?</h2></div></div>
+        <p class="sc-que">Los sacramentos son <strong>signos eficaces de la gracia</strong>, instituidos por Cristo y confiados a la Iglesia, por los cuales recibimos la vida de Dios (Catecismo 1131). No son solo símbolos: a través de gestos y palabras sencillas, Jesús mismo actúa y nos transforma.</p>
+        <div class="sc-grid">
+            <div class="sc-caja">
+                <h3><i class="fas fa-seedling" aria-hidden="true"></i> Iniciación</h3>
+                <p><strong>Bautismo, Confirmación y Eucaristía.</strong> Son los cimientos de la vida cristiana: nacemos, nos fortalecemos y nos alimentamos como hijos de Dios.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Sanación</h3>
+                <p><strong>Reconciliación y Unción de los Enfermos.</strong> Jesús, médico de las almas y de los cuerpos, nos perdona y nos fortalece en la debilidad.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-people-group" aria-hidden="true"></i> Al servicio de la comunión</h3>
+                <p><strong>Orden Sagrado y Matrimonio.</strong> Consagran a algunos para servir a los demás: como pastores o como esposos y padres de familia.</p>
+            </div>
+        </div>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre los sacramentos</summary>
+            <div class="sc-mas-cuerpo">
+            <blockquote class="sc-cita">«Lo que era visible en nuestro Salvador ha pasado a sus sacramentos»<cite>San León Magno</cite></blockquote>
+            <div class="sc-grid">
+                <div class="sc-caja">
+                    <h3><i class="fas fa-puzzle-piece" aria-hidden="true"></i> Cómo está hecho cada uno</h3>
+                    <ul class="sc-lista">
+                        <li><strong>Un signo visible</strong> (la «materia»): agua, aceite, pan y vino, la imposición de manos.</li>
+                        <li><strong>Unas palabras</strong> (la «forma») que dan sentido al gesto.</li>
+                        <li><strong>Un ministro</strong> que actúa en nombre de Cristo y de la Iglesia.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-bolt" aria-hidden="true"></i> Actúa Cristo</h3>
+                    <p>El sacramento no depende de la santidad del ministro: es Cristo quien bautiza, perdona y consagra. Por eso la Iglesia dice que obran <em>ex opere operato</em>, «por el hecho mismo de realizarse». Sus frutos sí dependen de las disposiciones de quien los recibe.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-stamp" aria-hidden="true"></i> Los que se reciben una sola vez</h3>
+                    <p><strong>Bautismo, Confirmación y Orden Sagrado</strong> imprimen un «carácter»: un sello espiritual que nunca se borra. Por eso no se repiten.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-hands-praying" aria-hidden="true"></i> Sacramentos y sacramentales</h3>
+                    <p>Los <strong>sacramentales</strong> (el agua bendita, las bendiciones de casas y objetos, el rosario, las medallas) no son sacramentos, pero nos preparan para recibir la gracia y santifican la vida diaria.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-landmark" aria-hidden="true"></i> Un poco de historia</h3>
+                    <p>La Iglesia celebró los sacramentos desde sus comienzos. El número de <strong>siete</strong> fue enseñado por los concilios de Lyon (1274) y Florencia (1439) y confirmado por el Concilio de Trento (1547).</p>
+                </div>
+            </div>
+            <p class="sc-fuente"><i class="fas fa-bookmark" aria-hidden="true"></i> Catecismo de la Iglesia Católica, n. 1113-1134 y 1667-1679.</p>
+            </div>
+        </details>
     </section>
 
     <!-- BAUTISMO -->
@@ -348,6 +414,60 @@
                 </ul>
             </div>
         </div>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre el Bautismo</summary>
+            <div class="sc-mas-cuerpo">
+            <blockquote class="sc-cita">«Vayan y hagan que todos los pueblos sean mis discípulos, bautizándolos en el nombre del Padre y del Hijo y del Espíritu Santo»<cite>Mateo 28,19</cite></blockquote>
+            <div class="sc-grid">
+                <div class="sc-caja">
+                    <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Qué significa</h3>
+                    <p>La palabra viene del griego <em>baptízein</em>: «sumergir». Sumergirse en el agua simboliza morir al pecado con Cristo y resucitar con Él a una vida nueva (Romanos 6,3-4). Por eso se lo llama también «baño de regeneración» e «iluminación».</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-droplet" aria-hidden="true"></i> Signos y rito</h3>
+                    <ul class="sc-lista">
+                        <li><strong>El agua</strong>, por inmersión o derramándola tres veces sobre la cabeza.</li>
+                        <li><strong>Las palabras:</strong> «N., yo te bautizo en el nombre del Padre y del Hijo y del Espíritu Santo».</li>
+                        <li>La señal de la cruz en la frente y la unción con el <strong>óleo de los catecúmenos</strong>.</li>
+                        <li>La unción con el <strong>santo crisma</strong>: quedamos ungidos como Cristo, sacerdote, profeta y rey.</li>
+                        <li>La <strong>vestidura blanca</strong> (revestidos de Cristo) y la <strong>vela</strong> encendida en el cirio pascual (Cristo, luz del mundo).</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-user-tie" aria-hidden="true"></i> Quién bautiza</h3>
+                    <p>Habitualmente el obispo, el sacerdote o el diácono. <strong>En caso de necesidad</strong> (peligro de muerte), cualquier persona puede bautizar, incluso alguien no bautizado, si tiene la intención de hacer lo que hace la Iglesia: derramando agua sobre la cabeza y diciendo las palabras del rito (Catecismo 1256).</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-gift" aria-hidden="true"></i> Qué obra en nosotros</h3>
+                    <ul class="sc-lista">
+                        <li>Perdona el pecado original y todos los pecados.</li>
+                        <li>Nos hace <strong>hijos de Dios</strong> y templos del Espíritu Santo.</li>
+                        <li>Nos incorpora a la <strong>Iglesia</strong>, el Cuerpo de Cristo.</li>
+                        <li>Imprime un <strong>sello espiritual imborrable</strong> (el «carácter»): por eso no se repite nunca.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-circle-question" aria-hidden="true"></i> Bueno saber</h3>
+                    <ul class="sc-lista">
+                        <li>La Iglesia bautiza a los niños desde los primeros siglos: la fe es un regalo que no hay que «ganarse». Pide a los padres que lo hagan en las primeras semanas de vida (can. 867).</li>
+                        <li>Se recomienda dar un nombre con sentido cristiano, como el de un santo que sea modelo e intercesor (can. 855).</li>
+                        <li>Quien muere por la fe sin bautizarse recibe el «bautismo de sangre»; quien lo deseaba sinceramente, el «bautismo de deseo» (Catecismo 1258-1259).</li>
+                        <li>El Papa Francisco invita a recordar y festejar la <strong>fecha de nuestro bautismo</strong>, nuestro cumpleaños como hijos de Dios.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-bible" aria-hidden="true"></i> Para leer y rezar</h3>
+                    <ul class="sc-lista">
+                        <li>El Bautismo de Jesús: Mateo 3,13-17.</li>
+                        <li>Nacer del agua y del Espíritu: Juan 3,1-8.</li>
+                        <li>Pentecostés y los primeros bautismos: Hechos 2,37-41.</li>
+                        <li>El eunuco etíope: Hechos 8,26-39.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="sc-fuente"><i class="fas fa-bookmark" aria-hidden="true"></i> Catecismo de la Iglesia Católica, n. 1213-1284. Código de Derecho Canónico, cánones 849-878.</p>
+            </div>
+        </details>
         <div class="sc-acciones">
             <a class="sc-btn sc-btn-wa" data-wa="Hola Paola! Quisiera consultar por el Bautismo de mi hijo/a. ¿Qué fechas hay y qué necesito?" href="https://wa.me/5493517023789" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar fechas</a>
             <a class="sc-btn" href="vivirliturgia.html"><i class="fas fa-book-open" aria-hidden="true"></i> Profundizar en el Bautismo</a>
@@ -377,6 +497,65 @@
                 <p>Antes de la Primera Comunión los chicos hacen su primera Confesión. La catequesis no es una «materia»: es un camino para conocer a Jesús en familia.</p>
             </div>
         </div>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre la Eucaristía</summary>
+            <div class="sc-mas-cuerpo">
+            <blockquote class="sc-cita">«Yo soy el pan vivo bajado del cielo. El que coma de este pan vivirá eternamente»<cite>Juan 6,51</cite></blockquote>
+            <div class="sc-grid">
+                <div class="sc-caja">
+                    <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Qué significa</h3>
+                    <p><em>Eucaristía</em> viene del griego y significa «acción de gracias». Jesús la instituyó en la Última Cena: «Esto es mi Cuerpo... esta es mi Sangre... hagan esto en memoria mía» (Lucas 22,19-20). Es memorial de su muerte y resurrección, sacrificio y banquete. También se la llama Santa Misa, Cena del Señor, Fracción del Pan y Santísimo Sacramento.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-wheat-awn" aria-hidden="true"></i> Signos y presencia real</h3>
+                    <ul class="sc-lista">
+                        <li><strong>El pan</strong> de trigo (en el rito latino, sin levadura) y <strong>el vino</strong> de uva.</li>
+                        <li>Por las palabras de la consagración y la acción del Espíritu Santo, el pan y el vino se convierten en el <strong>Cuerpo y la Sangre de Cristo</strong>. La Iglesia llama a esto <em>transubstanciación</em>.</li>
+                        <li>Jesús está presente entero, Cuerpo, Sangre, alma y divinidad, en cada parte de la Hostia y del Cáliz.</li>
+                        <li>Solo un sacerdote puede consagrar. Los ministros extraordinarios pueden ayudar a distribuir la Comunión.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-list-check" aria-hidden="true"></i> Para comulgar</h3>
+                    <ul class="sc-lista">
+                        <li>Estar en <strong>gracia de Dios</strong>: si hay un pecado grave, primero hay que confesarse.</li>
+                        <li>Guardar el <strong>ayuno eucarístico</strong> de una hora antes de comulgar. El agua y los remedios no lo rompen; los enfermos y los mayores están dispensados (can. 919).</li>
+                        <li>Se puede recibir en la boca o en la mano, respondiendo <strong>«Amén»</strong> («así es, creo»).</li>
+                        <li>Se puede comulgar una segunda vez en el mismo día, si es participando de otra Misa (can. 917).</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-gift" aria-hidden="true"></i> Qué obra en nosotros</h3>
+                    <ul class="sc-lista">
+                        <li>Nos une íntimamente a <strong>Cristo</strong> y nos alimenta como el pan al cuerpo.</li>
+                        <li>Perdona los pecados veniales y nos fortalece contra el pecado grave.</li>
+                        <li>Hace la <strong>unidad de la Iglesia</strong>: un solo pan, un solo cuerpo (1 Corintios 10,17).</li>
+                        <li>Nos compromete con los <strong>pobres</strong>, en quienes reconocemos a Cristo.</li>
+                        <li>Es anticipo de la <strong>vida eterna</strong>.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-church" aria-hidden="true"></i> Bueno saber</h3>
+                    <ul class="sc-lista">
+                        <li>El Concilio Vaticano II la llama «fuente y cumbre de toda la vida cristiana» (Lumen gentium 11).</li>
+                        <li>Los católicos participamos de la Misa todos los domingos y fiestas de precepto, y comulgamos al menos una vez al año, en Pascua.</li>
+                        <li>Después de la Misa, Jesús queda en el <strong>sagrario</strong>; la lámpara encendida avisa de su presencia. Visitarlo y adorarlo es una hermosa costumbre.</li>
+                        <li>La fiesta de <strong>Corpus Christi</strong> celebra especialmente este sacramento.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-bible" aria-hidden="true"></i> Para leer y rezar</h3>
+                    <ul class="sc-lista">
+                        <li>La multiplicación de los panes: Juan 6,1-15.</li>
+                        <li>El discurso del Pan de Vida: Juan 6,22-69.</li>
+                        <li>La Última Cena: Lucas 22,14-20 y 1 Corintios 11,23-26.</li>
+                        <li>Los discípulos de Emaús: Lucas 24,13-35.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="sc-fuente"><i class="fas fa-bookmark" aria-hidden="true"></i> Catecismo de la Iglesia Católica, n. 1322-1419. Código de Derecho Canónico, cánones 897-958.</p>
+            </div>
+        </details>
         <div class="sc-acciones">
             <a class="sc-btn sc-btn-wa" data-wa="Hola Paola! Quisiera inscribir a mi hijo/a en la catequesis de Primera Comunión. ¿Cómo hago?" href="https://wa.me/5493517023789" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar inscripción</a>
             <a class="sc-btn" href="comunion.html"><i class="fas fa-layer-group" aria-hidden="true"></i> Mazo «Pan de Vida»</a>
@@ -406,6 +585,51 @@
                 <p>Uno solo, con los mismos requisitos que para el Bautismo. La Iglesia recomienda que sea el mismo padrino del Bautismo (can. 893).</p>
             </div>
         </div>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre la Confirmación</summary>
+            <div class="sc-mas-cuerpo">
+            <blockquote class="sc-cita">«Recibirán la fuerza del Espíritu Santo que descenderá sobre ustedes, y serán mis testigos»<cite>Hechos 1,8</cite></blockquote>
+            <div class="sc-grid">
+                <div class="sc-caja">
+                    <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Qué significa</h3>
+                    <p>Confirmar es «afirmar, fortalecer». Es el Pentecostés personal de cada cristiano: el mismo Espíritu que bajó sobre los Apóstoles (Hechos 2) viene sobre nosotros. Ya en los Hechos, Pedro y Juan imponían las manos a los bautizados para que recibieran el Espíritu Santo (Hechos 8,14-17).</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-hand-sparkles" aria-hidden="true"></i> Signos y rito</h3>
+                    <ul class="sc-lista">
+                        <li>La <strong>imposición de manos</strong> del obispo, que invoca al Espíritu Santo.</li>
+                        <li>La <strong>unción con el santo crisma</strong> en la frente, haciendo la señal de la cruz.</li>
+                        <li>Las palabras: «N., recibe por esta señal el don del Espíritu Santo». El confirmando responde «Amén».</li>
+                        <li>El saludo de paz con el obispo.</li>
+                        <li>El crisma es aceite de oliva con perfume, consagrado por el obispo en la Misa Crismal. «Cristo» significa justamente «Ungido».</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-user-tie" aria-hidden="true"></i> Quién confirma</h3>
+                    <p>El ministro ordinario es el <strong>obispo</strong>, sucesor de los Apóstoles, signo de la unión con toda la Iglesia. Puede delegar en un sacerdote, y en peligro de muerte cualquier sacerdote puede confirmar. Antes de recibirla conviene <strong>confesarse</strong>, para recibir el Espíritu con el corazón limpio.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-dove" aria-hidden="true"></i> Los 7 dones del Espíritu</h3>
+                    <p>Según Isaías 11,2: <strong>sabiduría, entendimiento, consejo, fortaleza, ciencia, piedad y temor de Dios</strong>. No son premios: son disposiciones que nos hacen dóciles a la voz de Dios.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-seedling" aria-hidden="true"></i> Los 12 frutos del Espíritu</h3>
+                    <p>Según la tradición de la Iglesia (Gálatas 5,22-23; Catecismo 1832): <strong>caridad, gozo, paz, paciencia, longanimidad, bondad, benignidad, mansedumbre, fidelidad, modestia, continencia y castidad</strong>. Se notan en la vida de quien se deja guiar por el Espíritu.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-gift" aria-hidden="true"></i> Qué obra en nosotros</h3>
+                    <ul class="sc-lista">
+                        <li>Aumenta y profundiza la <strong>gracia del Bautismo</strong>.</li>
+                        <li>Nos une más firmemente a Cristo y a la Iglesia.</li>
+                        <li>Nos da una fuerza especial para <strong>dar testimonio</strong> de la fe con palabras y obras.</li>
+                        <li>Imprime un <strong>carácter</strong> imborrable: se recibe una sola vez.</li>
+                        <li>En las Iglesias orientales se da junto con el Bautismo, incluso a los bebés.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="sc-fuente"><i class="fas fa-bookmark" aria-hidden="true"></i> Catecismo de la Iglesia Católica, n. 1285-1321. Código de Derecho Canónico, cánones 879-896.</p>
+            </div>
+        </details>
         <div class="sc-acciones">
             <a class="sc-btn sc-btn-wa" data-wa="Hola Paola! Quisiera consultar por la preparación para la Confirmación." href="https://wa.me/5493517023789" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar</a>
             <a class="sc-btn" href="confirmacion.html"><i class="fas fa-layer-group" aria-hidden="true"></i> Mazo «Testigos»</a>
@@ -438,6 +662,60 @@
                 <p>Si alguno no está confirmado, se puede preparar para la Confirmación antes del casamiento. Si alguno tuvo un matrimonio anterior, o no es católico, contalo en la primera consulta: el sacerdote te va a orientar.</p>
             </div>
         </div>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre el Matrimonio</summary>
+            <div class="sc-mas-cuerpo">
+            <blockquote class="sc-cita">«Lo que Dios ha unido, que no lo separe el hombre»<cite>Mateo 19,6</cite></blockquote>
+            <div class="sc-grid">
+                <div class="sc-caja">
+                    <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Qué significa</h3>
+                    <p>Desde el principio, Dios creó al varón y a la mujer para que «sean una sola carne» (Génesis 2,24). Jesús hizo de esta alianza un sacramento: el amor de los esposos es signo del amor de Cristo por su Iglesia (Efesios 5,25-32). Comenzó su vida pública haciendo un milagro en unas bodas, en Caná (Juan 2,1-11).</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-ring" aria-hidden="true"></i> Signos y rito</h3>
+                    <ul class="sc-lista">
+                        <li>El corazón del rito es el <strong>consentimiento</strong>: los novios se dicen «sí» libremente, ante Dios y la comunidad.</li>
+                        <li>Antes, el sacerdote les pregunta si vienen libremente, si se comprometen a la fidelidad y si están dispuestos a recibir los hijos.</li>
+                        <li>La <strong>bendición y entrega de los anillos</strong>, signo de amor y fidelidad.</li>
+                        <li>Las <strong>arras</strong> (13 monedas), tradición hispana que simboliza los bienes compartidos.</li>
+                        <li>La <strong>bendición nupcial</strong> sobre los esposos.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-user-group" aria-hidden="true"></i> Quiénes son los ministros</h3>
+                    <p>A diferencia de los otros sacramentos, los <strong>ministros son los propios novios</strong>, que se dan mutuamente el sacramento. El sacerdote o el diácono recibe el consentimiento en nombre de la Iglesia, junto con <strong>dos testigos</strong>. El consentimiento tiene que ser libre, sin presiones ni condiciones.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-infinity" aria-hidden="true"></i> Propiedades y fines</h3>
+                    <ul class="sc-lista">
+                        <li><strong>Unidad:</strong> es la unión de un solo varón con una sola mujer.</li>
+                        <li><strong>Indisolubilidad:</strong> es para toda la vida.</li>
+                        <li><strong>Fidelidad</strong> y <strong>apertura a la vida</strong>.</li>
+                        <li>Sus fines son el <strong>bien de los esposos</strong> y la <strong>generación y educación de los hijos</strong> (can. 1055-1056).</li>
+                        <li>La familia es una <strong>«iglesia doméstica»</strong>, donde se aprende a rezar y a amar.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-circle-question" aria-hidden="true"></i> Situaciones especiales</h3>
+                    <ul class="sc-lista">
+                        <li><strong>Novio o novia no católico:</strong> se puede, con un permiso o dispensa del obispo, que se tramita en la parroquia.</li>
+                        <li><strong>Matrimonio anterior:</strong> la Iglesia no «anula» un matrimonio válido, pero puede declarar que nunca existió, si hubo un defecto grave desde el inicio. El proceso de <strong>nulidad</strong> fue simplificado por el Papa Francisco en 2015.</li>
+                        <li>Las personas separadas o vueltas a casar no están excomulgadas: siguen siendo parte de la Iglesia y merecen acompañamiento (Amoris laetitia).</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-bible" aria-hidden="true"></i> Para leer y rezar</h3>
+                    <ul class="sc-lista">
+                        <li>La creación del varón y la mujer: Génesis 2,18-24.</li>
+                        <li>Las bodas de Caná: Juan 2,1-11.</li>
+                        <li>El himno al amor: 1 Corintios 13,1-13.</li>
+                        <li>El amor de Cristo y la Iglesia: Efesios 5,21-33.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="sc-fuente"><i class="fas fa-bookmark" aria-hidden="true"></i> Catecismo de la Iglesia Católica, n. 1601-1666. Código de Derecho Canónico, cánones 1055-1165.</p>
+            </div>
+        </details>
         <div class="sc-acciones">
             <a class="sc-btn sc-btn-wa" data-wa="Hola Paola! Nos queremos casar por Iglesia en la Capilla. ¿Qué pasos tenemos que seguir?" href="https://wa.me/5493517023789" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Empezar los trámites</a>
             <a class="sc-btn" href="matrimonio.html"><i class="fas fa-layer-group" aria-hidden="true"></i> Mazo «Vínculo Sagrado»</a>
@@ -474,6 +752,59 @@
                 <p class="sc-oracion">«Dios mío, me arrepiento de todo corazón de haberte ofendido, porque sos infinitamente bueno. Propongo firmemente, con la ayuda de tu gracia, no volver a pecar y evitar las ocasiones de pecado. Amén.»</p>
             </div>
         </div>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre la Reconciliación</summary>
+            <div class="sc-mas-cuerpo">
+            <blockquote class="sc-cita">«A quienes les perdonen los pecados, les quedarán perdonados»<cite>Juan 20,23</cite></blockquote>
+            <div class="sc-grid">
+                <div class="sc-caja">
+                    <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Qué significa</h3>
+                    <p>Tiene muchos nombres: sacramento de la <strong>conversión</strong>, de la <strong>penitencia</strong>, de la <strong>confesión</strong>, del <strong>perdón</strong> y de la <strong>reconciliación</strong>. Jesús resucitado se lo confió a los Apóstoles soplando sobre ellos el Espíritu Santo (Juan 20,22-23). Es el sacramento del hijo pródigo, que vuelve a casa y encuentra los brazos abiertos del Padre (Lucas 15,11-32).</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-shoe-prints" aria-hidden="true"></i> Los actos del sacramento</h3>
+                    <ul class="sc-lista">
+                        <li><strong>Contrición:</strong> dolor por haber ofendido a Dios. Si nace del amor a Dios es «perfecta»; si nace del temor a las consecuencias es «imperfecta» o «atrición», y también basta para confesarse.</li>
+                        <li><strong>Confesión</strong> de los pecados al sacerdote.</li>
+                        <li><strong>Satisfacción:</strong> cumplir la penitencia para reparar el daño.</li>
+                        <li><strong>Absolución:</strong> «Yo te absuelvo de tus pecados en el nombre del Padre y del Hijo y del Espíritu Santo».</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-lock" aria-hidden="true"></i> El secreto de confesión</h3>
+                    <p>El sacerdote está obligado al <strong>sigilo sacramental</strong>: no puede revelar nada de lo que escucha, nunca y bajo ninguna circunstancia, ni siquiera a costa de su propia vida (can. 983; Catecismo 1467). Podés hablar con total confianza.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-scale-balanced" aria-hidden="true"></i> Pecado grave y pecado leve</h3>
+                    <ul class="sc-lista">
+                        <li>Un pecado es <strong>grave (mortal)</strong> cuando se trata de una materia grave, se comete con pleno conocimiento y con consentimiento deliberado (Catecismo 1857).</li>
+                        <li>Los pecados graves hay que confesarlos <strong>al menos una vez al año</strong> (can. 989), y antes de comulgar.</li>
+                        <li>Los <strong>veniales</strong> se perdonan también en la Misa y con obras de caridad, pero confesarlos ayuda mucho a crecer.</li>
+                        <li>Si olvidás un pecado sin querer, igual queda perdonado; podés mencionarlo la próxima vez.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-gift" aria-hidden="true"></i> Qué obra en nosotros</h3>
+                    <ul class="sc-lista">
+                        <li>Nos <strong>reconcilia con Dios</strong> y nos devuelve su gracia.</li>
+                        <li>Nos <strong>reconcilia con la Iglesia</strong>, herida por nuestro pecado.</li>
+                        <li>Nos da <strong>paz y serenidad</strong> de conciencia y consuelo espiritual.</li>
+                        <li>Nos da <strong>fuerza</strong> para el combate cristiano.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-bible" aria-hidden="true"></i> Para leer y rezar</h3>
+                    <ul class="sc-lista">
+                        <li>El hijo pródigo: Lucas 15,11-32.</li>
+                        <li>Zaqueo: Lucas 19,1-10.</li>
+                        <li>La mujer perdonada: Juan 8,1-11.</li>
+                        <li>El salmo del arrepentimiento: Salmo 51 (50).</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="sc-fuente"><i class="fas fa-bookmark" aria-hidden="true"></i> Catecismo de la Iglesia Católica, n. 1422-1498. Código de Derecho Canónico, cánones 959-997.</p>
+            </div>
+        </details>
         <div class="sc-acciones">
             <a class="sc-btn sc-btn-wa" data-wa="Hola Paola! Me gustaría confesarme. ¿Cuándo puedo hacerlo?" href="https://wa.me/5493517023789" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> ¿Cuándo puedo confesarme?</a>
             <a class="sc-btn" href="ejercicios.html"><i class="fas fa-dove" aria-hidden="true"></i> Examen ignaciano guiado</a>
@@ -503,6 +834,61 @@
                 <p>Si alguien de tu familia no puede venir a Misa por salud o por edad, avisanos: también se le puede llevar la Comunión a su casa.</p>
             </div>
         </div>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre la Unción de los Enfermos</summary>
+            <div class="sc-mas-cuerpo">
+            <blockquote class="sc-cita">«¿Hay alguno enfermo entre ustedes? Llame a los presbíteros de la Iglesia, para que oren por él y lo unjan con óleo en el nombre del Señor»<cite>Santiago 5,14</cite></blockquote>
+            <div class="sc-grid">
+                <div class="sc-caja">
+                    <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Qué significa</h3>
+                    <p>Jesús se acercó siempre a los enfermos, y envió a sus discípulos a ungirlos con aceite y curarlos (Marcos 6,13). Antes se la llamaba «Extremaunción», porque se reservaba al final de la vida; el Concilio Vaticano II recuperó su nombre de <strong>Unción de los Enfermos</strong>, para que se pida a tiempo (Sacrosanctum Concilium 73).</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-hand-holding-droplet" aria-hidden="true"></i> Signos y rito</h3>
+                    <ul class="sc-lista">
+                        <li>La <strong>imposición de manos</strong> del sacerdote, en silencio.</li>
+                        <li>La <strong>unción con el óleo de los enfermos</strong> (bendecido por el obispo en la Misa Crismal) en la frente y en las manos.</li>
+                        <li>Las palabras: «Por esta santa unción y por su bondadosa misericordia, te ayude el Señor con la gracia del Espíritu Santo. Para que, libre de tus pecados, te conceda la salvación y te conforte en tu enfermedad».</li>
+                        <li>Solo un <strong>sacerdote</strong> (presbítero u obispo) puede darla.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-user-group" aria-hidden="true"></i> Quién puede recibirla</h3>
+                    <ul class="sc-lista">
+                        <li>Quien empieza a estar en peligro por una <strong>enfermedad grave</strong>.</li>
+                        <li>Quien va a ser <strong>operado</strong> de algo serio.</li>
+                        <li>Las <strong>personas mayores</strong> debilitadas por la edad.</li>
+                        <li>Se puede recibir otra vez si la enfermedad se agrava o aparece una nueva.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-gift" aria-hidden="true"></i> Qué obra en nosotros</h3>
+                    <ul class="sc-lista">
+                        <li>Une al enfermo a la <strong>Pasión de Cristo</strong>, dando sentido a su sufrimiento.</li>
+                        <li>Da <strong>consuelo, paz y ánimo</strong> para atravesar la enfermedad.</li>
+                        <li><strong>Perdona los pecados</strong>, si el enfermo no pudo confesarse.</li>
+                        <li>Puede devolver la <strong>salud</strong>, si conviene para su salvación.</li>
+                        <li>Prepara para el paso a la vida eterna.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-bread-slice" aria-hidden="true"></i> El Viático</h3>
+                    <p>Cuando alguien está por partir de este mundo, la Iglesia le ofrece además la Comunión como <strong>Viático</strong>: el «alimento para el camino» hacia el Padre (Catecismo 1524). Confesión, Unción y Viático forman los últimos sacramentos.</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-bible" aria-hidden="true"></i> Para leer y rezar</h3>
+                    <ul class="sc-lista">
+                        <li>La curación del paralítico: Marcos 2,1-12.</li>
+                        <li>La misión de los Doce: Marcos 6,7-13.</li>
+                        <li>La oración por los enfermos: Santiago 5,13-16.</li>
+                        <li>«Vengan a mí los que están cansados»: Mateo 11,28-30.</li>
+                        <li>El 11 de febrero, Nuestra Señora de Lourdes, es la Jornada Mundial del Enfermo.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="sc-fuente"><i class="fas fa-bookmark" aria-hidden="true"></i> Catecismo de la Iglesia Católica, n. 1499-1532. Código de Derecho Canónico, cánones 998-1007.</p>
+            </div>
+        </details>
         <div class="sc-acciones">
             <a class="sc-btn sc-btn-wa" data-wa="Hola Paola! Necesito un sacerdote para un enfermo. Nombre: … Dirección: … Teléfono: …" href="https://wa.me/5493517023789" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir un sacerdote</a>
         </div>
@@ -512,6 +898,58 @@
     <section class="sc-sac" id="vocacion" aria-labelledby="t-vocacion">
         <div class="sc-sac-cab"><span class="sc-ico" aria-hidden="true"><i class="fas fa-cross"></i></span><div><p class="sc-num">Sacramento al servicio de la comunión</p><h2 id="t-vocacion">Orden Sagrado y vocación</h2></div></div>
         <p class="sc-que">Por el Orden Sagrado, algunos varones son consagrados como diáconos, sacerdotes u obispos para servir al Pueblo de Dios. Si sentís una inquietud por el sacerdocio o la vida consagrada, no la guardes: hablarlo es el primer paso.</p>
+        <details class="sc-mas">
+            <summary><i class="fas fa-book-open" aria-hidden="true"></i> Conocé más sobre el Orden Sagrado</summary>
+            <div class="sc-mas-cuerpo">
+            <blockquote class="sc-cita">«La cosecha es abundante, pero los trabajadores son pocos. Rueguen al dueño de los sembrados que envíe trabajadores para su cosecha»<cite>Mateo 9,37-38</cite></blockquote>
+            <div class="sc-grid">
+                <div class="sc-caja">
+                    <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Qué significa</h3>
+                    <p>Por este sacramento, la misión que Cristo confió a sus Apóstoles sigue viva en la Iglesia hasta el fin de los tiempos. Quien lo recibe es configurado con Cristo, Cabeza y Pastor, para servir al Pueblo de Dios enseñando, santificando y guiando. Jesús lo instituyó en la Última Cena: «Hagan esto en memoria mía».</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-layer-group" aria-hidden="true"></i> Tres grados</h3>
+                    <ul class="sc-lista">
+                        <li><strong>Obispo:</strong> recibe la plenitud del sacramento; es sucesor de los Apóstoles y guía una diócesis.</li>
+                        <li><strong>Presbítero (sacerdote):</strong> colaborador del obispo; celebra la Eucaristía, perdona los pecados y acompaña a una comunidad.</li>
+                        <li><strong>Diácono:</strong> ordenado para el servicio de la Palabra, la liturgia y la caridad. Puede bautizar, asistir a matrimonios y presidir exequias. Los <strong>diáconos permanentes</strong> pueden ser varones casados.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-hands" aria-hidden="true"></i> Signos y rito</h3>
+                    <ul class="sc-lista">
+                        <li>La <strong>imposición de manos</strong> del obispo en silencio.</li>
+                        <li>La <strong>oración consecratoria</strong>, que pide el don del Espíritu Santo.</li>
+                        <li>Ritos que la explican: unción con crisma de las manos del sacerdote, entrega del pan y del vino o del Evangelio, y el abrazo de paz.</li>
+                        <li>Solo un obispo puede ordenar. Imprime <strong>carácter</strong>: no se repite.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-route" aria-hidden="true"></i> El camino al sacerdocio</h3>
+                    <ul class="sc-lista">
+                        <li>Un tiempo de <strong>discernimiento</strong> acompañado por un sacerdote.</li>
+                        <li>El <strong>seminario</strong>: un año propedéutico y luego estudios de filosofía y teología, en total unos siete u ocho años.</li>
+                        <li>Durante el camino se reciben los ministerios de lector y acólito, luego el <strong>diaconado</strong> y finalmente el <strong>presbiterado</strong>.</li>
+                        <li>En la Iglesia latina, los sacerdotes y obispos viven el <strong>celibato</strong>, como entrega total a Dios y a su pueblo.</li>
+                    </ul>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-heart" aria-hidden="true"></i> La vida consagrada</h3>
+                    <p>Además del sacerdocio, Dios llama a varones y mujeres a la <strong>vida consagrada</strong> (religiosos, religiosas, monjas, consagrados laicos), con votos de pobreza, castidad y obediencia. No es un sacramento, pero es un don precioso para la Iglesia. Toda vocación empieza con una pregunta: «Señor, ¿qué querés de mí?».</p>
+                </div>
+                <div class="sc-caja">
+                    <h3><i class="fas fa-bible" aria-hidden="true"></i> Para leer y rezar</h3>
+                    <ul class="sc-lista">
+                        <li>El llamado de los primeros discípulos: Marcos 1,16-20.</li>
+                        <li>El llamado de Samuel: 1 Samuel 3,1-10.</li>
+                        <li>El Buen Pastor: Juan 10,1-18.</li>
+                        <li>El 4.º domingo de Pascua es la Jornada Mundial de Oración por las Vocaciones; el 4 de agosto, el Santo Cura de Ars, patrono de los párrocos.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="sc-fuente"><i class="fas fa-bookmark" aria-hidden="true"></i> Catecismo de la Iglesia Católica, n. 1536-1600. Código de Derecho Canónico, cánones 1008-1054.</p>
+            </div>
+        </details>
         <div class="sc-acciones">
             <a class="sc-btn sc-btn-wa" data-wa="Hola Paola! Me gustaría hablar con un sacerdote sobre una inquietud vocacional." href="https://wa.me/5493517023789" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Quiero hablarlo con alguien</a>
         </div>
@@ -524,6 +962,10 @@
         <details><summary>No estoy casado por Iglesia, ¿puedo bautizar a mi hijo?</summary><p>Sí. Tu hijo puede ser bautizado; lo que se pide es el compromiso de educarlo en la fe. Si querés, también podemos acompañarlos a ustedes a regularizar su situación.</p></details>
         <details><summary>Soy adulto y no hice la Comunión o la Confirmación, ¿es tarde?</summary><p>¡Nunca es tarde! Hay catequesis para adultos, con encuentros pensados para quienes trabajan o tienen familia.</p></details>
         <details><summary>¿Puedo elegir de padrino a alguien que no está confirmado?</summary><p>Para ser padrino hay que estar confirmado. Si la persona que elegiste no lo está, puede prepararse para confirmarse. Consultanos y vemos juntos cómo hacerlo.</p></details>
+        <details><summary>Un bebé o una persona está en peligro de muerte y no llega el sacerdote, ¿qué hago?</summary><p>Cualquier persona puede bautizar en caso de necesidad. Derramá agua natural sobre su cabeza diciendo: «N., yo te bautizo en el nombre del Padre y del Hijo y del Espíritu Santo». Después avisá a la Capilla para registrarlo y completar los ritos si la persona sobrevive.</p></details>
+        <details><summary>¿Puedo comulgar si no me confesé?</summary><p>Si no tenés conciencia de un pecado grave, sí: los pecados leves se perdonan también en la Misa. Si cometiste un pecado grave, primero tenés que confesarte. Ante la duda, hablalo con un sacerdote.</p></details>
+        <details><summary>¿Por qué confesarme con un sacerdote y no directamente con Dios?</summary><p>Porque así lo quiso Jesús: les dio a los Apóstoles el poder de perdonar los pecados (Juan 20,23). El sacerdote actúa en nombre de Cristo, y escuchar «yo te absuelvo» te da la certeza del perdón. Además, el pecado también hiere a la comunidad, y en la confesión nos reconciliamos con la Iglesia.</p></details>
+        <details><summary>¿Cuántas veces se puede recibir cada sacramento?</summary><p>El Bautismo, la Confirmación y el Orden Sagrado, una sola vez. La Eucaristía, todos los días (y una segunda vez si participás de otra Misa). La Reconciliación, todas las veces que lo necesites. La Unción, cada vez que haya una enfermedad grave o se agrave. El Matrimonio, una sola vez mientras viva el cónyuge.</p></details>
     </section>
 
     <p class="sc-nota"><i class="fas fa-circle-info" aria-hidden="true"></i> Los requisitos de esta página son orientativos y siguen las normas generales de la Iglesia. Las fechas, los horarios y los detalles se confirman siempre con la Capilla. Las casillas que marcás se guardan solo en tu dispositivo.</p>
