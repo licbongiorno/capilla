@@ -11,24 +11,70 @@ const AGENDA_SEMANAL = [
     { t: 'Grupos Juveniles', dia: 6, ini: '16:30', fin: '18:00', tipo: 'jovenes', icono: 'fa-users', det: 'Pre-juvenil (12 a 14) y juvenil (15+), en la sala de catequesis.', link: '../index.html#comunidad' }
 ];
 
-// Fechas especiales del año. 'pascua+N' = N días después del Domingo de Pascua.
+// Fechas especiales del año. Formatos de 'f':
+//   'MM-DD'           fecha fija (ej. '07-26')
+//   'pascua+N'        N días después (o antes, con -) del Domingo de Pascua
+//   'adviento+N'      N días después (o antes) del 1.er domingo de Adviento
+//   'dom:MM:N'        N-ésimo domingo del mes MM (N negativo cuenta desde el final: -2 = penúltimo)
+//   'bautismo', 'palabra', 'sanjose', 'anunciacion', 'sagradafamilia', 'inmaculada':
+//                     fechas con reglas propias (traslados litúrgicos), calculadas en agenda.js
+// cat: 'capilla' (de nuestra Capilla), 'liturgia' (fiestas de la Iglesia), 'jornada' (jornadas, meses y devociones)
 const AGENDA_ANUAL = [
-    { t: 'Miércoles de Ceniza', f: 'pascua-46', icono: 'fa-cross', det: 'Comienza la Cuaresma. Día de ayuno y abstinencia.', link: 'cuaresma.html' },
-    { t: 'Novena a la Virgen de Luján', f: '04-29', icono: 'fa-crown', det: 'Del 29 de abril al 7 de mayo.', link: 'novenas.html#lujan' },
-    { t: 'Nuestra Señora de Luján, patrona de la Argentina', f: '05-08', icono: 'fa-crown', det: '', link: 'novenas.html#lujan' },
-    { t: 'Domingo de Ramos', f: 'pascua-7', icono: 'fa-leaf', det: 'Comienza la Semana Santa. Traé tu ramo para bendecir.', link: 'cuaresma.html' },
-    { t: 'Jueves Santo', f: 'pascua-3', icono: 'fa-bread-slice', det: 'Misa de la Cena del Señor.', link: 'cuaresma.html' },
-    { t: 'Viernes Santo', f: 'pascua-2', icono: 'fa-cross', det: 'Pasión del Señor y Vía Crucis. Ayuno y abstinencia.', link: 'cuaresma.html#via-crucis' },
-    { t: 'Vigilia Pascual', f: 'pascua-1', icono: 'fa-fire', det: 'La noche más santa del año.', link: 'cuaresma.html' },
-    { t: 'Domingo de Pascua', f: 'pascua+0', icono: 'fa-sun', det: '¡Cristo resucitó!', link: 'cuaresma.html' },
-    { t: 'Pentecostés', f: 'pascua+49', icono: 'fa-dove', det: 'Venida del Espíritu Santo.', link: 'glosario/pentecostes.html' },
-    { t: 'Novena a Santa Ana', f: '07-17', icono: 'fa-people-roof', det: 'Del 17 al 25 de julio, preparando la fiesta patronal.', link: 'novenas.html#santa-ana' },
-    { t: 'Jornada Mundial de los Abuelos', f: 'julio-4dom', icono: 'fa-person-cane', det: 'Cuarto domingo de julio.', link: 'santa-ana.html' },
-    { t: 'Fiesta patronal: Santa Ana y San Joaquín', f: '07-26', icono: 'fa-star', det: 'La gran fiesta de nuestra Capilla.', link: 'santa-ana.html', destacada: true },
-    { t: 'Asunción de la Virgen María', f: '08-15', icono: 'fa-crown', det: '', link: 'glosario/asuncion.html' },
-    { t: 'Día de los Fieles Difuntos', f: '11-02', icono: 'fa-dove', det: 'Rezamos por nuestros seres queridos que partieron.', link: 'difuntos.html' },
-    { t: 'Comienza el Adviento', f: 'adviento', icono: 'fa-fire', det: 'Primer domingo de Adviento.', link: 'adviento.html' },
-    { t: 'Inmaculada Concepción', f: '12-08', icono: 'fa-crown', det: 'Día de armar el pesebre.', link: 'glosario/inmaculada.html' },
-    { t: 'Novena de Navidad', f: '12-16', icono: 'fa-star', det: 'Del 16 al 24 de diciembre.', link: 'novenas.html#navidad' },
-    { t: 'Navidad', f: '12-25', icono: 'fa-star', det: 'Nacimiento de Jesús.', link: 'adviento.html', destacada: true }
+    // ENERO
+    { t: 'Santa María, Madre de Dios', f: '01-01', cat: 'liturgia', icono: 'fa-crown', det: 'Solemnidad y Jornada Mundial de la Paz. Empezamos el año poniéndolo en manos de María.', link: 'glosario/virgen-maria.html' },
+    { t: 'Epifanía del Señor', f: '01-06', cat: 'liturgia', icono: 'fa-star', det: 'Los Reyes Magos adoran a Jesús: Dios se manifiesta a todos los pueblos.', link: 'glosario/epifania.html' },
+    { t: 'Bautismo del Señor', f: 'bautismo', cat: 'liturgia', icono: 'fa-water', det: 'Termina el tiempo de Navidad y comienza el Tiempo Ordinario. Buen día para recordar tu propio bautismo.', link: 'calendario.html' },
+    { t: 'Semana de Oración por la Unidad de los Cristianos', f: '01-18', cat: 'jornada', icono: 'fa-hands-holding-circle', det: 'Del 18 al 25 de enero, rezamos para que todos los cristianos seamos uno.', link: 'glosario/ecumenismo.html' },
+    { t: 'Domingo de la Palabra de Dios', f: 'palabra', cat: 'jornada', icono: 'fa-book-bible', det: '3.er domingo del Tiempo Ordinario, instituido por el Papa Francisco en 2019. Traé tu Biblia.', link: 'glosario/biblia.html' },
+    // FEBRERO - MARZO
+    { t: 'Presentación del Señor (Candelaria)', f: '02-02', cat: 'liturgia', icono: 'fa-fire-flame-simple', det: 'Bendición de las velas: Jesús es la luz de las naciones. Jornada de la Vida Consagrada.', link: 'calendario.html' },
+    { t: 'Jornada Mundial del Enfermo', f: '02-11', cat: 'jornada', icono: 'fa-hand-holding-medical', det: 'Nuestra Señora de Lourdes. Rezamos por los enfermos y por quienes los cuidan.', link: 'sacramentos.html#uncion' },
+    { t: 'Miércoles de Ceniza', f: 'pascua-46', cat: 'liturgia', icono: 'fa-cross', det: 'Comienza la Cuaresma. Imposición de la ceniza. Día de ayuno y abstinencia.', link: 'cuaresma.html' },
+    { t: 'Santo Cura Brochero', f: '03-16', cat: 'liturgia', icono: 'fa-horse', det: 'Sacerdote cordobés, el primer santo nacido y muerto en la Argentina. Pastor de las Sierras de Córdoba.', link: 'santoral.html' },
+    { t: 'San José, esposo de la Virgen María', f: 'sanjose', cat: 'liturgia', icono: 'fa-hammer', det: 'Solemnidad. Patrono de la Iglesia universal, de las familias y de los trabajadores.', link: 'santoral.html' },
+    { t: 'Anunciación del Señor', f: 'anunciacion', cat: 'liturgia', icono: 'fa-dove', det: 'Solemnidad: el «sí» de María y la Encarnación del Hijo de Dios. En Argentina, Día del Niño por Nacer.', link: 'glosario/encarnacion.html' },
+    // SEMANA SANTA Y PASCUA
+    { t: 'Domingo de Ramos', f: 'pascua-7', cat: 'liturgia', icono: 'fa-leaf', det: 'Comienza la Semana Santa. Traé tu ramo para bendecir.', link: 'cuaresma.html' },
+    { t: 'Jueves Santo', f: 'pascua-3', cat: 'liturgia', icono: 'fa-bread-slice', det: 'Misa de la Cena del Señor: institución de la Eucaristía y del sacerdocio, y lavatorio de los pies.', link: 'glosario/jueves-santo.html' },
+    { t: 'Viernes Santo', f: 'pascua-2', cat: 'liturgia', icono: 'fa-cross', det: 'Pasión del Señor, adoración de la Cruz y Vía Crucis. Ayuno y abstinencia.', link: 'cuaresma.html#via-crucis' },
+    { t: 'Vigilia Pascual', f: 'pascua-1', cat: 'liturgia', icono: 'fa-fire', det: 'La noche más santa del año: fuego nuevo, cirio pascual, renovación del Bautismo y el primer Aleluya.', link: 'glosario/vigilia.html' },
+    { t: 'Domingo de Pascua', f: 'pascua+0', cat: 'liturgia', icono: 'fa-sun', det: '¡Cristo resucitó! Comienzan los 50 días de fiesta del tiempo pascual.', link: 'glosario/pascua.html', destacada: true },
+    { t: 'Domingo de la Divina Misericordia', f: 'pascua+7', cat: 'liturgia', icono: 'fa-heart', det: '2.º domingo de Pascua, instituido por San Juan Pablo II: «Jesús, en vos confío».', link: 'glosario/misericordia.html' },
+    { t: 'Jornada de Oración por las Vocaciones', f: 'pascua+21', cat: 'jornada', icono: 'fa-person-praying', det: 'Domingo del Buen Pastor. Rezamos por los sacerdotes, consagrados y por nuevas vocaciones.', link: 'sacramentos.html#vocacion' },
+    { t: 'Novena a la Virgen de Luján', f: '04-29', cat: 'jornada', icono: 'fa-crown', det: 'Del 29 de abril al 7 de mayo.', link: 'novenas.html#lujan' },
+    { t: 'Nuestra Señora de Luján, patrona de la Argentina', f: '05-08', cat: 'liturgia', icono: 'fa-crown', det: 'Solemnidad en nuestro país. La Virgen que «quiso quedarse» en Luján en 1630.', link: 'novenas.html#lujan' },
+    { t: 'María Auxiliadora', f: '05-24', cat: 'jornada', icono: 'fa-crown', det: 'Devoción muy querida en la Argentina, difundida por Don Bosco y la familia salesiana.', link: 'glosario/virgen-maria.html' },
+    { t: 'Ascensión del Señor', f: 'pascua+42', cat: 'liturgia', icono: 'fa-cloud', det: 'En Argentina se celebra el domingo. Jornada Mundial de las Comunicaciones Sociales. Empieza la novena al Espíritu Santo.', link: 'glosario/ascension.html' },
+    { t: 'Pentecostés', f: 'pascua+49', cat: 'liturgia', icono: 'fa-dove', det: 'Venida del Espíritu Santo y nacimiento de la Iglesia. Termina el tiempo pascual.', link: 'glosario/pentecostes.html', destacada: true },
+    // JUNIO
+    { t: 'Santísima Trinidad', f: 'pascua+56', cat: 'liturgia', icono: 'fa-circle-nodes', det: 'Solemnidad: un solo Dios en tres Personas, Padre, Hijo y Espíritu Santo.', link: 'glosario/santisima-trinidad.html' },
+    { t: 'Corpus Christi', f: 'pascua+63', cat: 'liturgia', icono: 'fa-wheat-awn', det: 'Solemnidad del Cuerpo y la Sangre de Cristo; en Argentina se celebra el domingo. Procesión con el Santísimo.', link: 'glosario/eucaristia.html' },
+    { t: 'Sagrado Corazón de Jesús', f: 'pascua+68', cat: 'liturgia', icono: 'fa-heart', det: 'Solemnidad del amor de Jesús. Junio es el mes del Sagrado Corazón.', link: 'calendario.html' },
+    { t: 'Natividad de San Juan Bautista', f: '06-24', cat: 'liturgia', icono: 'fa-water', det: 'Solemnidad del precursor, el que preparó el camino de Jesús.', link: 'santoral.html' },
+    { t: 'San Pedro y San Pablo', f: '06-29', cat: 'liturgia', icono: 'fa-key', det: 'Solemnidad de las columnas de la Iglesia. Rezamos por el Papa; colecta del Óbolo de San Pedro.', link: 'glosario/papa.html' },
+    // JULIO - AGOSTO: FIESTA PATRONAL
+    { t: 'Novena a Santa Ana', f: '07-17', cat: 'capilla', icono: 'fa-people-roof', det: 'Del 17 al 25 de julio, preparando la fiesta patronal.', link: 'novenas.html#santa-ana' },
+    { t: 'Jornada Mundial de los Abuelos y de los Mayores', f: 'dom:07:4', cat: 'jornada', icono: 'fa-person-cane', det: 'Cuarto domingo de julio, cerca de la fiesta de Santa Ana y San Joaquín, los abuelos de Jesús.', link: 'santa-ana.html' },
+    { t: 'Fiesta patronal: Santa Ana y San Joaquín', f: '07-26', cat: 'capilla', icono: 'fa-star', det: 'La gran fiesta de nuestra Capilla. Los padres de la Virgen y abuelos de Jesús.', link: 'santa-ana.html', destacada: true },
+    { t: 'Transfiguración del Señor', f: '08-06', cat: 'liturgia', icono: 'fa-mountain-sun', det: 'Jesús muestra su gloria en el monte Tabor a Pedro, Santiago y Juan.', link: 'calendario.html' },
+    { t: 'San Cayetano', f: '08-07', cat: 'jornada', icono: 'fa-bread-slice', det: 'Patrono del pan y del trabajo, muy querido en la Argentina. Rezamos por quienes buscan trabajo.', link: 'santoral.html' },
+    { t: 'Asunción de la Virgen María', f: '08-15', cat: 'liturgia', icono: 'fa-crown', det: 'Solemnidad: María fue llevada en cuerpo y alma al cielo.', link: 'glosario/asuncion.html' },
+    // SEPTIEMBRE - OCTUBRE
+    { t: 'Mes de la Biblia', f: '09-01', cat: 'jornada', icono: 'fa-book-bible', det: 'En Argentina, septiembre es el Mes de la Biblia. El 30 celebramos a San Jerónimo, su gran traductor.', link: 'glosario/biblia.html' },
+    { t: 'Exaltación de la Santa Cruz', f: '09-14', cat: 'liturgia', icono: 'fa-cross', det: 'Fiesta de la Cruz, signo del amor de Dios y de la victoria sobre la muerte.', link: 'glosario/cruz.html' },
+    { t: 'Nuestra Señora del Rosario', f: '10-07', cat: 'liturgia', icono: 'fa-circle-dot', det: 'Octubre es el mes del Rosario y de las misiones. Rezalo en familia.', link: 'glosario/rosario.html' },
+    { t: 'Jornada Mundial de las Misiones (DOMUND)', f: 'dom:10:-2', cat: 'jornada', icono: 'fa-earth-americas', det: 'Penúltimo domingo de octubre: rezamos y colaboramos con los misioneros de todo el mundo.', link: 'glosario/mision.html' },
+    // NOVIEMBRE
+    { t: 'Todos los Santos', f: '11-01', cat: 'liturgia', icono: 'fa-sun', det: 'Solemnidad de todos los que ya gozan de Dios, conocidos y anónimos. ¡Todos estamos llamados a la santidad!', link: 'glosario/santo.html' },
+    { t: 'Día de los Fieles Difuntos', f: '11-02', cat: 'liturgia', icono: 'fa-dove', det: 'Rezamos por nuestros seres queridos que partieron.', link: 'difuntos.html' },
+    { t: 'Comienza el Mes de María', f: '11-07', cat: 'jornada', icono: 'fa-crown', det: 'Tradición argentina: del 7 de noviembre al 8 de diciembre honramos a la Virgen con flores y oración.', link: 'glosario/virgen-maria.html' },
+    { t: 'Jornada Mundial de los Pobres', f: 'adviento-14', cat: 'jornada', icono: 'fa-hand-holding-heart', det: 'Penúltimo domingo del año litúrgico, instituida por el Papa Francisco. Un gesto concreto con quien lo necesita.', link: 'glosario/caridad.html' },
+    { t: 'Jesucristo, Rey del Universo', f: 'adviento-7', cat: 'liturgia', icono: 'fa-crown', det: 'Último domingo del año litúrgico. Jornada Mundial de la Juventud en las diócesis.', link: 'calendario.html', destacada: true },
+    // ADVIENTO Y NAVIDAD
+    { t: 'Comienza el Adviento', f: 'adviento+0', cat: 'liturgia', icono: 'fa-fire', det: 'Primer domingo de Adviento y comienzo del nuevo año litúrgico. Encendé la primera vela de la corona.', link: 'adviento.html' },
+    { t: 'Inmaculada Concepción', f: 'inmaculada', cat: 'liturgia', icono: 'fa-crown', det: 'Solemnidad: María, preservada de todo pecado. Por tradición, día de armar el pesebre y el arbolito.', link: 'glosario/inmaculada.html' },
+    { t: 'Nuestra Señora de Guadalupe', f: '12-12', cat: 'liturgia', icono: 'fa-crown', det: 'Patrona de América, aparecida a San Juan Diego en México en 1531.', link: 'glosario/virgen-maria.html' },
+    { t: 'Novena de Navidad', f: '12-16', cat: 'jornada', icono: 'fa-star', det: 'Del 16 al 24 de diciembre, preparando en familia el nacimiento de Jesús.', link: 'novenas.html#navidad' },
+    { t: 'Navidad', f: '12-25', cat: 'liturgia', icono: 'fa-star', det: 'Nacimiento de Jesús. ¡Dios se hizo uno de nosotros!', link: 'glosario/navidad.html', destacada: true },
+    { t: 'Sagrada Familia', f: 'sagradafamilia', cat: 'liturgia', icono: 'fa-people-roof', det: 'Jesús, María y José, modelo de toda familia. Bendición de las familias.', link: 'calendario.html' }
 ];

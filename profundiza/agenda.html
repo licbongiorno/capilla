@@ -323,6 +323,29 @@
         .ag-ai a { color: var(--primario); text-decoration: none; }
         .ag-ai a:hover strong { text-decoration: underline; }
         .ag-ai small { display: block; color: var(--suave); font-size: .82rem; line-height: 1.45; margin-top: 2px; }
+        .ag-liturgia { display: flex; align-items: center; gap: 16px; margin: -16px 0 34px; padding: 16px 20px; border-radius: 18px; background: var(--blanco); border: 1px solid var(--linea); box-shadow: var(--sombra); color: var(--primario); text-decoration: none; }
+        .ag-liturgia:empty { display: none; }
+        .ag-liturgia:hover { border-color: var(--acento); }
+        .ag-liturgia div { flex: 1; min-width: 0; line-height: 1.4; }
+        .ag-liturgia small { display: block; color: var(--suave); font-size: .82rem; margin-top: 3px; }
+        .ag-liturgia > i { color: var(--acento); }
+        .ag-lit-color { flex: 0 0 18px; height: 18px; border-radius: 50%; border: 2px solid var(--linea); }
+        .ag-lit-color.verde { background: #228B22; } .ag-lit-color.morado { background: #800080; } .ag-lit-color.blanco { background: #F5EFD9; } .ag-lit-color.rojo { background: #B22222; }
+        .ag-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+        .ag-filtros button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; min-height: 42px; border-radius: 50px; border: 1.5px solid var(--linea); background: var(--blanco); color: var(--primario); font-family: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+        .ag-filtros button i { color: var(--acento); }
+        .ag-filtros button:hover { border-color: var(--acento); }
+        .ag-filtros button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+        .ag-filtros button[aria-pressed="true"] i { color: #fff; }
+        body.dark-mode .ag-filtros button[aria-pressed="true"], body.dark-mode .ag-filtros button[aria-pressed="true"] i { color: #1A1A1A; }
+        .ag-cuenta { font-size: .75rem; opacity: .75; }
+        .ag-anual li.cat-capilla { border-left: 4px solid var(--acento); }
+        .ag-anual li.cat-jornada .ag-af strong { color: var(--suave); }
+        .ag-leyenda { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; padding: 0; font-size: .8rem; color: var(--suave); }
+        .ag-leyenda li { display: inline-flex; align-items: center; gap: 7px; }
+        .ag-leyenda li::before { content: ''; width: 12px; height: 12px; border-radius: 3px; background: var(--acento); }
+        .ag-leyenda .misa::before { background: #8A5A00; } .ag-leyenda .caridad::before { background: #2E7D32; } .ag-leyenda .oracion::before { background: #5B2A86; } .ag-leyenda .jovenes::before { background: #1E5A8A; } .ag-leyenda .taller::before { background: #A33A3A; }
+        body.dark-mode .ag-leyenda .oracion::before { background: #C9A6EE; } body.dark-mode .ag-leyenda .jovenes::before { background: #7FB3E0; } body.dark-mode .ag-leyenda .caridad::before { background: #7BD88F; } body.dark-mode .ag-leyenda .taller::before { background: #FF8A80; }
         @media (max-width: 900px) { .ag-semana { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 520px) { .ag-dia { grid-template-columns: 1fr; } .ag-fecha { flex-direction: row; justify-content: center; gap: 8px; align-items: baseline; padding: 6px; } .ag-fecha strong { font-size: 1.4rem; } }
 
@@ -365,6 +388,8 @@
         <a href="../index.html#horarios"><i class="fas fa-church" aria-hidden="true"></i> Agendar todas las Misas</a>
     </div>
 
+    <a class="ag-liturgia" id="agLiturgia" href="calendario.html" aria-label="Tiempo litúrgico actual: ver el calendario litúrgico"></a>
+
     <section class="sc-sac" id="proximos" aria-labelledby="proxTitulo">
         <div class="sc-sac-cab">
             <div class="sc-ico" aria-hidden="true"><i class="fas fa-calendar-week"></i></div>
@@ -380,6 +405,13 @@
             <div><p class="sc-num">Todas las semanas</p><h2 id="semTitulo">Horarios fijos</h2></div>
         </div>
         <div class="ag-semana" id="agSemana"></div>
+        <ul class="ag-leyenda" aria-label="Tipos de actividades">
+            <li class="misa">Misa</li>
+            <li class="oracion">Oración</li>
+            <li class="caridad">Caridad</li>
+            <li class="jovenes">Jóvenes</li>
+            <li class="taller">Talleres</li>
+        </ul>
     </section>
 
     <section class="sc-sac" id="anual" aria-labelledby="anTitulo">
@@ -388,7 +420,68 @@
             <div><p class="sc-num">Próximos doce meses</p><h2 id="anTitulo">Fechas especiales del año</h2></div>
         </div>
         <p class="sc-que">Las fechas se calculan solas cada año. Los horarios de las celebraciones especiales (Semana Santa, fiesta patronal, Navidad) se anuncian por el canal de WhatsApp.</p>
+        <div class="ag-filtros" role="group" aria-label="Filtrar fechas por tipo">
+            <button type="button" data-cat="todas" aria-pressed="true">Todas</button>
+            <button type="button" data-cat="capilla" aria-pressed="false"><i class="fas fa-church" aria-hidden="true"></i> De la Capilla</button>
+            <button type="button" data-cat="liturgia" aria-pressed="false"><i class="fas fa-star" aria-hidden="true"></i> Fiestas de la Iglesia</button>
+            <button type="button" data-cat="jornada" aria-pressed="false"><i class="fas fa-hands-praying" aria-hidden="true"></i> Jornadas y devociones</button>
+        </div>
         <ul class="ag-anual" id="agAnual"></ul>
+    </section>
+
+    <section class="sc-sac" id="entender" aria-labelledby="entTitulo">
+        <div class="sc-sac-cab">
+            <div class="sc-ico" aria-hidden="true"><i class="fas fa-book-open"></i></div>
+            <div><p class="sc-num">Para entender</p><h2 id="entTitulo">Cómo se organiza el año de la Iglesia</h2></div>
+        </div>
+        <p class="sc-que">La Iglesia vive el tiempo en un <strong>año litúrgico</strong> que no empieza el 1 de enero, sino el primer domingo de Adviento. A lo largo de ese año recorremos toda la vida de Jesús: su espera, su nacimiento, su vida pública, su Pasión, su Resurrección y el envío del Espíritu Santo. <a href="calendario.html" style="color:var(--acento); font-weight:600">Conocé cada tiempo litúrgico →</a></p>
+        <div class="sc-grid">
+            <div class="sc-caja">
+                <h3><i class="fas fa-sun" aria-hidden="true"></i> El domingo</h3>
+                <p>Es el <strong>día del Señor</strong>, la «Pascua semanal»: cada domingo celebramos la Resurrección de Jesús. Por eso es el centro de toda la agenda cristiana y la Misa dominical es un precepto de la Iglesia.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-ranking-star" aria-hidden="true"></i> No todas las fiestas son iguales</h3>
+                <ul class="sc-lista">
+                    <li><strong>Solemnidad:</strong> la celebración más importante (como Navidad, Pascua o la Asunción). Se canta el Gloria, se reza el Credo y empieza la víspera a la tarde.</li>
+                    <li><strong>Fiesta:</strong> celebraciones del Señor, de la Virgen o de los Apóstoles, como la Presentación del Señor o la Exaltación de la Cruz.</li>
+                    <li><strong>Memoria:</strong> el recuerdo de un santo, que puede ser obligatoria o libre.</li>
+                    <li><strong>Feria:</strong> los días sin ninguna celebración especial.</li>
+                </ul>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-calendar-check" aria-hidden="true"></i> Fiestas de precepto</h3>
+                <p>Además de todos los domingos, hay algunas fiestas en las que los católicos estamos invitados a participar de la Misa como si fuera domingo. En Argentina son, entre otras, <strong>Santa María Madre de Dios</strong> (1 de enero), la <strong>Inmaculada Concepción</strong> (8 de diciembre) y <strong>Navidad</strong> (25 de diciembre). Ante la duda, consultá en la Capilla.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-moon" aria-hidden="true"></i> Fechas fijas y fechas móviles</h3>
+                <p>Algunas fiestas tienen fecha fija, como Navidad o Santa Ana. Otras dependen de la <strong>Pascua</strong>, que se celebra el domingo siguiente a la primera luna llena después del 21 de marzo, como lo estableció el Concilio de Nicea en el año 325. Por eso Pascua cae entre el 22 de marzo y el 25 de abril, y con ella se mueven la Cuaresma, la Ascensión, Pentecostés y Corpus Christi.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-right-left" aria-hidden="true"></i> Traslados</h3>
+                <p>Cuando una solemnidad coincide con un domingo de Adviento, Cuaresma o Pascua, o con la Semana Santa, se <strong>traslada</strong> a otro día. En Argentina, además, la Ascensión y Corpus Christi se celebran el domingo. Esta agenda ya tiene en cuenta esos cambios.</p>
+            </div>
+            <div class="sc-caja">
+                <h3><i class="fas fa-palette" aria-hidden="true"></i> Los colores litúrgicos</h3>
+                <ul class="sc-lista">
+                    <li><strong>Morado:</strong> Adviento y Cuaresma (espera y conversión).</li>
+                    <li><strong>Blanco o dorado:</strong> Navidad, Pascua y fiestas del Señor, de la Virgen y de los santos.</li>
+                    <li><strong>Verde:</strong> Tiempo Ordinario (esperanza y crecimiento).</li>
+                    <li><strong>Rojo:</strong> Pasión, Pentecostés, Apóstoles y mártires.</li>
+                    <li><strong>Rosado:</strong> 3.er domingo de Adviento y 4.º de Cuaresma (alegría).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="sc-faq" aria-labelledby="faqTitulo">
+        <h2 class="sc-titulo" id="faqTitulo">Preguntas frecuentes</h2>
+        <details><summary>¿Cómo guardo una actividad en mi calendario?</summary><p>Tocá el botón <i class="far fa-calendar-plus" aria-hidden="true"></i> que está al lado de cada actividad. Se abre Google Calendar con el día, la hora y el lugar ya completos: solo tenés que guardarlo. Funciona en la computadora y en el celular.</p></details>
+        <details><summary>¿Cómo me entero si cambia un horario?</summary><p>Los cambios y los horarios de las celebraciones especiales se avisan por el <a href="https://whatsapp.com/channel/0029VbBO1Ph0LKZApi4Rfq1L" target="_blank" rel="noopener" style="color:var(--acento); font-weight:600">canal de WhatsApp de la Capilla</a>. Ante cualquier duda, escribile a Paola.</p></details>
+        <details><summary>¿Por qué Pascua cambia de fecha cada año?</summary><p>Porque sigue el calendario lunar, como la Pascua judía en la que murió y resucitó Jesús. Se celebra el domingo siguiente a la primera luna llena de otoño en nuestro hemisferio (primavera en el norte). Con Pascua se mueven también la Cuaresma, la Semana Santa, la Ascensión, Pentecostés y Corpus Christi.</p></details>
+        <details><summary>¿Qué es una novena?</summary><p>Es una oración que se reza durante nueve días seguidos, generalmente para preparar una fiesta o pedir una gracia. Imita a los Apóstoles, que rezaron junto a María durante nueve días entre la Ascensión y Pentecostés. <a href="novenas.html" style="color:var(--acento); font-weight:600">Ver nuestras novenas →</a></p></details>
+        <details><summary>¿Por qué el año de la Iglesia empieza en Adviento?</summary><p>Porque el año litúrgico sigue la historia de la salvación: empieza con la espera del Salvador en Adviento, continúa con su nacimiento, su vida, su muerte y resurrección, y termina con la fiesta de Cristo Rey, que mira a su venida gloriosa al final de los tiempos.</p></details>
+        <details><summary>¿Puedo sumarme a una actividad aunque no conozca a nadie?</summary><p>Escribile a Paola por WhatsApp y te cuenta cómo sumarte a la actividad que te interese.</p></details>
     </section>
 
     <p class="sc-nota">Los horarios pueden cambiar por feriados o imprevistos: ante la duda, consultá por WhatsApp a Paola. <a href="https://wa.me/5493517023789" target="_blank" rel="noopener" style="color:var(--acento); font-weight:600">Escribir →</a></p>
@@ -498,8 +591,8 @@
     </div>
 </div>
 
-<script src="data-agenda.js"></script>
-<script src="agenda.js"></script>
+<script src="data-agenda.js?v=2"></script>
+<script src="agenda.js?v=2"></script>
 <script src="search-index.js"></script>
 <script src="search-widget.js"></script>
 <script src="/sw-register.js" defer></script>

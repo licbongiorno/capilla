@@ -18,11 +18,31 @@
         const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
         return Date.UTC(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
     }
+    const dow = (t) => d(t).getUTCDay();
+    // 1.er domingo de Adviento del año y
+    const adviento = (y) => Date.UTC(y, 11, 25 - (dow(Date.UTC(y, 11, 25)) === 0 ? 7 : dow(Date.UTC(y, 11, 25))) - 21);
+    // Bautismo del Señor: domingo después del 6 de enero (lunes 7 si el 6 cae domingo)
+    const bautismo = (y) => { const e = Date.UTC(y, 0, 6); return dow(e) === 0 ? e + DIA : e + (7 - dow(e)) * DIA; };
     function fechaAnual(f, y) {
         let m;
         if ((m = /^pascua([+-]\d+)$/.exec(f))) return pascua(y) + (+m[1]) * DIA;
-        if (f === 'adviento') { const dow = d(Date.UTC(y, 11, 25)).getUTCDay(); return Date.UTC(y, 11, 25 - (dow === 0 ? 7 : dow) - 21); }
-        if (f === 'julio-4dom') { const dow = d(Date.UTC(y, 6, 1)).getUTCDay(); return Date.UTC(y, 6, 1 + ((7 - dow) % 7) + 21); }
+        if ((m = /^adviento([+-]\d+)?$/.exec(f))) return adviento(y) + (+(m[1] || 0)) * DIA;
+        if (f === 'julio-4dom') f = 'dom:07:4';
+        if ((m = /^dom:(\d\d):(-?\d)$/.exec(f))) {
+            const mes = +m[1] - 1, n = +m[2];
+            if (n > 0) { const p1 = Date.UTC(y, mes, 1); return p1 + ((7 - dow(p1)) % 7) * DIA + (n - 1) * 7 * DIA; }
+            const u = Date.UTC(y, mes + 1, 0); return u - dow(u) * DIA + (n + 1) * 7 * DIA;
+        }
+        if (f === 'bautismo') return bautismo(y);
+        if (f === 'palabra') { const b = bautismo(y); return b + (dow(b) === 0 ? 14 : 13) * DIA; }
+        if (f === 'sagradafamilia') { for (let dd = 26; dd <= 31; dd++) if (dow(Date.UTC(y, 11, dd)) === 0) return Date.UTC(y, 11, dd); return Date.UTC(y, 11, 30); }
+        if (f === 'inmaculada') { const t = Date.UTC(y, 11, 8); return dow(t) === 0 ? t + DIA : t; }
+        if (f === 'sanjose' || f === 'anunciacion') {
+            // Traslados: no se celebran en domingo de Cuaresma ni en Semana Santa (ni en la Octava de Pascua)
+            const t = Date.UTC(y, 2, f === 'sanjose' ? 19 : 25), P = pascua(y);
+            if (t >= P - 7 * DIA && t <= P + 7 * DIA) return f === 'sanjose' ? P - 8 * DIA : P + 8 * DIA;
+            return dow(t) === 0 ? t + DIA : t;
+        }
         m = /^(\d\d)-(\d\d)$/.exec(f); return Date.UTC(y, +m[1] - 1, +m[2]);
     }
     const semanaDelMes = (t) => Math.floor((d(t).getUTCDate() - 1) / 7) + 1;
@@ -51,7 +71,7 @@
         if (evs.length || esp.length) dias.push({ t, evs, esp });
     }
     $('agProximos').innerHTML = dias.map((x) => {
-        const rel = x.t === hoy ? 'Hoy' : x.t === hoy + DIA ? 'Mañana' : DSEM[d(x.t).getUTCDay()];
+        const rel = x.t === hoy ? 'Hoy' : x.t === hoy + DIA ? 'Mañana' : DSEM[dow(x.t)];
         return '<li class="ag-dia' + (x.t === hoy ? ' hoy' : '') + '"><div class="ag-fecha"><span>' + rel + '</span><strong>' + d(x.t).getUTCDate() + '</strong><span>' + MESES[d(x.t).getUTCMonth()].slice(0, 3) + '</span></div><ul>' +
             x.esp.map((e) => '<li class="ag-ev especial"><i class="fas ' + e.icono + '" aria-hidden="true"></i><div><a href="' + e.link + '"><strong>' + esc(e.t) + '</strong></a>' + (e.det ? '<small>' + esc(e.det) + '</small>' : '') + '</div>' + btnAgendar(x.t, e) + '</li>').join('') +
             x.evs.map((e) => '<li class="ag-ev ' + e.tipo + '"><i class="fas ' + e.icono + '" aria-hidden="true"></i><div><span class="ag-hora">' + e.ini + ' hs</span> <a href="' + e.link + '"><strong>' + esc(e.t) + '</strong></a><small>' + esc(e.det) + '</small></div>' + btnAgendar(x.t, e) + '</li>').join('') +
@@ -65,11 +85,46 @@
         return '<div class="ag-col' + (d(hoy).getUTCDay() === n ? ' hoy' : '') + '"><h3>' + DSEM[n] + '</h3>' + (evs.length ? evs.map((e) => '<p class="' + e.tipo + '"><span>' + e.ini + '</span>' + esc(e.t) + (e.semanas ? ' <em>(' + e.semanas.join('º y ') + 'º del mes)</em>' : '') + '</p>').join('') : '<p class="vacio">—</p>') + '</div>';
     }).join('');
 
-    // --- Fechas del año (próximos 12 meses)
+    // --- Fechas del año (próximos 12 meses), con filtro por tipo
     const anual = especiales.filter((x) => x.fecha >= hoy && x.fecha < hoy + 366 * DIA);
-    $('agAnual').innerHTML = anual.map((x) => {
-        const falta = Math.round((x.fecha - hoy) / DIA);
-        return '<li class="' + (x.destacada ? 'destacada' : '') + '"><div class="ag-af"><strong>' + d(x.fecha).getUTCDate() + '</strong><span>' + MESES[d(x.fecha).getUTCMonth()].slice(0, 3) + (d(x.fecha).getUTCFullYear() !== anio ? ' ' + d(x.fecha).getUTCFullYear() : '') + '</span></div>' +
-            '<div class="ag-ai"><a href="' + x.link + '"><strong>' + esc(x.t) + '</strong></a><small>' + DSEM[d(x.fecha).getUTCDay()] + (falta === 0 ? ' · ¡hoy!' : falta === 1 ? ' · mañana' : ' · faltan ' + falta + ' días') + (x.det ? ' · ' + esc(x.det) : '') + '</small></div>' + btnAgendar(x.fecha, x) + '</li>';
-    }).join('');
+    function pintarAnual(cat) {
+        const lista = anual.filter((x) => cat === 'todas' || x.cat === cat);
+        $('agAnual').innerHTML = lista.map((x) => {
+            const falta = Math.round((x.fecha - hoy) / DIA);
+            return '<li class="' + (x.destacada ? 'destacada ' : '') + 'cat-' + (x.cat || 'liturgia') + '"><div class="ag-af"><strong>' + d(x.fecha).getUTCDate() + '</strong><span>' + MESES[d(x.fecha).getUTCMonth()].slice(0, 3) + (d(x.fecha).getUTCFullYear() !== anio ? ' ' + d(x.fecha).getUTCFullYear() : '') + '</span></div>' +
+                '<div class="ag-ai"><a href="' + x.link + '"><strong>' + esc(x.t) + '</strong></a><small>' + DSEM[dow(x.fecha)] + (falta === 0 ? ' · ¡hoy!' : falta === 1 ? ' · mañana' : ' · faltan ' + falta + ' días') + (x.det ? ' · ' + esc(x.det) : '') + '</small></div>' + btnAgendar(x.fecha, x) + '</li>';
+        }).join('');
+    }
+    const filtros = document.querySelectorAll('.ag-filtros button');
+    filtros.forEach((b) => {
+        const n = b.dataset.cat === 'todas' ? anual.length : anual.filter((x) => x.cat === b.dataset.cat).length;
+        b.insertAdjacentHTML('beforeend', ' <span class="ag-cuenta">' + n + '</span>');
+        b.addEventListener('click', () => {
+            filtros.forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+            pintarAnual(b.dataset.cat);
+        });
+    });
+    pintarAnual('todas');
+
+    // --- Hoy en la liturgia: tiempo, color y ciclo de lecturas
+    if ($('agLiturgia')) {
+        const P = pascua(anio), adv = adviento(anio), baut = bautismo(anio);
+        let tiempo, color, clase, sig;
+        if (hoy < baut) { tiempo = 'Tiempo de Navidad'; color = 'Blanco'; clase = 'blanco'; sig = ['el Tiempo Ordinario', baut + DIA]; }
+        else if (hoy < P - 46 * DIA) { tiempo = 'Tiempo Ordinario'; color = 'Verde'; clase = 'verde'; sig = ['la Cuaresma', P - 46 * DIA]; }
+        else if (hoy < P - 3 * DIA) { tiempo = 'Cuaresma'; color = 'Morado'; clase = 'morado'; sig = ['el Triduo Pascual', P - 3 * DIA]; }
+        else if (hoy < P) { tiempo = 'Triduo Pascual'; color = 'Blanco y rojo'; clase = 'rojo'; sig = ['la Pascua', P]; }
+        else if (hoy <= P + 49 * DIA) { tiempo = 'Tiempo de Pascua'; color = 'Blanco'; clase = 'blanco'; sig = ['el Tiempo Ordinario', P + 50 * DIA]; }
+        else if (hoy < adv) { tiempo = 'Tiempo Ordinario'; color = 'Verde'; clase = 'verde'; sig = ['el Adviento', adv]; }
+        else if (hoy < Date.UTC(anio, 11, 25)) { tiempo = 'Adviento'; color = 'Morado'; clase = 'morado'; sig = ['la Navidad', Date.UTC(anio, 11, 25)]; }
+        else { tiempo = 'Tiempo de Navidad'; color = 'Blanco'; clase = 'blanco'; sig = ['el Tiempo Ordinario', bautismo(anio + 1) + DIA]; }
+        const anioLit = hoy >= adv ? anio + 1 : anio;
+        const ciclo = ['C', 'A', 'B'][anioLit % 3];
+        const evang = { A: 'Mateo', B: 'Marcos', C: 'Lucas' }[ciclo];
+        const hoyEsp = especiales.filter((x) => x.fecha === hoy).map((x) => esc(x.t));
+        const faltan = Math.round((sig[1] - hoy) / DIA);
+        $('agLiturgia').innerHTML = '<span class="ag-lit-color ' + clase + '" aria-hidden="true"></span><div><strong>' + tiempo + '</strong>' +
+            (hoyEsp.length ? ' · Hoy: ' + hoyEsp.join(', ') : '') +
+            '<small>Color litúrgico: ' + color + ' · Ciclo ' + ciclo + ' (Evangelio de ' + evang + ') · Faltan ' + faltan + (faltan === 1 ? ' día' : ' días') + ' para ' + sig[0] + '</small></div><i class="fas fa-chevron-right" aria-hidden="true"></i>';
+    }
 })();
