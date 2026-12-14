@@ -488,14 +488,84 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
                     <div class="meta-info">
                         <span class="color-badge bg-verde"><i class="fas fa-palette"></i> Verde</span>
                         <span class="date-badge" id="fecha-ordinario"><i class="fas fa-calendar-alt"></i> Todo el año</span>
+                        <span class="date-badge" id="ciclo-ordinario"><i class="fas fa-book-bible"></i> Calculando ciclo...</span>
                     </div>
-                    <p>El color verde representa la <strong>esperanza y el crecimiento</strong>. No hay grandes fiestas centralizadas, pero celebramos la vida pública de Jesús y aprendemos a ser santos en la rutina diaria.</p>
+                    <p>El Tiempo Ordinario (llamado también <span class="diccionario" role="button" tabindex="0" onclick="mostrarDefinicion('Tiempo durante el año', 'Es el nombre oficial del Misal Romano, traducción del latín per annum. Designa las 33 o 34 semanas que no pertenecen a los tiempos fuertes: Adviento, Navidad, Cuaresma y Pascua.')">Tiempo durante el año</span>) es el período <strong>más extenso del año litúrgico</strong>: ocupa 33 o 34 semanas, más de la mitad del año. Se centra en la <strong>vida pública de Jesús</strong>, sus enseñanzas y sus milagros, y nos enseña a ser santos en la rutina diaria.</p>
+                    <p>Su nombre no significa "común" o "sin importancia": viene de <strong>ordinal</strong>, porque sus semanas se cuentan con números ordenados (2.º, 3.º, 4.º domingo...). La Iglesia enseña que en este tiempo "no se celebra algún aspecto particular del misterio de Cristo, sino el mismo misterio de Cristo en su plenitud, principalmente los domingos" (Normas universales sobre el Año Litúrgico, n. 43).</p>
+
+                    <div class="time-box">
+                        <span class="step-title"><i class="fas fa-book-open"></i> 1. ¿Qué celebramos?</span>
+                        <ul class="action-list">
+                            <li><i></i> <strong>El anuncio del Reino de Dios:</strong> Jesús recorre Galilea y Judea predicando la conversión, la misericordia y la llegada del Reino mediante parábolas (el sembrador, el hijo pródigo, el buen samaritano, la oveja perdida, los talentos).</li>
+                            <li><i></i> <strong>El llamamiento y la formación de los discípulos:</strong> Escuchamos cómo Jesús elige a los Apóstoles, los envía en misión y les enseña a vivir las Bienaventuranzas, el Padrenuestro y el mandamiento del amor.</li>
+                            <li><i></i> <strong>Los signos y milagros:</strong> Curaciones, exorcismos, la tempestad calmada y la multiplicación de los panes revelan su identidad divina y su compasión frente al sufrimiento humano.</li>
+                            <li><i></i> <strong>La santificación de la vida cotidiana:</strong> Espiritualmente representa el caminar diario del creyente. Invita a vivir la fe en lo ordinario —el trabajo, la familia, el estudio, el servicio— con esperanza y crecimiento constante.</li>
+                            <li><i></i> <strong>El domingo, Pascua semanal:</strong> Sin grandes fiestas que lo opaquen, en este tiempo brilla el domingo como "día del Señor", el pequeño Domingo de Resurrección que celebramos cada semana.</li>
+                            <li><i></i> <strong>La mirada al final de los tiempos:</strong> En las últimas semanas (noviembre) las lecturas adquieren un tono <span class="diccionario" role="button" tabindex="0" onclick="mostrarDefinicion('Escatológico', 'Del griego ésjatos, lo último. Se refiere a las realidades finales: la muerte, el juicio, el cielo y la segunda venida de Cristo.')">escatológico</span>: hablan de la vigilancia, el juicio y la segunda venida de Cristo, preparando el paso al Adviento.</li>
+                        </ul>
+                    </div>
+
+                    <div class="time-box">
+                        <span class="step-title"><i class="fas fa-calendar-week"></i> 2. Estructura dentro del calendario</span>
+                        <p style="margin-bottom:10px;">Se divide en <strong>dos bloques</strong> a lo largo del año:</p>
+                        <ul class="action-list">
+                            <li><i></i> <strong>Primer bloque (5 a 9 semanas):</strong> Comienza el lunes siguiente a la fiesta del Bautismo del Señor (enero) y termina el martes anterior al Miércoles de Ceniza, inicio de la Cuaresma. <span id="ordinario-bloque1"></span></li>
+                            <li><i></i> <strong>Segundo bloque (24 a 29 semanas):</strong> Se retoma el lunes después de Pentecostés (entre mayo y junio) y concluye con la solemnidad de Jesucristo, Rey del Universo, el sábado antes del primer domingo de Adviento (fines de noviembre). <span id="ordinario-bloque2"></span></li>
+                            <li><i></i> <strong>¿Por qué no hay "1.º domingo"?</strong> La primera semana empieza tras el Bautismo del Señor, que ocupa ese domingo. Por eso el primer domingo que se cuenta como tal es el <strong>2.º domingo del Tiempo Ordinario</strong>.</li>
+                            <li><i></i> <strong>Cómo se retoma la cuenta:</strong> Como la fecha de Pascua cambia cada año, después de Pentecostés las semanas se numeran "hacia atrás" desde Cristo Rey (siempre la 34.ª semana). Por eso, según el año, se saltea una semana o dos.</li>
+                            <li><i></i> <strong>Un poco de historia:</strong> Con la reforma del Concilio Vaticano II (Calendario Romano General de 1969, aprobado por San Pablo VI) se unificaron los antiguos "domingos después de Epifanía" y "domingos después de Pentecostés" en un solo tiempo, y se suprimió el período de Septuagésima.</li>
+                        </ul>
+                    </div>
+
+                    <div class="time-box">
+                        <span class="step-title"><i class="fas fa-bible"></i> 3. Lecturas bíblicas (Ciclos A, B y C)</span>
+                        <p style="margin-bottom:10px;">Para que los fieles escuchen casi toda la Biblia en la Misa dominical, el <span class="diccionario" role="button" tabindex="0" onclick="mostrarDefinicion('Leccionario', 'Libro litúrgico que contiene las lecturas bíblicas de la Misa ordenadas para cada día del año.')">Leccionario</span> organiza las lecturas en un ciclo de tres años:</p>
+                        <ul class="action-list">
+                            <li><i></i> <strong>Ciclo A:</strong> Se lee principalmente el Evangelio de <strong>San Mateo</strong>, el evangelio del Reino y del Sermón de la Montaña.</li>
+                            <li><i></i> <strong>Ciclo B:</strong> Se lee el Evangelio de <strong>San Marcos</strong>, el más breve, complementado con el capítulo 6 de <strong>San Juan</strong> (Discurso del Pan de Vida, domingos 17.º al 21.º).</li>
+                            <li><i></i> <strong>Ciclo C:</strong> Se lee el Evangelio de <strong>San Lucas</strong>, el evangelio de la misericordia, de los pobres y de la oración.</li>
+                            <li><i></i> <strong>Cómo se arman los domingos:</strong> La primera lectura (Antiguo Testamento) se elige en relación con el Evangelio; la segunda lectura recorre de forma semicontinua las cartas de los Apóstoles (Romanos, Corintios, Hebreos, Santiago, etc.).</li>
+                            <li><i></i> <strong>Misas diarias (lunes a sábado):</strong> Se hace una lectura continua y ordenada de los libros del Antiguo y del Nuevo Testamento. La primera lectura sigue un ciclo de dos años (<strong>Año I</strong> en años impares y <strong>Año II</strong> en años pares); el Evangelio es el mismo cada año: <strong>Marcos</strong> (semanas 1 a 9), <strong>Mateo</strong> (10 a 21) y <strong>Lucas</strong> (22 a 34).</li>
+                            <li><i></i> <strong>Liturgia de las Horas:</strong> El Salterio se reza en un ciclo de cuatro semanas que acompaña la numeración del Tiempo Ordinario.</li>
+                        </ul>
+                    </div>
+
+                    <div class="time-box">
+                        <span class="step-title"><i class="fas fa-palette"></i> 4. Símbolos y color litúrgico</span>
+                        <ul class="action-list">
+                            <li><i></i> <strong>Color verde:</strong> Es el color propio de este tiempo en los ornamentos del sacerdote. Simboliza la esperanza, la vida que crece y la maduración espiritual de la Iglesia en su peregrinar cotidiano, como un campo que crece en silencio hasta la cosecha.</li>
+                            <li><i></i> <strong>Otros colores:</strong> El verde se usa los domingos y las <span class="diccionario" role="button" tabindex="0" onclick="mostrarDefinicion('Feria', 'En liturgia, día de la semana en que no se celebra ninguna fiesta ni santo obligatorio. Del latín feria.')">ferias</span>. En las fiestas de la Virgen y de los santos se usa el blanco, y en las de los mártires y apóstoles, el rojo.</li>
+                        </ul>
+                    </div>
+
+                    <div class="time-box">
+                        <span class="step-title"><i class="fas fa-star"></i> 5. Fiestas y jornadas destacadas</span>
+                        <p style="margin-bottom:10px;">Aunque es un tiempo "ordinario", dentro de él se celebran solemnidades y fiestas muy importantes:</p>
+                        <ul class="action-list">
+                            <li><i></i> <strong>Presentación del Señor (2 de febrero):</strong> la "Candelaria", con la bendición de las velas.</li>
+                            <li><i></i> <strong>Santísima Trinidad:</strong> el domingo siguiente a Pentecostés.</li>
+                            <li><i></i> <strong>Cuerpo y Sangre de Cristo (Corpus Christi):</strong> el jueves después de la Trinidad (en Argentina se traslada al domingo siguiente), con procesión eucarística.</li>
+                            <li><i></i> <strong>Sagrado Corazón de Jesús:</strong> el viernes posterior a Corpus, y al día siguiente el Inmaculado Corazón de María.</li>
+                            <li><i></i> <strong>Natividad de San Juan Bautista (24 de junio)</strong> y <strong>San Pedro y San Pablo (29 de junio).</strong></li>
+                            <li><i></i> <strong>Santa Ana y San Joaquín (26 de julio):</strong> ¡la fiesta patronal de nuestra Capilla! Los abuelos de Jesús. Cerca de esa fecha, el 4.º domingo de julio, se celebra la <strong>Jornada Mundial de los Abuelos y de los Mayores</strong>.</li>
+                            <li><i></i> <strong>Transfiguración del Señor (6 de agosto)</strong> y <strong>Asunción de la Virgen María (15 de agosto).</strong></li>
+                            <li><i></i> <strong>Exaltación de la Santa Cruz (14 de septiembre)</strong> y <strong>Nuestra Señora del Rosario (7 de octubre).</strong></li>
+                            <li><i></i> <strong>Todos los Santos (1 de noviembre)</strong> y <strong>Fieles Difuntos (2 de noviembre).</strong></li>
+                            <li><i></i> <strong>Jesucristo, Rey del Universo:</strong> el último domingo del año litúrgico, que corona todo el camino.</li>
+                            <li><i></i> <strong>Jornadas especiales:</strong> Semana de Oración por la Unidad de los Cristianos (18 al 25 de enero), Domingo de la Palabra de Dios (3.er domingo), Jornada Mundial de las Misiones (penúltimo domingo de octubre) y Jornada Mundial de los Pobres (33.er domingo).</li>
+                        </ul>
+                    </div>
                     
                     <div class="time-box">
                         <span class="step-title"><i class="fas fa-person-praying"></i> ¿Cómo vivirlo? Acciones concretas:</span>
                         <ul class="action-list">
                             <li><i></i> <strong>Santificar el trabajo:</strong> Ofrecele a Dios tu jornada apenas te levantes. Trabajar, estudiar o lavar los platos pueden ser una oración si se hacen con amor.</li>
                             <li><i></i> <strong>Paciencia en lo cotidiano:</strong> El tráfico, las filas, los enojos... usalos como oportunidades diarias para entrenar la paciencia.</li>
+                            <li><i></i> <strong>Leé el Evangelio del ciclo:</strong> Elegí el Evangelio que se lee este año y recorrelo de a un capítulo por semana. Así llegás a cada domingo conociendo el contexto.</li>
+                            <li><i></i> <strong>Prepará la Misa del domingo:</strong> Leé las lecturas el sábado a la noche en familia y preguntate: ¿qué me dice Jesús a mí esta semana?</li>
+                            <li><i></i> <strong>Una obra de misericordia por semana:</strong> Visitar a un enfermo, llamar a alguien que está solo, donar ropa o alimentos. Las parábolas se entienden mejor cuando se viven.</li>
+                            <li><i></i> <strong>Celebrá a los santos:</strong> Conocé al santo de cada día y elegí uno como "compañero de camino" para este tiempo.</li>
+                            <li><i></i> <strong>Revisá tu crecimiento:</strong> Como una planta, la fe crece despacio. Una vez al mes, hacé un pequeño examen: ¿en qué crecí? ¿qué necesito podar?</li>
                         </ul>
                     </div>
                 </div>
@@ -640,6 +710,21 @@ body.dark-mode .alias-box { background-color: #222; border-color: #333; color: v
             document.getElementById('fecha-navidad').innerHTML = `<i class="fas fa-calendar-alt"></i> 25 de Dic al ${formatDate(bautismo)}`;
             document.getElementById('fecha-cuaresma').innerHTML = `<i class="fas fa-calendar-alt"></i> ${formatDate(cuaresmaInicio)} al ${formatDate(new Date(pascua.getTime()-86400000))}`;
             document.getElementById('fecha-pascua').innerHTML = `<i class="fas fa-calendar-alt"></i> ${formatDate(pascua)} al ${formatDate(pentecostes)}`;
+
+            // Tiempo Ordinario: bloques y ciclo de lecturas
+            const ordInicio1 = new Date(bautismo); ordInicio1.setDate(bautismo.getDate() + 1);
+            const ordFin1 = new Date(cuaresmaInicio); ordFin1.setDate(cuaresmaInicio.getDate() - 1);
+            const ordInicio2 = new Date(pentecostes); ordInicio2.setDate(pentecostes.getDate() + 1);
+            const ordFin2 = new Date(advientoInicio); ordFin2.setDate(advientoInicio.getDate() - 1);
+            document.getElementById('fecha-ordinario').innerHTML = `<i class="fas fa-calendar-alt"></i> ${formatDate(ordInicio1)} al ${formatDate(ordFin1)} y ${formatDate(ordInicio2)} al ${formatDate(ordFin2)}`;
+            document.getElementById('ordinario-bloque1').innerHTML = `<em>En ${y}: del ${formatDate(ordInicio1)} al ${formatDate(ordFin1)}.</em>`;
+            document.getElementById('ordinario-bloque2').innerHTML = `<em>En ${y}: del ${formatDate(ordInicio2)} al ${formatDate(ordFin2)}.</em>`;
+            // El año litúrgico que empieza en Adviento corresponde al año civil siguiente
+            const anioLiturgico = now >= advientoInicio ? y + 1 : y;
+            const ciclo = ['C', 'A', 'B'][anioLiturgico % 3];
+            const evangelista = { A: 'Mateo', B: 'Marcos', C: 'Lucas' }[ciclo];
+            const anioFerial = anioLiturgico % 2 === 0 ? 'II' : 'I';
+            document.getElementById('ciclo-ordinario').innerHTML = `<i class="fas fa-book-bible"></i> Ciclo ${ciclo} (${evangelista}) · Año ${anioFerial}`;
 
             let tiempoActual = "", proximoTiempo = "", fechaFin = null;
 
