@@ -48,7 +48,8 @@
     const semanaDelMes = (t) => Math.floor((d(t).getUTCDate() - 1) / 7) + 1;
     // Meses sin misa: se cargan en ../avisos.js
     const SIN_MISA = typeof MESES_SIN_MISA !== 'undefined' ? MESES_SIN_MISA : [];
-    const suspendida = (ev, t) => ev.tipo === 'misa' && SIN_MISA.includes(d(t).toISOString().slice(0, 7));
+    const SIN_ACT = typeof MESES_SIN_ACTIVIDADES !== 'undefined' ? MESES_SIN_ACTIVIDADES : [];
+    const suspendida = (ev, t) => (ev.tipo === 'misa' ? SIN_MISA : SIN_ACT).includes(d(t).toISOString().slice(0, 7));
     const ocurre = (ev, t) => !suspendida(ev, t) && d(t).getUTCDay() === ev.dia && (!ev.semanas || ev.semanas.includes(semanaDelMes(t)));
 
     // Enlace para agendar en Google Calendar (hora de Córdoba)
@@ -67,10 +68,15 @@
 
     // --- Cartel de receso: desde un mes antes y hasta que termina el último mes sin misa
     const mesHoy = d(hoy).toISOString().slice(0, 7), mesProx = d(hoy + 31 * DIA).toISOString().slice(0, 7);
-    const receso = SIN_MISA.filter((x) => x >= mesHoy);
-    if ($('agReceso') && receso.length && receso[0] <= mesProx) {
-        const n = receso.map((x) => MESES[+x.slice(5) - 1]);
-        $('agReceso').querySelector('span').textContent = 'En ' + (n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0]) + ' no habrá misa.';
+    const frase = (meses, que) => {
+        const n = meses.filter((x) => x >= mesHoy);
+        if (!n.length || n[0] > mesProx) return '';
+        const m = n.map((x) => MESES[+x.slice(5) - 1]);
+        return 'En ' + (m.length > 1 ? m.slice(0, -1).join(', ') + ' y ' + m[m.length - 1] : m[0]) + ' no ' + que + '.';
+    };
+    const receso = [frase(SIN_ACT, 'hay actividades'), frase(SIN_MISA, 'habrá misa')].filter(Boolean).join(' ');
+    if ($('agReceso') && receso) {
+        $('agReceso').querySelector('span').textContent = receso;
         $('agReceso').hidden = false;
     }
 

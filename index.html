@@ -592,6 +592,7 @@
                 <p class="subtitle">No caminamos solos. Acercate a descubrir los espacios donde crecemos en la fe, compartimos alegrías y ayudamos a los demás.</p>
             </div>
             
+            <p class="pm-receso" id="actReceso" style="max-width:600px; margin:0 auto 30px; text-align:center" hidden></p>
             <div class="grid-cards">
                 <div class="card fade-up">
                     <i class="fas fa-cross" style="font-size: 3.5rem; color: var(--acento); margin-bottom: 20px;"></i>
@@ -1125,6 +1126,18 @@
 })();
 </script>
 <script>
+// Cartel de meses sin actividades (avisos.js): desde un mes antes y hasta que terminan.
+(function () {
+    const cartel = document.getElementById('actReceso');
+    if (!cartel || typeof MESES_SIN_ACTIVIDADES === 'undefined') return;
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const mes = (dias) => new Date(Date.now() + dias * 864e5 - 3 * 3600e3).toISOString().slice(0, 7);
+    const n = MESES_SIN_ACTIVIDADES.filter((x) => x >= mes(0));
+    if (!n.length || n[0] > mes(31)) return;
+    const m = n.map((x) => MESES[+x.slice(5) - 1]);
+    cartel.textContent = 'En ' + (m.length > 1 ? m.slice(0, -1).join(', ') + ' y ' + m[m.length - 1] : m[0]) + ' no hay actividades.';
+    cartel.hidden = false;
+})();
 // Próxima misa: 2º y 4º domingo de cada mes a las 18:30 (hora de Córdoba, UTC-3, sin horario de verano).
 (function () {
     const HORA = 18, MIN = 30, DURACION_MIN = 60, OFFSET_AR = -3;

@@ -3,6 +3,10 @@
 // (Si cambia, actualizá también "exceptDate" en los datos para Google de index.html.)
 const MESES_SIN_MISA = ["2027-01", "2027-02"];
 
+// MESES SIN ACTIVIDADES (AAAA-MM): talleres, ropero, cenas, grupos, etc. La agenda no los
+// lista en esos meses y se muestra el cartel en la agenda y en Comunidad (portada).
+const MESES_SIN_ACTIVIDADES = ["2027-01"];
+
 // AVISOS: novedades y anuncios puntuales de la Capilla Santa Ana.
 //
 // Para publicar un aviso nuevo, agregá un objeto al PRINCIPIO del array:
@@ -18,6 +22,14 @@ const MESES_SIN_MISA = ["2027-01", "2027-02"];
 // No hace falta borrar los avisos viejos a mano: si tienen "expira", desaparecen
 // solos. Si ningún aviso está vigente, la sección entera se oculta sola.
 const AVISOS = [
+    {
+        fecha: "2026-12-31",
+        titulo: "En enero no hay actividades",
+        texto: "Durante todo enero no habrá actividades en la Capilla. Las novedades las avisamos por el canal de WhatsApp.",
+        link: "https://whatsapp.com/channel/0029VbBO1Ph0LKZApi4Rfq1L",
+        textoLink: "Ir al canal",
+        expira: "2027-01-31"
+    },
     {
         fecha: "2026-12-31",
         titulo: "En enero y febrero no habrá misa",
