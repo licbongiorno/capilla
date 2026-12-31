@@ -38,6 +38,8 @@ self.addEventListener('fetch', (event) => {
 
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
+    // Los videos de la intro se piden por partes: que los maneje el navegador
+    if (url.pathname.startsWith('/assets/intro/')) return;
 
     // Páginas HTML: red primero (contenido siempre fresco), caché como respaldo offline
     if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
