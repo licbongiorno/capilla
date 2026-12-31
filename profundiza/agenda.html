@@ -284,6 +284,8 @@
         .ag-avisos a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: .9rem; border: 1.5px solid var(--linea); color: var(--primario); background: var(--blanco); min-height: 44px; }
         .ag-avisos a:hover { border-color: var(--acento); }
         .ag-avisos a.wa { background: #0F7A3F; border-color: #0F7A3F; color: #fff; }
+        .ag-receso { margin: 0 0 34px; padding: 14px 18px; border-radius: 14px; background: var(--acento); color: #fff; font-weight: 600; text-align: center; }
+        body.dark-mode .ag-receso { color: #1A1A1A; }
         .ag-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
         .ag-dia { display: grid; grid-template-columns: 74px 1fr; gap: 16px; align-items: start; }
         .ag-fecha { text-align: center; background: var(--fondo); border: 1px solid var(--linea); border-radius: 16px; padding: 8px 4px; display: flex; flex-direction: column; line-height: 1.1; }
@@ -387,6 +389,8 @@
         <a class="wa" href="https://whatsapp.com/channel/0029VbBO1Ph0LKZApi4Rfq1L" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Novedades al instante: canal de WhatsApp</a>
         <a href="../index.html#horarios"><i class="fas fa-church" aria-hidden="true"></i> Agendar todas las Misas</a>
     </div>
+
+    <p class="ag-receso" id="agReceso" hidden><i class="fas fa-church" aria-hidden="true"></i> <span></span></p>
 
     <a class="ag-liturgia" id="agLiturgia" href="calendario.html" aria-label="Tiempo litúrgico actual: ver el calendario litúrgico"></a>
 
@@ -591,8 +595,9 @@
     </div>
 </div>
 
+<script src="../avisos.js?v=2"></script>
 <script src="data-agenda.js?v=3"></script>
-<script src="agenda.js?v=2"></script>
+<script src="agenda.js?v=3"></script>
 <script src="search-index.js"></script>
 <script src="search-widget.js"></script>
 <script src="/sw-register.js" defer></script>

@@ -115,6 +115,7 @@
         "byDay": "https://schema.org/Sunday",
         "byMonthWeek": [2, 4],
         "startTime": "18:30",
+        "exceptDate": ["2027-01-10", "2027-01-24", "2027-02-14", "2027-02-28"],
         "scheduleTimezone": "America/Argentina/Cordoba"
       }
     }
@@ -289,6 +290,8 @@
         @media (max-width: 600px) { .next-mass-banner { padding: 12px 22px; font-size: 0.85rem; letter-spacing: 0.8px; } }
 
         /* Próxima misa (sección Horarios) */
+        .pm-receso { margin: 15px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--acento); color: #fff; font-weight: 600; }
+        body.dark-mode .pm-receso { color: #1A1A1A; }
         .proxima-misa { margin-top: 22px; padding: 24px 22px; border-radius: 16px; background: var(--blanco); border: 1px solid var(--gold-light); text-align: center; }
         .pm-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; color: var(--acento); margin: 0; }
         .pm-fecha { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; color: var(--primario); margin: 8px 0 4px; line-height: 1.25; }
@@ -719,6 +722,8 @@
                         <i class="fas fa-pray" style="color:var(--acento); margin-right:8px;"></i> <strong>Confesiones:</strong> Antes de cada misa.
                     </div>
 
+                    <p class="pm-receso" id="pmReceso" hidden></p>
+
                     <div class="proxima-misa" id="proximaMisa" hidden>
                         <p class="pm-label">Próxima misa</p>
                         <p class="pm-fecha" id="pmFecha"></p>
@@ -1090,7 +1095,7 @@
     </script>
     <script src="/sw-register.js" defer></script>
     <script src="donacion-config.js"></script>
-    <script src="avisos.js"></script>
+    <script src="avisos.js?v=2"></script>
 <script>
 // Avisos y Novedades: se arma sola con lo que haya vigente en avisos.js.
 // La sección y el acceso rápido del mini-nav quedan ocultos si no hay nada para mostrar.
@@ -1126,7 +1131,11 @@
     const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
     // Instante UTC de una misa en una fecha argentina dada
     const instante = (a, m, d) => Date.UTC(a, m, d, HORA - OFFSET_AR, MIN);
+    // Meses sin misa: se cargan en avisos.js
+    const SIN_MISA = typeof MESES_SIN_MISA !== 'undefined' ? MESES_SIN_MISA : [];
+    const sinMisa = (a, m) => SIN_MISA.includes(a + '-' + String(m + 1).padStart(2, '0'));
     function misasDelMes(a, m) {
+        if (sinMisa(a, m)) return [];
         const dow = new Date(Date.UTC(a, m, 1)).getUTCDay();
         const primerDomingo = 1 + ((7 - dow) % 7);
         return [primerDomingo + 7, primerDomingo + 21].map((d) => ({ a, m, d, t: instante(a, m, d) }));
@@ -1151,14 +1160,27 @@
     const fechaLarga = (x) => `domingo ${x.d} de ${MESES[x.m]}`;
     const hora = `${HORA}:${String(MIN).padStart(2, '0')} hs`;
 
+    // Receso: meses sin misa entre hoy y la próxima misa
+    const receso = [];
+    for (let a = hoyAR.getUTCFullYear(), m = hoyAR.getUTCMonth(); a < p1.a || (a === p1.a && m < p1.m); m === 11 ? (m = 0, a++) : m++) {
+        if (sinMisa(a, m)) receso.push(MESES[m]);
+    }
+    const recesoTxt = receso.length > 1 ? receso.slice(0, -1).join(', ') + ' y ' + receso[receso.length - 1] : receso[0];
+
     const banner = document.getElementById('pmBannerTexto');
     const horaCorta = `${HORA}:${String(MIN).padStart(2, '0')}`;
     if (banner) banner.textContent = enCurso ? 'Misa en curso'
         : esHoy ? 'Hoy hay misa · ' + horaCorta
+        : receso.length ? `En ${recesoTxt} no hay misa · Volvemos el dom ${p1.d}/${p1.m + 1}`
         : `Próxima misa: dom ${p1.d}/${p1.m + 1} · ${horaCorta}`;
 
     const caja = document.getElementById('proximaMisa');
     if (!caja) return;
+    if (receso.length) {
+        const cartel = document.getElementById('pmReceso');
+        cartel.textContent = `En ${recesoTxt} no habrá misa.`;
+        cartel.hidden = false;
+    }
     document.getElementById('pmFecha').textContent = `${fechaLarga(p1).replace(/^d/, 'D')} · ${hora}`;
     document.getElementById('pmFalta').innerHTML = enCurso ? '<span class="pm-hoy">Está sucediendo ahora</span>'
         : esHoy ? '<span class="pm-hoy">¡Es hoy!</span>'
